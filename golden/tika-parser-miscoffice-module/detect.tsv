@@ -1,0 +1,73 @@
+path	mimetypes	mimetypes+name	default
+Zamora2010.dif	application/dif+xml	application/dif+xml	application/dif+xml
+testDBF.dbf	application/x-dbf	application/x-dbf	application/x-dbf
+testDBF_gb18030.dbf	application/x-dbf	application/x-dbf	application/x-dbf
+testEPUB.epub	application/zip	application/epub+zip	application/epub+zip
+testEPUB_multi-metadata-vals.epub	application/zip	application/epub+zip	application/epub+zip
+testEPUB_xml_ext.epub	application/zip	application/epub+zip	application/epub+zip
+testFODS_embeddedChart.fods	application/vnd.oasis.opendocument.tika.flat.document	application/vnd.oasis.opendocument.flat.spreadsheet	application/vnd.oasis.opendocument.flat.spreadsheet
+testFooter.ods	application/vnd.oasis.opendocument.spreadsheet	application/vnd.oasis.opendocument.spreadsheet	application/vnd.oasis.opendocument.spreadsheet
+testFooter.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testFramemakerMif.mif	application/vnd.mif	application/vnd.mif	application/vnd.mif
+testGeoGebra.ggb	application/zip	application/vnd.geogebra.file	application/vnd.geogebra.file
+testGeoGebraSlides.ggs	application/zip	application/vnd.geogebra.slides	application/vnd.geogebra.slides
+testGeoGebraTool.ggt	application/zip	application/vnd.geogebra.tool	application/vnd.geogebra.tool
+testGeoGebra_classic.ggb	application/zip	application/vnd.geogebra.file	application/vnd.geogebra.file
+testGeoGebra_notes.ggs	application/zip	application/vnd.geogebra.slides	application/vnd.geogebra.slides
+testHWP-v5-dist.hwp	application/x-tika-msoffice	application/x-tika-msoffice	application/x-hwp-v5
+testHWP-v5b.hwp	application/x-tika-msoffice	application/x-tika-msoffice	application/x-hwp-v5
+testHWP_3.0.hwp	application/x-hwp	application/x-hwp	application/x-hwp
+testHWP_5.0.hwp	application/x-tika-msoffice	application/x-tika-msoffice	application/x-hwp-v5
+testIndesign.idml	application/zip	application/vnd.adobe.indesign-idml-package	application/vnd.adobe.indesign-idml-package
+testJupyter.ipynb	text/plain	application/x-ipynb+json	application/x-ipynb+json
+testMIF.mif	application/vnd.framemaker	application/vnd.framemaker	application/vnd.framemaker
+testMOBI.mobi	application/x-mobipocket-ebook	application/x-mobipocket-ebook	application/x-mobipocket-ebook
+testMOBI_encrypted.mobi	application/x-mobipocket-ebook	application/x-mobipocket-ebook	application/x-mobipocket-ebook
+testMOBI_huffcdic.mobi	application/x-mobipocket-ebook	application/x-mobipocket-ebook	application/x-mobipocket-ebook
+testMOBI_huffcdic_broken.mobi	application/x-mobipocket-ebook	application/x-mobipocket-ebook	application/x-mobipocket-ebook
+testMOBI_hybrid.mobi	application/x-mobipocket-ebook	application/x-mobipocket-ebook	application/x-mobipocket-ebook
+testMOBI_kf8.azw3	application/x-mobipocket-ebook	application/vnd.amazon.mobi8-ebook	application/vnd.amazon.mobi8-ebook
+testMOBI_stored.mobi	application/x-mobipocket-ebook	application/x-mobipocket-ebook	application/x-mobipocket-ebook
+testMOBI_unknown_compression.mobi	application/x-mobipocket-ebook	application/x-mobipocket-ebook	application/x-mobipocket-ebook
+testMasterFooter.odp	application/vnd.oasis.opendocument.presentation	application/vnd.oasis.opendocument.presentation	application/vnd.oasis.opendocument.presentation
+testNPEOpenDocument.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODFwithOOo3.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODPMacro.fodp	application/vnd.oasis.opendocument.tika.flat.document	application/vnd.oasis.opendocument.flat.presentation	application/vnd.oasis.opendocument.flat.presentation
+testODPMacro.odp	application/vnd.oasis.opendocument.presentation	application/vnd.oasis.opendocument.presentation	application/vnd.oasis.opendocument.presentation
+testODP_NPE.odp	application/vnd.oasis.opendocument.presentation	application/vnd.oasis.opendocument.presentation	application/vnd.oasis.opendocument.presentation
+testODSMacro.fods	application/vnd.oasis.opendocument.tika.flat.document	application/vnd.oasis.opendocument.flat.spreadsheet	application/vnd.oasis.opendocument.flat.spreadsheet
+testODSMacro.ods	application/vnd.oasis.opendocument.spreadsheet	application/vnd.oasis.opendocument.spreadsheet	application/vnd.oasis.opendocument.spreadsheet
+testODT-TIKA-6000.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODTBodyListOpenClose.xml.gz	application/gzip	application/gzip	application/gzip
+testODTEmbedded.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODTEmbeddedImageLink.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODTEncrypted.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODTMacro.fodt	application/vnd.oasis.opendocument.tika.flat.document	application/vnd.oasis.opendocument.flat.text	application/vnd.oasis.opendocument.flat.text
+testODTMacro.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODTNoMeta.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODTStyles2.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODTStyles3.odt	application/zip	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODT_svgTitleInStyledSpan.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testODTnotaZipFile.odt	text/plain	text/plain	text/plain
+testOpenOffice-autotext.bau	application/zip	application/vnd.openofficeorg.autotext	application/vnd.openofficeorg.autotext
+testOpenOffice-extension.oxt	application/zip	application/vnd.openofficeorg.extension	application/vnd.openofficeorg.extension
+testOpenOffice2.odf	application/zip	application/vnd.oasis.opendocument.formula	application/vnd.oasis.opendocument.formula
+testOpenOffice2.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testOpenOfficeInAZip.zip	application/zip	application/zip	application/zip
+testQUATTRO.qpw	application/x-tika-msoffice	application/x-quattro-pro	application/x-quattro-pro; version=9
+testQUATTRO.wb3	application/x-tika-msoffice	application/x-quattro-pro	application/x-quattro-pro; version=7-8
+testQuattro.wb1	application/x-quattro-pro; version=1+5	application/x-quattro-pro; version=1+5	application/x-quattro-pro; version=1+5
+testQuattro.wb2	application/x-quattro-pro; version=6	application/x-quattro-pro; version=6	application/x-quattro-pro; version=6
+testQuattro.wq1	application/x-quattro-pro; version=1-4	application/x-quattro-pro; version=1-4	application/x-quattro-pro; version=1-4
+testQuattro.wq2	application/x-quattro-pro; version=5	application/x-quattro-pro; version=5	application/x-quattro-pro; version=5
+testStyles.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testWordPerfect.wpd	application/vnd.wordperfect; version=6.x	application/vnd.wordperfect; version=6.x	application/vnd.wordperfect; version=6.x
+testWordPerfect_42.doc	application/vnd.wordperfect; version=4.2	application/vnd.wordperfect; version=4.2	application/vnd.wordperfect; version=4.2
+testWordPerfect_5_0.wp	application/vnd.wordperfect; version=5.0	application/vnd.wordperfect; version=5.0	application/vnd.wordperfect; version=5.0
+testWordPerfect_5_1.wp	application/vnd.wordperfect; version=5.1	application/vnd.wordperfect; version=5.1	application/vnd.wordperfect; version=5.1
+testiBooks.ibooks	application/x-ibooks+zip	application/x-ibooks+zip	application/x-ibooks+zip
+versions/LibreOfficeBase_odb_1.3.odb	application/zip	application/zip	application/vnd.oasis.opendocument.base
+versions/LibreOfficeCalc_ods_1.3.ods	application/vnd.oasis.opendocument.spreadsheet	application/vnd.oasis.opendocument.spreadsheet	application/vnd.oasis.opendocument.spreadsheet
+versions/LibreOfficeDraw_odg_1.3.odg	application/vnd.oasis.opendocument.graphics	application/vnd.oasis.opendocument.graphics	application/vnd.oasis.opendocument.graphics
+versions/LibreOfficeImpress_odp_1.3.odp	application/vnd.oasis.opendocument.presentation	application/vnd.oasis.opendocument.presentation	application/vnd.oasis.opendocument.presentation
+versions/LibreOfficeWriter_odt_1.3.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text

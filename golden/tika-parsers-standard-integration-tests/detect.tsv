@@ -1,0 +1,214 @@
+path	mimetypes	mimetypes+name	default
+CVLKRA-KYC_Download_File_Structure_V3.1.xlsx	application/zip	application/vnd.openxmlformats-officedocument.spreadsheetml.sheet	application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+KeyStore.jks	application/x-java-keystore	application/x-java-keystore	application/x-java-keystore
+NUTCH-1997.cbor	application/cbor	application/cbor	application/cbor
+active_layer_arcss_grid_barrow_alaska_2012.dif	application/dif+xml	application/dif+xml	application/dif+xml
+baseball.gif	image/gif	image/gif	image/gif
+baseball.jpg	image/jpeg	image/jpeg	image/jpeg
+baseball.png	image/png	image/png	image/png
+big-preamble.html	text/html	text/html	text/html
+carbon_isotopic_values_of_alkanes_extracted_from_paleosols.dif	application/dif+xml	application/dif+xml	application/dif+xml
+mock/embedded_then_npe.xml	application/xml	application/xml	application/xml
+mock/embedded_to_parent_metadata.xml.gz	application/gzip	application/gzip	application/gzip
+mock/example.xml	application/xml	application/xml	application/xml
+mock/fake_oom.xml	application/xml	application/xml	application/xml
+mock/nothing_bad.xml	application/xml	application/xml	application/xml
+mock/null_pointer.xml	application/xml	application/xml	application/xml
+mock/null_pointer.xml.gz	application/gzip	application/gzip	application/gzip
+mock/null_pointer_no_msg.xml	application/xml	application/xml	application/xml
+mock/system_exit.xml	application/xml	application/xml	application/xml
+mock_embedded_for_digest.xml	application/xml	application/xml	application/xml
+test-columnar.csv	text/plain	text/csv	text/csv
+test-columnar.ods	application/vnd.oasis.opendocument.spreadsheet	application/vnd.oasis.opendocument.spreadsheet	application/vnd.oasis.opendocument.spreadsheet
+test-columnar.xpt	application/x-sas-xport	application/x-sas-xport	application/x-sas-xport
+test-incremental-updates.eml	message/rfc822	message/rfc822	message/rfc822
+test.xml.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+test1.swf	application/x-shockwave-flash	application/x-shockwave-flash	application/x-shockwave-flash
+test2.swf	application/x-shockwave-flash	application/x-shockwave-flash	application/x-shockwave-flash
+test3.swf	application/x-shockwave-flash	application/x-shockwave-flash	application/x-shockwave-flash
+test3mf.3mf	application/zip	model/3mf	model/3mf
+testAAC.aac	audio/x-aac	audio/x-aac	audio/x-aac
+testAACid3.aac	audio/x-aac	audio/x-aac	audio/x-aac
+testAC3.ac3	audio/ac3	audio/ac3	audio/ac3
+testAI_PS.ai	application/illustrator+ps	application/illustrator+ps	application/illustrator+ps
+testAMR-WB.amr	audio/amr-wb	audio/amr-wb	audio/amr-wb
+testAMR.amr	audio/amr	audio/amr	audio/amr
+testAPK.apk	application/zip	application/vnd.android.package-archive	application/vnd.android.package-archive
+testARW.arw	image/tiff	image/x-raw-sony	image/x-raw-sony
+testASF.asf	video/x-ms-asf	video/x-ms-asf	video/x-ms-asf
+testASiCE.asice	application/vnd.etsi.asic-e+zip	application/vnd.etsi.asic-e+zip	application/vnd.etsi.asic-e+zip
+testASiCS.asics	application/vnd.etsi.asic-s+zip	application/vnd.etsi.asic-s+zip	application/vnd.etsi.asic-s+zip
+testArabicMisleadingCharset.html	text/html	text/html	text/html
+testBAT.bat	application/x-bat	application/x-bat	application/x-bat
+testBATUpper.bat	application/x-bat	application/x-bat	application/x-bat
+testBDB_btree_2.db	application/x-berkeley-db; format=btree; version=2	application/x-berkeley-db; format=btree; version=2	application/x-berkeley-db; format=btree; version=2
+testBDB_btree_3.db	application/x-berkeley-db; format=btree; version=3	application/x-berkeley-db; format=btree; version=3	application/x-berkeley-db; format=btree; version=3
+testBDB_btree_4.db	application/x-berkeley-db; format=btree; version=4	application/x-berkeley-db; format=btree; version=4	application/x-berkeley-db; format=btree; version=4
+testBDB_btree_5.db	application/x-berkeley-db; format=btree; version=4	application/x-berkeley-db; format=btree; version=4	application/x-berkeley-db; format=btree; version=4
+testBDB_hash_2.db	application/x-berkeley-db; format=hash; version=2	application/x-berkeley-db; format=hash; version=2	application/x-berkeley-db; format=hash; version=2
+testBDB_hash_3.db	application/x-berkeley-db; format=hash; version=3	application/x-berkeley-db; format=hash; version=3	application/x-berkeley-db; format=hash; version=3
+testBDB_hash_4.db	application/x-berkeley-db; format=hash; version=4	application/x-berkeley-db; format=hash; version=4	application/x-berkeley-db; format=hash; version=4
+testBDB_hash_5.db	application/x-berkeley-db; format=hash; version=5	application/x-berkeley-db; format=hash; version=5	application/x-berkeley-db; format=hash; version=5
+testBIBTEX.bib	application/x-bibtex-text-file	application/x-bibtex-text-file	application/x-bibtex-text-file
+testBMPfp.txt	text/plain	text/plain	text/plain
+testBigTIFF.tif	image/tiff	image/tiff	image/tiff
+testBrokenHTMLContainingRFC822.html	text/html	text/html	text/html
+testCERT.der	application/x-x509-cert; format=der	application/x-x509-cert; format=der	application/x-x509-cert; format=der
+testCERT.pem	application/x-x509-cert; format=pem	application/x-x509-cert; format=pem	application/x-x509-cert; format=pem
+testCOREL.shw	application/x-tika-msoffice	application/x-corelpresentations	application/x-corelpresentations
+testCR2.cr2	image/x-canon-cr2	image/x-canon-cr2	image/x-canon-cr2
+testCSS.css	text/plain	text/css	text/css
+testCSV.csv	text/plain	text/csv	text/csv
+testCUR.cur	image/x-win-bitmap	image/x-win-bitmap	image/x-win-bitmap
+testComment.pdf	application/pdf	application/pdf	application/pdf
+testDCX.dcx	image/vnd.zbrush.dcx	image/vnd.zbrush.dcx	image/vnd.zbrush.dcx
+testDITA.dita	application/dita+xml; format=task	application/dita+xml; format=task	application/dita+xml; format=task
+testDITA.ditamap	application/dita+xml; format=map	application/dita+xml; format=map	application/dita+xml; format=map
+testDITA2.dita	application/dita+xml; format=concept	application/dita+xml; format=concept	application/dita+xml; format=concept
+testDJVU.djvu	image/vnd.djvu	image/vnd.djvu	image/vnd.djvu
+testDNG.dng	image/tiff	image/x-raw-adobe	image/x-raw-adobe
+testDNG_bigtiff.dng	image/tiff	image/x-raw-adobe	image/x-raw-adobe
+testDSAKEY.der	application/x-x509-key; format=der	application/x-x509-key; format=der	application/x-x509-key; format=der
+testDSAKEY.pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem
+testDSAPARAMS.pem	application/x-x509-dsa-parameters	application/x-x509-dsa-parameters	application/x-x509-dsa-parameters
+testDWF2010.dwf	model/vnd.dwf; version=6	model/vnd.dwf; version=6	model/vnd.dwf; version=6
+testDXF_ascii.dxf	image/vnd.dxf; format=ascii	image/vnd.dxf; format=ascii	image/vnd.dxf; format=ascii
+testDXF_ascii_no_header.dxf	image/vnd.dxf; format=ascii	image/vnd.dxf; format=ascii	image/vnd.dxf; format=ascii
+testDXF_ascii_win_newlines.dxf	image/vnd.dxf; format=ascii	image/vnd.dxf; format=ascii	image/vnd.dxf; format=ascii
+testDigilite.fdf	application/vnd.digilite.prolights	application/vnd.digilite.prolights	application/vnd.digilite.prolights
+testE57_header.e57	model/e57	model/e57	model/e57
+testEAC3.ac3	audio/eac3	audio/eac3	audio/eac3
+testEAR.ear	application/zip	application/x-tika-java-enterprise-archive	application/x-tika-java-enterprise-archive
+testECKEY.der	application/x-x509-key; format=der	application/x-x509-key; format=der	application/x-x509-key; format=der
+testECKEY.pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem
+testECPARAMS.pem	application/x-x509-ec-parameters	application/x-x509-ec-parameters	application/x-x509-ec-parameters
+testEndNoteImportFile.enw	application/x-endnote-refer	application/x-endnote-refer	application/x-endnote-refer
+testFITS.fits	application/fits	application/fits	application/fits
+testFITS_ShorterHeader.fits	application/fits	application/fits	application/fits
+testFLAC.flac	audio/x-flac	audio/x-flac	audio/x-flac
+testFLAC.oga	application/ogg	audio/ogg	audio/x-oggflac
+testFOXMAIL.box	application/x-foxmail	application/x-foxmail	application/x-foxmail
+testFreeBSD-x86-64	application/x-executable	application/x-executable	application/x-executable
+testGRAPHVIZd.dot	text/vnd.graphviz	text/vnd.graphviz	text/vnd.graphviz
+testGRAPHVIZdc.dot	text/vnd.graphviz	text/vnd.graphviz	text/vnd.graphviz
+testGRAPHVIZg.dot	text/vnd.graphviz	text/vnd.graphviz	text/vnd.graphviz
+testGeoGebra_classic.ggb	application/zip	application/vnd.geogebra.file	application/vnd.geogebra.file
+testGeoGebra_notes.ggs	application/zip	application/vnd.geogebra.slides	application/vnd.geogebra.slides
+testH.h	text/x-chdr	text/x-chdr	text/x-chdr
+testHFA.hfa	application/x-erdas-hfa	application/x-erdas-hfa	application/x-erdas-hfa
+testHTMLNoisyMetaEncoding_1.html	text/html	text/html	text/html
+testHTMLNoisyMetaEncoding_2.html	text/html	text/html	text/html
+testHTMLNoisyMetaEncoding_3.html	text/html	text/html	text/html
+testHTMLNoisyMetaEncoding_4.html	text/html	text/html	text/html
+testHTML_head.html	text/html	text/html	text/html
+testICO.ico	image/vnd.microsoft.icon	image/vnd.microsoft.icon	image/vnd.microsoft.icon
+testICalendar.ics	text/calendar	text/calendar	text/calendar
+testICalendar_w_prodId.ics	text/calendar	text/calendar	text/calendar
+testINDD.indd	application/x-adobe-indesign	application/x-adobe-indesign	application/x-adobe-indesign
+testIPA.ipa	application/zip	application/x-itunes-ipa	application/x-itunes-ipa
+testJAVAPROPS.properties	text/plain	text/x-java-properties	text/x-java-properties
+testJNILIB.jnilib	application/x-mach-o-universal	application/x-java-jnilib	application/x-java-jnilib
+testJPEG_MotionPhoto.jpg	image/jpeg	image/jpeg	image/jpeg
+testJavaHprofBinary	application/vnd.java.hprof	application/vnd.java.hprof	application/vnd.java.hprof
+testJavaHprofText	application/vnd.java.hprof.text	application/vnd.java.hprof.text	application/vnd.java.hprof.text
+testKML.kml	application/vnd.google-earth.kml+xml	application/vnd.google-earth.kml+xml	application/vnd.google-earth.kml+xml
+testLargeOLEDoc.doc	application/x-tika-msoffice	application/msword	application/msword
+testLotus123-lotusftp.123	application/vnd.lotus-1-2-3; version=97+9.x	application/vnd.lotus-1-2-3; version=97+9.x	application/vnd.lotus-1-2-3; version=97+9.x
+testLotus123-lotusftp.wk4	application/vnd.lotus-1-2-3; version=4	application/vnd.lotus-1-2-3; version=4	application/vnd.lotus-1-2-3; version=4
+testLotus123.wk1	application/vnd.lotus-1-2-3; version=2	application/vnd.lotus-1-2-3; version=2	application/vnd.lotus-1-2-3; version=2
+testLotus123.wk3	application/vnd.lotus-1-2-3; version=3	application/vnd.lotus-1-2-3; version=3	application/vnd.lotus-1-2-3; version=3
+testLotus123.wks	application/vnd.lotus-1-2-3; version=1	application/vnd.lotus-1-2-3; version=1	application/vnd.lotus-1-2-3; version=1
+testLotusEml.eml	message/rfc822	message/rfc822	message/rfc822
+testMARC.mrc	application/marc	application/marc	application/marc
+testMHTMLFirefox.mhtml	message/rfc822	multipart/related	multipart/related
+testMP3_id3_false_aac.mp3	audio/mpeg	audio/mpeg	audio/mpeg
+testMSWriteFile.wri	application/x-mswrite	application/x-mswrite	application/x-mswrite
+testMYSQL.MYD	application/octet-stream	application/x-mysql-misam-data	application/x-mysql-misam-data
+testMYSQL.MYI	application/x-mysql-misam-compressed-index	application/x-mysql-misam-compressed-index	application/x-mysql-misam-compressed-index
+testMYSQL.frm	application/x-mysql-table-definition	application/x-mysql-table-definition	application/x-mysql-table-definition
+testMacOS-arm64	application/x-mach-o-executable	application/x-mach-o-executable	application/x-mach-o-executable
+testMacOS-x86_64	application/x-mach-o-executable	application/x-mach-o-executable	application/x-mach-o-executable
+testMacOS-x86_64-arm64	application/x-mach-o-universal	application/x-mach-o-universal	application/x-mach-o-universal
+testMemgraph.memgraph	application/x-bplist	application/x-memgraph	application/x-bplist-memgraph
+testMessageNews.txt	message/news	message/news	message/news
+testNEF.nef	image/tiff	image/x-raw-nikon	image/x-raw-nikon
+testNLS1.nls	application/x-ms-nls	application/x-ms-nls	application/x-ms-nls
+testNLS2.nls	application/x-ms-nls	application/x-ms-nls	application/x-ms-nls
+testONIXMessage.xml	application/onix-message+xml	application/onix-message+xml	application/onix-message+xml
+testONIXMessageShort.xml	application/onix-message+xml	application/onix-message+xml	application/onix-message+xml
+testOPUS.opus	application/ogg	audio/opus	audio/opus
+testOS2BitmapArray	image/x-os2-graphics; charset=binary	image/x-os2-graphics; charset=binary	image/x-os2-graphics; charset=binary
+testOptionalHyphen.doc	application/x-tika-msoffice	application/msword	application/msword
+testOptionalHyphen.docx	application/x-tika-ooxml	application/vnd.openxmlformats-officedocument.wordprocessingml.document	application/vnd.openxmlformats-officedocument.wordprocessingml.document
+testOptionalHyphen.ppt	application/x-tika-msoffice	application/vnd.ms-powerpoint	application/vnd.ms-powerpoint
+testOptionalHyphen.pptx	application/x-tika-ooxml	application/vnd.openxmlformats-officedocument.presentationml.presentation	application/vnd.openxmlformats-officedocument.presentationml.presentation
+testOptionalHyphen.rtf	application/rtf	application/rtf	application/rtf
+testPBM.pbm	image/x-portable-bitmap	image/x-portable-bitmap	image/x-portable-bitmap
+testPCX.pcx	image/vnd.zbrush.pcx	image/vnd.zbrush.pcx	image/vnd.zbrush.pcx
+testPEF.pef	image/tiff	image/x-raw-pentax	image/x-raw-pentax
+testPGM.pgm	image/x-portable-graymap	image/x-portable-graymap	image/x-portable-graymap
+testPGPEncrypted.gpg	application/pgp-encrypted	application/pgp-encrypted	application/pgp-encrypted
+testPICT.pct	image/x-pict	image/x-pict	image/x-pict
+testPKCS17Sig-v2.xml.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS17Sig-v3.xml.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS17Sig-v4.xml.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS17Sig.xml.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_compressed_def_long.p7z	application/pkcs7-mime	application/pkcs7-mime	application/pkcs7-mime
+testPKCS7_signed_data_def.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPhoneNumberExtractor.odt	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text	application/vnd.oasis.opendocument.text
+testRDF.rdf	application/rdf+xml	application/rdf+xml	application/rdf+xml
+testRSAKEY.der	application/x-x509-key; format=der	application/x-x509-key; format=der	application/x-x509-key; format=der
+testRSAKEY.pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem
+testRSAKEYandCERT.p12	application/x-pkcs12	application/x-pkcs12	application/x-pkcs12
+testRSAKEYenc.der	application/x-x509-key; format=der	application/x-x509-key; format=der	application/x-x509-key; format=der
+testRSAKEYenc.pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem
+testRobots.txt	text/x-robots	text/x-robots	text/x-robots
+testRobots2.txt	text/x-robots	text/x-robots	text/x-robots
+testSTL-ascii.stl	model/x.stl-ascii	model/x.stl-ascii	model/x.stl-ascii
+testSTL-binary.stl	application/octet-stream	model/x.stl-binary	model/x.stl-binary
+testSolaris-x86-32	application/x-executable	application/x-executable	application/x-executable
+testStandardsExtractor.txt	text/plain	text/plain	text/plain
+testStarOffice-5.2-calc.sdc	application/vnd.stardivision.calc	application/vnd.stardivision.calc	application/vnd.stardivision.calc
+testStarOffice-5.2-draw.sda	application/vnd.stardivision.draw	application/vnd.stardivision.draw	application/vnd.stardivision.draw
+testStarOffice-5.2-impress.sdd	application/vnd.stardivision.impress	application/vnd.stardivision.impress	application/vnd.stardivision.impress
+testStarOffice-5.2-writer.sdw	application/vnd.stardivision.writer	application/vnd.stardivision.writer	application/vnd.stardivision.writer
+testStarOffice-6.0-calc.sxc	application/zip	application/vnd.sun.xml.calc	application/vnd.sun.xml.calc
+testStarOffice-6.0-draw.sxd	application/zip	application/vnd.sun.xml.draw	application/vnd.sun.xml.draw
+testStarOffice-6.0-draw.sxi	application/zip	application/vnd.sun.xml.impress	application/vnd.sun.xml.impress
+testStarOffice-6.0-writer-template.stw	application/zip	application/vnd.sun.xml.writer.template	application/vnd.sun.xml.writer.template
+testStarOffice-6.0-writer.sxw	application/zip	application/vnd.sun.xml.writer	application/vnd.sun.xml.writer
+testStataDTA.dta	application/x-stata-dta; version=13	application/x-stata-dta; version=13	application/x-stata-dta; version=13
+testStataDTA.txt	text/plain	text/plain	text/plain
+testTAR_no_magic.tar	text/plain	text/plain	application/x-tar
+testTIFF.tif	image/tiff	image/tiff	image/tiff
+testTXT-tika.axx	application/x-axcrypt	application/x-axcrypt	application/x-axcrypt
+testTXT.txt	text/plain	text/plain	text/plain
+testTXTNonASCIIUTF8.txt	text/plain	text/plain	text/plain
+testThunderbirdEml.eml	message/rfc822	message/rfc822	message/rfc822
+testTika4424.zip	application/zip	application/zip	application/vnd.google-earth.kmz
+testTinyPE.exe	application/x-msdownload; format=pe	application/x-msdownload; format=pe	application/x-msdownload; format=pe
+testVORBIS.ogg	audio/vorbis	audio/vorbis	audio/vorbis
+testVORCalcTemplate.vor	application/vnd.stardivision.calc	application/vnd.stardivision.calc	application/vnd.stardivision.calc
+testVORDrawTemplate.vor	application/vnd.stardivision.draw	application/vnd.stardivision.draw	application/vnd.stardivision.draw
+testVORImpressTemplate.vor	application/vnd.stardivision.impress	application/vnd.stardivision.impress	application/vnd.stardivision.impress
+testVORWriterTemplate.vor	application/vnd.stardivision.writer	application/vnd.stardivision.writer	application/vnd.stardivision.writer
+testVideoMp4.mp4	video/quicktime	video/mp4	video/mp4
+testWAR.war	application/zip	application/x-tika-java-web-archive	application/x-tika-java-web-archive
+testWEBM.webm	application/x-matroska	video/webm	video/webm
+testWMA.wma	audio/x-ms-wma	audio/x-ms-wma	audio/x-ms-wma
+testWMV.wmv	video/x-ms-wmv	video/x-ms-wmv	video/x-ms-wmv
+testWMV_WMV2.wmv	video/x-ms-wmv	video/x-ms-wmv	video/x-ms-wmv
+testWORKS.wps	application/x-tika-msoffice	application/vnd.ms-works	application/vnd.ms-works
+testWORKS2000.wps	application/x-tika-msoffice	application/vnd.ms-works	application/vnd.ms-works
+testWORKSWordProcessor3.0.wps	application/vnd.ms-works	application/vnd.ms-works	application/vnd.ms-works
+testWORKSWordProcessor4.0.wps	application/vnd.ms-works	application/vnd.ms-works	application/vnd.ms-works
+testWebVTT.vtt	text/vtt	text/vtt	text/vtt
+testWebVTT_header.vtt	text/vtt	text/vtt	text/vtt
+testWebVTT_simple.vtt	text/vtt	text/vtt	text/vtt
+testWebVTT_utf8.vtt	text/vtt	text/vtt	text/vtt
+testWindowsMediaMeta.asx	application/x-ms-asx	application/x-ms-asx	application/x-ms-asx
+testXDP.xdp	application/vnd.adobe.xdp+xml	application/vnd.adobe.xdp+xml	application/vnd.adobe.xdp+xml
+testXFDF.xfdf	application/vnd.adobe.xfdf	application/vnd.adobe.xfdf	application/vnd.adobe.xfdf
+testZipEntryNameCharsetShiftSJIS.zip	application/zip	application/zip	application/zip
+test_subrip.srt	application/x-subrip	application/x-subrip	application/x-subrip
+test_ttml.ttml	application/ttml+xml	application/ttml+xml	application/ttml+xml

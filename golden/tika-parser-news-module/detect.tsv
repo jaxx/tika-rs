@@ -1,0 +1,4 @@
+path	mimetypes	mimetypes+name	default
+rsstest_091.rss	application/rss+xml	application/rss+xml	application/rss+xml
+rsstest_20.rss	application/rss+xml	application/rss+xml	application/rss+xml
+testATOM.atom	application/atom+xml	application/atom+xml	application/atom+xml

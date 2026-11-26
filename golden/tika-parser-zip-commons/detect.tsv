@@ -1,0 +1,7 @@
+path	mimetypes	mimetypes+name	default
+testGeoGebra.ggb	application/zip	application/vnd.geogebra.file	application/vnd.geogebra.file
+testGeoGebraSlides.ggs	application/zip	application/vnd.geogebra.slides	application/vnd.geogebra.slides
+testGeoGebraTool.ggt	application/zip	application/vnd.geogebra.tool	application/vnd.geogebra.tool
+testJAR.jar	application/zip	application/java-archive	application/java-archive
+testKMZ.kmz	application/zip	application/vnd.google-earth.kmz	application/vnd.google-earth.kmz
+testWACZ.wacz	application/zip	application/zip	application/x-wacz

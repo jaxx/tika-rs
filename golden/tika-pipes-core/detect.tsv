@@ -1,0 +1,6 @@
+path	mimetypes	mimetypes+name	default
+basic_embedded.xml	application/xml	application/xml	application/xml
+file-list.txt	text/plain	text/plain	text/plain
+mock/embedded.xml	application/xml	application/xml	application/xml
+mock_times.xml	application/xml	application/xml	application/xml
+testOverlappingText.pdf	application/pdf	application/pdf	application/pdf

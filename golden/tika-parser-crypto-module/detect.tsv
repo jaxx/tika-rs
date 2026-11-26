@@ -1,0 +1,34 @@
+path	mimetypes	mimetypes+name	default
+MANIFEST.XML.TSD	application/timestamped-data	application/timestamped-data	application/timestamped-data
+Test1.txt.tsd	application/timestamped-data	application/timestamped-data	application/timestamped-data
+Test2.txt.tsd	application/timestamped-data	application/timestamped-data	application/timestamped-data
+Test3.docx.tsd	application/timestamped-data	application/timestamped-data	application/timestamped-data
+Test4.pdf.tsd	application/timestamped-data	application/timestamped-data	application/timestamped-data
+Test5.PNG.tsd	application/timestamped-data	application/timestamped-data	application/timestamped-data
+test.xml.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testCERT.der	application/x-x509-cert; format=der	application/x-x509-cert; format=der	application/x-x509-cert; format=der
+testCERT.pem	application/x-x509-cert; format=pem	application/x-x509-cert; format=pem	application/x-x509-cert; format=pem
+testDSAKEY.der	application/x-x509-key; format=der	application/x-x509-key; format=der	application/x-x509-key; format=der
+testDSAKEY.pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem
+testDSAPARAMS.pem	application/x-x509-dsa-parameters	application/x-x509-dsa-parameters	application/x-x509-dsa-parameters
+testDetached.p7s	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testECKEY.der	application/x-x509-key; format=der	application/x-x509-key; format=der	application/x-x509-key; format=der
+testECKEY.pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem
+testECPARAMS.pem	application/x-x509-ec-parameters	application/x-x509-ec-parameters	application/x-x509-ec-parameters
+testPKCS7_certs_only_def.p7c	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_certs_only_ind.p7c	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_compressed_def_long.p7z	application/pkcs7-mime	application/pkcs7-mime	application/pkcs7-mime
+testPKCS7_compressed_def_short.p7z	application/pkcs7-mime	application/pkcs7-mime	application/pkcs7-mime
+testPKCS7_compressed_ind.p7z	application/pkcs7-mime	application/pkcs7-mime	application/pkcs7-mime
+testPKCS7_digested.p7	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_enveloped_def.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_enveloped_ind.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_signature_def.p7s	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_signature_ind.p7s	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_signed_data_def.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_signed_data_def.pem	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testPKCS7_signed_data_ind.p7m	application/pkcs7-signature	application/pkcs7-signature	application/pkcs7-signature
+testRSAKEY.der	application/x-x509-key; format=der	application/x-x509-key; format=der	application/x-x509-key; format=der
+testRSAKEY.pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem	application/x-x509-key; format=pem
+testRSAKEYandCERT.p12	application/x-pkcs12	application/x-pkcs12	application/x-pkcs12
+testTSD_broken_pdf.tsd	application/timestamped-data	application/timestamped-data	application/timestamped-data

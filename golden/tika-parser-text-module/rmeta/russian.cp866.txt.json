@@ -1,0 +1,16 @@
+[ {
+  "Content-Encoding" : "IBM866",
+  "Content-Length" : "207",
+  "Content-Type" : "text/plain; charset=IBM866",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/plain",
+  "tk:detected-encoding" : "IBM866",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->IBM866[STATISTICAL](1.00)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "14",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "russian.cp866.txt",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;IBM866[STATISTICAL](1.00)\" />\n<meta name=\"tk:detected-encoding\" content=\"IBM866\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/plain\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"Content-Encoding\" content=\"IBM866\" />\n<meta name=\"tk:resource-name\" content=\"russian.cp866.txt\" />\n<meta name=\"Content-Length\" content=\"207\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.csv.TextAndCSVParser\" />\n<meta name=\"Content-Type\" content=\"text/plain; charset=IBM866\" />\n<title></title>\n</head>\n<body><p>Однажды, в студеную зимнюю пору,\nЯ из лесу вышел; был сильный мороз.\nГляжу, поднимается медленно в гору\nЛошадка, везущая хворосту воз.\nИ, шествуя важно, в спокойствии чинном,\nЛошадку ведет под уздцы мужичок\n</p>\n</body></html>"
+} ]

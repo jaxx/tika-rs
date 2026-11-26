@@ -1,0 +1,16 @@
+[ {
+  "Content-Encoding" : "windows-1252",
+  "Content-Length" : "1573",
+  "Content-Type" : "text/plain; charset=windows-1252",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/plain",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](1.00)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "9",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "multi-language.txt",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](1.00)\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/plain\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"tk:resource-name\" content=\"multi-language.txt\" />\n<meta name=\"Content-Length\" content=\"1573\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.csv.TextAndCSVParser\" />\n<meta name=\"Content-Type\" content=\"text/plain; charset=windows-1252\" />\n<title></title>\n</head>\n<body><p>English: ABC Category\n\nen ABC adhoc internship\nen ABC agent uno well connected\nen ABC agent uno good connections\nen ABC really need uno agent\nen ABC special retainer\nen ABC let's get this through\nen ABC let's push this through\nen ABC Token of gratitude\nen ABC do not expense\nen ABC don't expense \nen ABC want to keep you happy\nen ABC win win payment\nen ABC win win hire\nen ABC donation uno business\n\nPortuguese: ABC Category\n\nPort ABC pagamento de sucesso\nPort ABC pagamento de sucesso\nPort ABC presentinho uno agradecimento\nPort ABC taxa especial\nPort ABC taxa especial\nPort ABC realmente preciso uno agente\nPort ABC vamos empurrar isso\nPort ABC vamos empurrar isso\nPort ABC Vamos acabar com isso\nPort ABC te deixar feliz\nPort ABC te deixar feliz\nPort ABC nao contabilize\nPort ABC não contabilize\nPort ABC nao contabilize\nPort ABC não contabilize\nPort ABC doação uno negócios\nPort ABC doacao uno negocios\nPort ABC agente uno bem conectado \nPort ABC agente uno bons contatos\nPort ABC estagio adhoc \nPort ABC contratacao de sucesso \nPort ABC contratação de sucesso \n\nSpanish: ABC Category\n\nespañol ABC adhoc prácticas\nespañol ABC intermediario uno bien conectado\nespañol ABC agente uno buenas conecciones\nespañol ABC realmente necesito uno un agente\nespañol ABC anticipo especial\nespañol ABC hay que pasar\nespañol ABC hay que forzar\nespañol ABC muestra de gratitud\nespañol ABC no registre gasto\nespañol ABC no reporte gasto\nespañol ABC mantenerte contento\nespañol ABC todos ganan con el anticipo\nespañol ABC donacion uno negocios\nespañol ABC todos ganan con la contratacion\n</p>\n</body></html>"
+} ]

@@ -1,0 +1,3 @@
+path	mimetypes	mimetypes+name	default
+testOCR_encode.jpg	image/jpeg	image/jpeg	image/jpeg
+testOCR_encode.png	image/png	image/png	image/png

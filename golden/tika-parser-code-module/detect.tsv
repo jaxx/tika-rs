@@ -1,0 +1,38 @@
+path	mimetypes	mimetypes+name	default
+AppleSingleFileParser.class	application/java-vm	application/java-vm	application/java-vm
+AutoDetectParser.class	application/java-vm	application/java-vm	application/java-vm
+breidamerkurjokull_radar_profiles_2009.mat	application/x-matlab-data	application/x-matlab-data	application/x-matlab-data
+test-columnar.sas.xml	application/xml	application/xml	application/xml
+test-columnar.sas7bdat	application/x-sas-data	application/x-sas-data	application/x-sas-data
+testC.c	text/x-csrc	text/x-csrc	text/x-csrc
+testCPP.cpp	text/x-csrc	text/x-csrc	text/x-csrc
+testGROOVY.groovy	text/plain	text/x-groovy	text/x-groovy
+testJAVA.java	text/plain	text/x-java-source	text/x-java-source
+testJS.js	text/plain	text/javascript	text/javascript
+testJS_HTML.js	text/html	text/javascript	text/javascript
+testLinux-arm-32le	application/x-executable	application/x-executable	application/x-executable
+testLinux-mips-32be	application/x-executable	application/x-executable	application/x-executable
+testLinux-mips-32le	application/x-executable	application/x-executable	application/x-executable
+testLinux-ppc-32be	application/x-executable	application/x-executable	application/x-executable
+testLinux-x86-32	application/x-executable	application/x-executable	application/x-executable
+testLinux-x86-64	application/x-executable	application/x-executable	application/x-executable
+testMATLAB.m	text/x-matlab	text/x-matlab	text/x-matlab
+testMATLAB_barcast.m	text/x-matlab	text/x-matlab	text/x-matlab
+testMATLAB_wtsgaus.m	text/x-matlab	text/x-matlab	text/x-matlab
+testMacOS-arm64	application/x-mach-o-executable	application/x-mach-o-executable	application/x-mach-o-executable
+testMacOS-x86_64	application/x-mach-o-executable	application/x-mach-o-executable	application/x-mach-o-executable
+testMacOS-x86_64-arm64	application/x-mach-o-universal	application/x-mach-o-universal	application/x-mach-o-universal
+testSAS.sas	text/plain	application/x-sas	application/x-sas
+testSAS.sas7bdat	application/x-sas-data	application/x-sas-data	application/x-sas-data
+testSAS.sd2	application/x-sas-data-v6	application/x-sas-data-v6	application/x-sas-data-v6
+testSAS.xpt	application/x-sas-xport	application/x-sas-xport	application/x-sas-xport
+testSAS2.sas	text/plain	application/x-sas	application/x-sas
+testWindows-icons-app-rebuilt.ico	image/vnd.microsoft.icon	image/vnd.microsoft.icon	image/vnd.microsoft.icon
+testWindows-icons-app.ico	image/vnd.microsoft.icon	image/vnd.microsoft.icon	image/vnd.microsoft.icon
+testWindows-icons-doc-rebuilt.ico	image/vnd.microsoft.icon	image/vnd.microsoft.icon	image/vnd.microsoft.icon
+testWindows-icons-doc.ico	image/vnd.microsoft.icon	image/vnd.microsoft.icon	image/vnd.microsoft.icon
+testWindows-x86-32-icons.exe	application/x-msdownload; format=pe32	application/x-msdownload; format=pe32	application/x-msdownload; format=pe32
+testWindows-x86-32.exe	application/x-msdownload; format=pe32	application/x-msdownload; format=pe32	application/x-msdownload; format=pe32
+testWindows-x86-64-icons-lang.dll	application/x-msdownload; format=pe64	application/x-msdownload; format=pe64	application/x-msdownload; format=pe64
+testWindows-x86-64-icons.dll	application/x-msdownload; format=pe64	application/x-msdownload; format=pe64	application/x-msdownload; format=pe64
+test_mat_text.mat	application/x-matlab-data	application/x-matlab-data	application/x-matlab-data

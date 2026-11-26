@@ -1,0 +1,6 @@
+path	mimetypes	mimetypes+name	default
+multi-language.txt	text/plain	text/plain	text/plain
+resume.html	text/html	text/html	text/html
+testIgnoreCharset.txt	text/plain	text/plain	text/plain
+testTXT_win-1252.txt	text/plain	text/plain	text/plain
+test_ignore_IBM420.html	text/html	text/html	text/html

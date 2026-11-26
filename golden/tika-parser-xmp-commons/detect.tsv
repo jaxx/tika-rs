@@ -1,0 +1,5 @@
+path	mimetypes	mimetypes+name	default
+testJPEG_commented.jpg	image/jpeg	image/jpeg	image/jpeg
+testJPEG_commented_pspcs2mac.jpg	image/jpeg	image/jpeg	image/jpeg
+testJPEG_commented_xnviewmp026.jpg	image/jpeg	image/jpeg	image/jpeg
+testXMP.xmp	text/plain	application/rdf+xml	application/rdf+xml

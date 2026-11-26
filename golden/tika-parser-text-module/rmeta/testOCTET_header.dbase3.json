@@ -1,0 +1,12 @@
+[ {
+  "Content-Length" : "194",
+  "Content-Type" : "application/x-dbf; format=FoxBASE_plus",
+  "dcterms:modified" : "2000-07-06T00:00:00Z",
+  "tk:content-type-magic-detected" : "application/x-dbf",
+  "tk:embedded-depth" : "0",
+  "tk:exception:container-exception" : "org.apache.tika.exception.TikaException: Expecting space or asterisk at beginning of record, not:10\n\tat org.apache.tika.parser.dbf.DBFReader.fillRow(DBFReader.java:133)\n\tat org.apache.tika.parser.dbf.DBFReader.next(DBFReader.java:106)\n\tat org.apache.tika.parser.dbf.DBFParser.parse(DBFParser.java:92)\n\tat org.apache.tika.parser.CompositeParser.parse(CompositeParser.java:361)\n\tat org.apache.tika.parser.CompositeParser.parse(CompositeParser.java:361)\n\tat org.apache.tika.parser.AutoDetectParser.parse(AutoDetectParser.java:205)\n\tat org.apache.tika.parser.RecursiveParserWrapper.parse(RecursiveParserWrapper.java:172)\n\tat GoldenGen.rmeta(GoldenGen.java:107)\n\tat GoldenGen.main(GoldenGen.java:52)\n",
+  "tk:parse-time-millis" : "18",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.dbf.DBFParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.dbf.DBFParser" ],
+  "tk:resource-name" : "testOCTET_header.dbase3"
+} ]

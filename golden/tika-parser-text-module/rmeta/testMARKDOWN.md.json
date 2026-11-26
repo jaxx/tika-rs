@@ -1,0 +1,16 @@
+[ {
+  "Content-Encoding" : "UTF-8",
+  "Content-Length" : "320",
+  "Content-Type" : "text/markdown; charset=UTF-8",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/markdown",
+  "tk:detected-encoding" : "UTF-8",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->UTF-8[STRUCTURAL]",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "97",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.markdown.MarkdownParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.markdown.MarkdownParser" ],
+  "tk:resource-name" : "testMARKDOWN.md",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;UTF-8[STRUCTURAL]\" />\n<meta name=\"tk:detected-encoding\" content=\"UTF-8\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/markdown\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"Content-Encoding\" content=\"UTF-8\" />\n<meta name=\"tk:resource-name\" content=\"testMARKDOWN.md\" />\n<meta name=\"Content-Length\" content=\"320\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.markdown.MarkdownParser\" />\n<meta name=\"Content-Type\" content=\"text/markdown; charset=UTF-8\" />\n<title></title>\n</head>\n<body><h1>Title</h1>\n<p>Some <strong>bold</strong> and <em>italic</em> and <del>struck</del> text with <code>inline</code> code.</p>\n<ul>\t<li>one</li>\n\t<li>two</li>\n</ul>\n<ol start=\"3\">\t<li>third</li>\n\t<li>fourth</li>\n</ol>\n<blockquote><p>a quote</p>\n</blockquote>\n<pre><code class=\"language-java\" data-info=\"java title=&quot;Example&quot;\">System.out.println(\"hi\");\n</code></pre>\n<p><a href=\"https://example.com\">link</a></p>\n<table><thead><tr>\t<th align=\"left\">L</th>\t<th align=\"center\">C</th>\t<th align=\"right\">R</th></tr>\n</thead><tbody><tr>\t<td align=\"left\">a</td>\t<td align=\"center\">b</td>\t<td align=\"right\">c</td></tr>\n</tbody></table>\n<p><img src=\"img.png\" alt=\"see config.json for details\" title=\"Tika\" /></p>\n<p>Café naïve résumé</p>\n</body></html>"
+} ]

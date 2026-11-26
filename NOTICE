@@ -1,0 +1,6 @@
+tika-rs
+A Rust port of Apache Tika.
+
+This product includes software and data files derived from Apache Tika
+(https://tika.apache.org/), developed at The Apache Software Foundation
+(http://www.apache.org/), licensed under the Apache License, Version 2.0.

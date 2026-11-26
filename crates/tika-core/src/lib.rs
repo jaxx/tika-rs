@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+
+//! Core of tika-rs, a port of `tika-core` (`org.apache.tika`).
+
+pub mod mime;
+pub mod util;

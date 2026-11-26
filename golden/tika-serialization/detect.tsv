@@ -1,0 +1,3 @@
+path	mimetypes	mimetypes+name	default
+example.xml	application/xml	application/xml	application/xml
+testOverlappingText.pdf	application/pdf	application/pdf	application/pdf

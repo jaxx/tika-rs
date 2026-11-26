@@ -1,0 +1,18 @@
+[ {
+  "Content-Encoding" : "windows-1252",
+  "Content-Length" : "1869",
+  "Content-Type" : "text/html; charset=windows-1252",
+  "html:3DContent-Type" : "3D\"text/html;",
+  "html:3DGENERATOR" : "3D\"MSHTML",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/html",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "21",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "test_ignore_IBM420.html",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10)\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/html\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"html:3DGENERATOR\" content=\"3D&quot;MSHTML\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"tk:resource-name\" content=\"test_ignore_IBM420.html\" />\n<meta name=\"Content-Length\" content=\"1869\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"html:3DContent-Type\" content=\"3D&quot;text/html;\" />\n<meta name=\"Content-Type\" content=\"text/html; charset=windows-1252\" />\n<title></title>\n</head>\n<body>\r\nHi, Luis, good morning.\n\r\n \n\r\nPlease check your email =\r\nna=20\r\nCompany.\n\r\n \n\r\nDI 00/123456-7\n\r\nCompany: XXXXX Brazil\n\r\nHBL: QA123456789\r\nContainer: ASDF 999.888-0 =20\r\n0x99XX\n\r\n          &amp;nbs=\r\np;   =20\r\nCMAU 111.222-3\n\r\n          &amp;nbs=\r\np;   =20\r\nBHCU 111.222-3\n\r\nWeight�Äl��� Æl� B. 99.999,999 kg.\n\r\n \n\r\nI'll send a notice when documentation is ready =E7=E3o =20\r\n, .\n\r\n \n\r\n \n\r\n \n\r\nAtc,\n\r\n \n\r\nLuis Nassif \nGggg =\r\nAgency e=20\r\nCompany XXXXXXXX ltda\nABCDEFG Street=F9, 9 - conj 00\nTel :=20\r\n12-3456.7890\n</body></html>"
+} ]

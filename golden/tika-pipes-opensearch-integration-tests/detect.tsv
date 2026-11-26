@@ -1,0 +1,4 @@
+path	mimetypes	mimetypes+name	default
+fake_oom.xml	application/xml	application/xml	application/xml
+npe.xml	application/xml	application/xml	application/xml
+test_recursive_embedded.docx	application/x-tika-ooxml	application/vnd.openxmlformats-officedocument.wordprocessingml.document	application/vnd.openxmlformats-officedocument.wordprocessingml.document

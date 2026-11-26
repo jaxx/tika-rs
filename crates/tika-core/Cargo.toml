@@ -1,0 +1,13 @@
+[package]
+name = "tika-core"
+description = "Core types of tika-rs: media types, metadata, detection, parser framework"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+regex.workspace = true
+
+[lints]
+workspace = true

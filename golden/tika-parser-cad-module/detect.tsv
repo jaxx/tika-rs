@@ -1,0 +1,26 @@
+path	mimetypes	mimetypes+name	default
+architectural_-_annotation_scaling_and_multileaders.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testCADKEY.prt	application/x-prt	application/x-prt	application/x-prt
+testCADKEY2.prt	application/x-prt	application/x-prt	application/x-prt
+testDGN7.dgn	image/vnd.dgn; version=7	image/vnd.dgn; version=7	image/vnd.dgn; version=7
+testDGN8.dgn	application/x-tika-msoffice	application/x-tika-msoffice	image/vnd.dgn; version=8
+testDWG-AC1027.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWG-AC1032.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWG2000.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWG2004.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWG2004_no_header.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWG2007.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWG2010.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWG2010_custom_props.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2004.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2004DX.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2005.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2006.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2007.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2008.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2009.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2010.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech2011.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testDWGmech6.dwg	image/vnd.dwg	image/vnd.dwg	image/vnd.dwg
+testSKP_2017.skp	application/vnd.sketchup.skp	application/vnd.sketchup.skp	application/vnd.sketchup.skp
+testSKP_2026.skp	application/vnd.sketchup.skp	application/vnd.sketchup.skp	application/vnd.sketchup.skp
