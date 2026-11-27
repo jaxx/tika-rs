@@ -37,11 +37,14 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | wrapper stream that must rewind its source on `close()` (`LookaheadInputStream`) | borrows `&mut S`; `close()` rewinds, and `Drop` calls it (try-with-resources) |
 | `Metadata` (multi-valued string map) | `Metadata`: insertion-ordered `name → Vec<String>`; `Property` consts keep Java key strings exactly |
 | SAX `ContentHandler` + `XHTMLContentHandler` | `ContentHandler` trait (start/end element, characters) + `XhtmlWriter` helper; output handlers (text, xml, html, markdown) implement the trait |
-| `ParseContext` (class → object map) | `ParseContext` backed by a type map (`TypeId → Box<dyn Any>`) |
+| `ParseContext` (class → object map) | `parser::ParseContext`: `TypeId → Arc<dyn Any + Send + Sync>`; the key is the Rust type, and an interface key is its handle type (`context.set(Some(Arc<dyn Trait>))`); values are shared, as Java shares references |
+| `Detector` interface | `trait Detector: Debug + Send + Sync { fn detect(&self, Option<&mut TikaInputStream>, &mut Metadata, &ParseContext) -> io::Result<MediaType> }`; a detector that reads leaves the stream where it was (`mark`/`reset`) |
 | `Parser` interface | `trait Parser: Send + Sync { fn supported_types(&self, &ParseContext) -> ...; fn parse(&self, &mut TikaInput, &mut dyn ContentHandler, &mut Metadata, &ParseContext) -> Result<()> }` |
 | SPI / service-loader discovery | explicit registration in `tika-parsers-standard`, gated by cargo features |
 | `synchronized`, mutable singletons | build once, share immutably (`OnceLock`, `Arc`) |
-| Java regex | `regex` crate; translate Java-only syntax by hand (see below) |
+| Java regex written in Tika's code | `regex` crate; translate Java-only syntax by hand (see below) |
+| Java regex that is *data* (from `tika-mimetypes.xml`, config, users) matched against bytes | `java::regex::Latin1Regex` over `Latin1Text`: Java syntax and semantics (lookaround, backreferences, atomic groups, ASCII classes and case folding, Java line terminators) on fancy-regex |
+| `Integer.parseInt`, `Character.isDigit`, ... where Java's rules matter (Unicode digits, exact `NumberFormatException` messages) | `java::lang` |
 | JSON config (Tika 4.x) | `serde` structs (phase 3+) |
 | unchecked exceptions marking programmer error (`IllegalArgumentException`, `PropertyTypeException`, `IllegalStateException`, NPE) | `panic!` with the Java message; checked and data-dependent failures → `Result` |
 | interface of `Property` constants (`TikaCoreProperties`, `DublinCore`, ...) | module of `pub static X: LazyLock<Property>` declared with the `properties!` macro; aliases are `pub use` |

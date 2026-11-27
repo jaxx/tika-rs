@@ -3,6 +3,8 @@
 //! Helpers that reproduce Java standard-library semantics.
 
 pub mod io;
+pub mod lang;
+pub mod regex;
 pub mod time;
 
 /// Java `String.trim()`: strips every leading/trailing char `<= U+0020`

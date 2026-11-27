@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Port of `tika-core/src/test/java/org/apache/tika/io/TempBytesBudgetTest.java`.
-//! `TempLimits.apply(tis, context)` (needs `ParseContext`) is spelled out
-//! as its body: `tis.set_temp_budget(budget)`, then "throw if the budget's
-//! limit is reached" asserted as `is_limit_reached()`.
 
 mod common;
 
@@ -12,9 +9,21 @@ use std::sync::Arc;
 
 use common::{is_temp_limit, panic_msg};
 use tika_core::config::TempLimits;
+use tika_core::error::TikaError;
 use tika_core::io::{TempBytesBudget, TemporaryResources, TikaInputStream};
 use tika_core::java::io::ByteArrayInputStream;
 use tika_core::metadata::Metadata;
+use tika_core::parser::ParseContext;
+
+fn context_with(budget: &Arc<TempBytesBudget>) -> ParseContext {
+    let mut context = ParseContext::new();
+    context.set_arc(Some(budget.clone()));
+    context
+}
+
+fn is_temp_limit_err(r: tika_core::error::Result<()>) -> bool {
+    matches!(r, Err(TikaError::TempLimitReached { .. }))
+}
 
 const MB: usize = 1024 * 1024;
 
@@ -97,9 +106,10 @@ fn test_streams_share_one_budget() {
 // Java: TempBytesBudgetTest#testApplyUsesTheContextsBudget
 #[test]
 fn test_apply_uses_the_contexts_budget() {
-    let context_budget = TempLimits::new(MB as i64).new_budget();
+    let mut context = ParseContext::new();
+    context.set_arc(TempLimits::new(MB as i64).new_budget());
     let mut tis = TikaInputStream::get(ByteArrayInputStream::new(vec![0; 3 * MB]));
-    tis.set_temp_budget(context_budget);
+    TempLimits::apply(Some(&tis), Some(&context)).unwrap();
     assert!(is_temp_limit(&tis.get_path().unwrap_err()));
 }
 
@@ -107,8 +117,10 @@ fn test_apply_uses_the_contexts_budget() {
 #[test]
 fn test_no_budget_no_limit() {
     // limits alone do nothing: only a budget in the context is enforced
+    let mut context = ParseContext::new();
+    context.set(Some(TempLimits::new(MB as i64)));
     let mut tis = TikaInputStream::get(ByteArrayInputStream::new(vec![0; 3 * MB]));
-    tis.set_temp_budget(None);
+    TempLimits::apply(Some(&tis), Some(&context)).unwrap();
     let path = tis.get_path().unwrap();
     assert_eq!(3 * MB as u64, std::fs::metadata(path).unwrap().len());
     assert!(TempLimits::new(-1).new_budget().is_none());
@@ -150,15 +162,19 @@ fn test_close_does_not_charge_the_unflushed_tail() {
 #[test]
 fn test_reaching_the_limit_is_final() {
     let budget = budget(MB);
+    let context = context_with(&budget);
     let mut big = TikaInputStream::from_bytes(vec![0; 3 * MB]);
-    big.set_temp_budget(Some(budget.clone()));
+    TempLimits::apply(Some(&big), Some(&context)).unwrap();
     assert!(is_temp_limit(&big.get_path().unwrap_err()));
     drop(big);
     assert!(budget.is_limit_reached());
     assert_eq!(0, budget.reserved_bytes());
     // there is room again, but the task has failed
     let mut small = TikaInputStream::from_bytes(vec![0; 1024]);
-    assert!(budget.is_limit_reached(), "TempLimits.apply would throw");
+    assert!(is_temp_limit_err(TempLimits::apply(
+        Some(&small),
+        Some(&context)
+    )));
     small.set_temp_budget(Some(budget.clone()));
     assert!(is_temp_limit(&small.get_path().unwrap_err()));
 }
@@ -197,12 +213,12 @@ fn test_budget_set_late_counts_what_was_spooled() {
         assert_eq!(0, roomy.reserved_bytes(), "{name}");
 
         let tight = budget(MB);
+        let context = context_with(&tight);
         let mut tis = open(vec![0; 2 * MB]);
         tis.get_path().unwrap();
-        tis.set_temp_budget(Some(tight.clone()));
         assert!(
-            tight.is_limit_reached(),
-            "{name}: TempLimits.apply would throw"
+            is_temp_limit_err(TempLimits::apply(Some(&tis), Some(&context))),
+            "{name}"
         );
         drop(tis);
         assert_eq!(0, tight.reserved_bytes(), "{name}");

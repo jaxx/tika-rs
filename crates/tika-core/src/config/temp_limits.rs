@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! Port of `org.apache.tika.config.TempLimits` (the value type; the
-//! `ParseContext` helpers `get`, `seedBudget`, `apply`, `isReached` and
-//! `throwIfReached` arrive with `ParseContext`).
+//! Port of `org.apache.tika.config.TempLimits`.
 
 use std::fmt;
 use std::sync::Arc;
 
-use crate::io::TempBytesBudget;
+use crate::error::{Result, TikaError};
+use crate::io::{TempBytesBudget, TemporaryResources, TikaInputStream};
+use crate::parser::ParseContext;
 
 /// The per-task temp-file byte limit (`-1`: unlimited).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -51,6 +51,63 @@ impl TempLimits {
             return *self;
         }
         TempLimits::new(ceiling.max_temp_bytes)
+    }
+
+    /// `get(context)`: the context's limits, else the default.
+    pub fn get(context: Option<&ParseContext>) -> TempLimits {
+        context
+            .and_then(ParseContext::get::<TempLimits>)
+            .copied()
+            .unwrap_or_default()
+    }
+
+    /// `seedBudget(context)`: give the task a budget from its limits, unless
+    /// it already has one.
+    pub fn seed_budget(context: Option<&mut ParseContext>) {
+        let Some(context) = context else {
+            return;
+        };
+        let Some(limits) = context.get::<TempLimits>().copied() else {
+            return;
+        };
+        if context.get::<TempBytesBudget>().is_some() {
+            return;
+        }
+        if let Some(budget) = limits.new_budget() {
+            context.set_arc(Some(budget));
+        }
+    }
+
+    /// `apply(tis, context)`: charge `tis`'s temp files to the task's budget;
+    /// `Err(TempLimitReached)` if the task is already over it (Java throws
+    /// the unchecked `TempLimitReachedException`).
+    pub fn apply(tis: Option<&TikaInputStream>, context: Option<&ParseContext>) -> Result<()> {
+        if let (Some(tis), Some(context)) = (tis, context) {
+            tis.set_temp_budget(context.get_arc::<TempBytesBudget>());
+        }
+        Self::throw_if_reached(context)
+    }
+
+    /// `apply(tmp, context)`.
+    pub fn apply_to_resources(tmp: Option<&TemporaryResources>, context: Option<&ParseContext>) {
+        if let (Some(tmp), Some(context)) = (tmp, context) {
+            tmp.set_temp_budget(context.get_arc::<TempBytesBudget>());
+        }
+    }
+
+    /// `isReached(context)`.
+    pub fn is_reached(context: Option<&ParseContext>) -> bool {
+        context
+            .and_then(ParseContext::get::<TempBytesBudget>)
+            .is_some_and(TempBytesBudget::is_limit_reached)
+    }
+
+    /// `throwIfReached(context)`.
+    pub fn throw_if_reached(context: Option<&ParseContext>) -> Result<()> {
+        match context.and_then(ParseContext::get::<TempBytesBudget>) {
+            Some(b) if b.is_limit_reached() => Err(TikaError::temp_limit_reached(b.max_bytes())),
+            _ => Ok(()),
+        }
     }
 }
 

@@ -3,9 +3,11 @@
 //! Core of tika-rs, a port of `tika-core` (`org.apache.tika`).
 
 pub mod config;
+pub mod detect;
 pub mod error;
 pub mod io;
 pub mod java;
 pub mod metadata;
 pub mod mime;
+pub mod parser;
 pub mod utils;

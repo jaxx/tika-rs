@@ -142,6 +142,15 @@ impl Metadata {
         Self::with_limiter(Box::new(AcceptAllLimiter))
     }
 
+    /// `Metadata.newInstance(context)`: limited by the context's
+    /// write-limiter factory, if it has one.
+    pub fn new_instance(context: Option<&crate::parser::ParseContext>) -> Self {
+        match context.and_then(|c| c.get::<crate::parser::WriteLimiterFactory>()) {
+            Some(factory) => Self::with_limiter(factory.new_instance()),
+            None => Self::new(),
+        }
+    }
+
     pub fn with_limiter(limiter: Box<dyn MetadataWriteLimiter>) -> Self {
         Metadata {
             data: MetadataData::new(),

@@ -13,6 +13,7 @@ indexmap = "2"
 log = "0.4"
 thiserror = "2"
 regex = "1"
+fancy-regex = "0.20"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
