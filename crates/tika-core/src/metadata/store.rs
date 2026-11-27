@@ -171,6 +171,17 @@ impl Metadata {
         self.data.keys().map(String::as_str)
     }
 
+    /// Names in Java's `names()` order: `HashMap` bucket order, for output
+    /// that must match Java (the XHTML `<meta>` list). The table is sized
+    /// from the current names (Java's never shrinks after a removal).
+    pub fn java_names(&self) -> Vec<&str> {
+        let mut m = crate::java::util::JavaHashMap::new();
+        for name in self.names() {
+            m.put(name, name);
+        }
+        m.iter().map(|(_, name)| *name).collect()
+    }
+
     /// First value.
     pub fn get<K: MetadataKey + ?Sized>(&self, key: &K) -> Option<&str> {
         self.get_values(key).first().map(String::as_str)

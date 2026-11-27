@@ -18,22 +18,29 @@
 //! Lengths that Java counts in `char`s are counted in UTF-16 units.
 
 mod attributes;
+mod body_content_handler;
 mod content_handler_decorator;
+mod safe_content_handler;
 mod tee_content_handler;
 mod text_content_handler;
 mod to_text_content_handler;
 mod to_xml_content_handler;
 mod write_out_content_handler;
+mod xhtml_content_handler;
+pub mod xpath;
 
 use std::sync::Arc;
 
 pub use attributes::Attributes;
+pub use body_content_handler::BodyContentHandler;
 pub use content_handler_decorator::ContentHandlerDecorator;
+pub use safe_content_handler::{SafeContentHandler, is_invalid_xml};
 pub use tee_content_handler::TeeContentHandler;
 pub use text_content_handler::TextContentHandler;
 pub use to_text_content_handler::ToTextContentHandler;
 pub use to_xml_content_handler::{ToHtmlContentHandler, ToXmlContentHandler};
 pub use write_out_content_handler::{WriteLimiter, WriteOutContentHandler};
+pub use xhtml_content_handler::{ENDLINE, SaxOutputConfig, XHTML, XhtmlContentHandler};
 
 use crate::error::TikaError;
 

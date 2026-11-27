@@ -36,7 +36,6 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | `java.io.File` / `URL` / `URI` factories | `Path` only; `file:` URLs → `from_path`. Network URLs are out of scope |
 | wrapper stream that must rewind its source on `close()` (`LookaheadInputStream`) | borrows `&mut S`; `close()` rewinds, and `Drop` calls it (try-with-resources) |
 | `Metadata` (multi-valued string map) | `Metadata`: insertion-ordered `name → Vec<String>`; `Property` consts keep Java key strings exactly |
-| `XHTMLContentHandler` | planned: a decorator over `sax::ContentHandler` (see the `ContentHandler` row below) |
 | `ParseContext` (class → object map) | `parser::ParseContext`: `TypeId → Arc<dyn Any + Send + Sync>`; the key is the Rust type, and an interface key is its handle type (`context.set(Some(Arc<dyn Trait>))`); values are shared, as Java shares references |
 | `Detector` interface | `trait Detector: Debug + Send + Sync { fn detect(&self, Option<&mut TikaInputStream>, &mut Metadata, &ParseContext) -> io::Result<MediaType> }`; a detector that reads leaves the stream where it was (`mark`/`reset`) |
 | `Parser` interface | `trait Parser: Send + Sync { fn supported_types(&self, &ParseContext) -> ...; fn parse(&self, &mut TikaInput, &mut dyn ContentHandler, &mut Metadata, &ParseContext) -> Result<()> }` |
@@ -47,6 +46,9 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | Java subclass of a concrete handler (`ToHTMLContentHandler extends ToXMLContentHandler`) | wrap the parent and return it from `delegate()`; reach into its fields (same module) for what the override touches |
 | output that depends on `HashMap` iteration order | `java::util::JavaHashMap` (Java's bucket order) |
 | `java.io.Writer` sink | `java::io::Writer` trait (`write_str`, `flush`, `content()` for `StringWriter`'s `toString`) |
+| small closed class hierarchy compared by identity (`sax.xpath.Matcher` and subclasses, `Matcher.FAIL`) | one enum shared as `Arc<Enum>`; singletons are `LazyLock<Arc<_>>` statics; `==` is `Arc::ptr_eq` |
+| `protected` predicate a subclass overrides (`SafeContentHandler.isInvalid(int)`) | a `fn` pointer field set by an extra constructor (`with_validity`); the subclass wraps the parent and passes its own |
+| Java `HashMap`-ordered `Metadata.names()` reaching output | `Metadata::java_names()` (`names()` stays insertion-ordered) |
 | `synchronized`, mutable singletons | build once, share immutably (`OnceLock`, `Arc`) |
 | Java regex written in Tika's code | `regex` crate; translate Java-only syntax by hand (see below) |
 | back-reference to an owner that equals/orders/hashes by one key (`Magic`/`RootXML` → `MimeType`) | hold the key (`MediaType`); the owner is looked up through the registry |
