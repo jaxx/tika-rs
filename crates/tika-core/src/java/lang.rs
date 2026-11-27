@@ -161,6 +161,108 @@ fn simple<I: Iterator<Item = char>>(c: u32, f: fn(char) -> I) -> u32 {
     }
 }
 
+/// `new String(bytes, StandardCharsets.UTF_8)`: the JDK's own decoder,
+/// whose malformed-input replacement differs from Rust's lossy (WHATWG)
+/// decoding: an encoded surrogate (`ED A0 80`) is one U+FFFD, and a
+/// sequence cut off by the end of the input is one U+FFFD for all of it.
+pub fn new_string_utf8(src: &[u8]) -> String {
+    const REPL: char = '\u{FFFD}';
+    let cont = |b: u8| b & 0xC0 == 0x80;
+    let mut out = String::with_capacity(src.len());
+    let sl = src.len();
+    let mut sp = 0;
+    while sp < sl {
+        let b1 = src[sp];
+        sp += 1;
+        if b1 < 0x80 {
+            out.push(char::from(b1));
+        } else if b1 & 0xE0 == 0xC0 && b1 & 0x1E != 0 {
+            // C2..DF
+            if sp < sl {
+                let b2 = src[sp];
+                sp += 1;
+                if !cont(b2) {
+                    out.push(REPL);
+                    sp -= 1;
+                } else {
+                    let c = (u32::from(b1 & 0x1F) << 6) | u32::from(b2 & 0x3F);
+                    out.push(char::from_u32(c).unwrap_or(REPL));
+                }
+                continue;
+            }
+            out.push(REPL);
+            break;
+        } else if b1 & 0xF0 == 0xE0 {
+            let malformed3_2 = |b2: u8| (b1 == 0xE0 && b2 & 0xE0 == 0x80) || !cont(b2);
+            if sp + 1 < sl {
+                let (b2, b3) = (src[sp], src[sp + 1]);
+                sp += 2;
+                if malformed3_2(b2) || !cont(b3) {
+                    out.push(REPL);
+                    // malformed3: 1 if the second byte is bad, else 2
+                    sp = sp - 3 + if malformed3_2(b2) { 1 } else { 2 };
+                } else {
+                    let c = (u32::from(b1 & 0x0F) << 12)
+                        | (u32::from(b2 & 0x3F) << 6)
+                        | u32::from(b3 & 0x3F);
+                    // a surrogate is malformed (all three bytes)
+                    out.push(char::from_u32(c).unwrap_or(REPL));
+                }
+                continue;
+            }
+            if sp < sl && malformed3_2(src[sp]) {
+                out.push(REPL);
+                continue;
+            }
+            out.push(REPL);
+            break;
+        } else if b1 & 0xF8 == 0xF0 {
+            let malformed4_2 = |b2: u8| {
+                (b1 == 0xF0 && !(0x90..=0xBF).contains(&b2))
+                    || (b1 == 0xF4 && b2 & 0xF0 != 0x80)
+                    || !cont(b2)
+            };
+            if sp + 2 < sl {
+                let (b2, b3, b4) = (src[sp], src[sp + 1], src[sp + 2]);
+                sp += 3;
+                let uc = (u32::from(b1 & 0x07) << 18)
+                    | (u32::from(b2 & 0x3F) << 12)
+                    | (u32::from(b3 & 0x3F) << 6)
+                    | u32::from(b4 & 0x3F);
+                if !cont(b2) || !cont(b3) || !cont(b4) || !(0x10000..=0x10FFFF).contains(&uc) {
+                    out.push(REPL);
+                    // malformed4
+                    sp -= 4;
+                    sp += if b1 > 0xF4 || malformed4_2(b2) {
+                        1
+                    } else if !cont(b3) {
+                        2
+                    } else {
+                        3
+                    };
+                } else {
+                    out.push(char::from_u32(uc).unwrap_or(REPL));
+                }
+                continue;
+            }
+            if b1 > 0xF4 || (sp < sl && malformed4_2(src[sp])) {
+                out.push(REPL);
+                continue;
+            }
+            sp += 1;
+            if sp < sl && !cont(src[sp]) {
+                out.push(REPL);
+                continue;
+            }
+            out.push(REPL);
+            break;
+        } else {
+            out.push(REPL);
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! Port of `MimeDetectionTest`. Pending (needs `DefaultDetector`):
-//! `testTextHeaderOnBinaryBodyIsNotText`. `testUrlOnly` is unused in Java.
+//! Port of `MimeDetectionTest`. `testUrlOnly` is unused in Java.
 
 mod common;
 
@@ -9,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
 
 use common::JavaRandom;
-use tika_core::detect::Detector;
+use tika_core::detect::{DefaultDetector, Detector};
 use tika_core::io::TikaInputStream;
 use tika_core::java::io::ByteArrayInputStream;
 use tika_core::metadata::{Metadata, http_headers, tika_core_properties};
@@ -902,4 +901,36 @@ fn test_lying_declared_length_does_not_truncate_magic() {
         .detect(Some(&mut tis), &mut metadata, &ParseContext::new())
         .unwrap();
     assert_eq!(mt("application/pdf"), t);
+}
+
+// Java: MimeDetectionTest#testTextHeaderOnBinaryBodyIsNotText
+#[test]
+fn test_text_header_on_binary_body_is_not_text() {
+    // BSB/KAP chart: text header lines, then 0x1A 0x00 and raster bytes
+    let mut header = String::from("VER/2.0\r\nBSB/NA=Mallorca,NU=1\r\n");
+    let mut i = 0;
+    while header.len() < 1900 {
+        header.push_str(&format!(
+            "RGB/{i},{},{},{}\r\n",
+            i * 7 % 256,
+            i * 13 % 256,
+            i * 3 % 256
+        ));
+        i += 1;
+    }
+    let text = header.into_bytes();
+    let mut raster = vec![0u8; 4000];
+    JavaRandom::new(42).next_bytes(&mut raster);
+    let mut kap = text.clone();
+    kap.extend_from_slice(&[0x1A, 0]);
+    kap.extend_from_slice(&raster);
+    let detector = DefaultDetector::new();
+    let run = |bytes: &[u8]| {
+        let mut tis = TikaInputStream::from_bytes(bytes.to_vec());
+        detector
+            .detect(Some(&mut tis), &mut Metadata::new(), &ParseContext::new())
+            .unwrap()
+    };
+    assert_eq!(*OCTET_STREAM, run(&kap));
+    assert_eq!(*TEXT_PLAIN, run(&text));
 }

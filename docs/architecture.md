@@ -40,7 +40,9 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | `ParseContext` (class → object map) | `parser::ParseContext`: `TypeId → Arc<dyn Any + Send + Sync>`; the key is the Rust type, and an interface key is its handle type (`context.set(Some(Arc<dyn Trait>))`); values are shared, as Java shares references |
 | `Detector` interface | `trait Detector: Debug + Send + Sync { fn detect(&self, Option<&mut TikaInputStream>, &mut Metadata, &ParseContext) -> io::Result<MediaType> }`; a detector that reads leaves the stream where it was (`mark`/`reset`) |
 | `Parser` interface | `trait Parser: Send + Sync { fn supported_types(&self, &ParseContext) -> ...; fn parse(&self, &mut TikaInput, &mut dyn ContentHandler, &mut Metadata, &ParseContext) -> Result<()> }` |
-| SPI / service-loader discovery | explicit registration in `tika-parsers-standard`, gated by cargo features |
+| SPI / service-loader discovery | explicit registration in `tika-parsers-standard`, gated by cargo features; a component that loads providers (`DefaultDetector`) takes them as an explicit list |
+| class identity (`getClass().getName()`, exclude-by-class, `CompareUtils.compareClassName`) | a `class_name()` trait method defaulting to `std::any::type_name::<Self>()`; "Tika's own class" means a type in a `tika_*` crate |
+| `new String(bytes, UTF_8)` / `URLDecoder.decode` where malformed input is possible | `java::lang::new_string_utf8` / `java::net::url_decode` (JDK replacement rules and messages), not `String::from_utf8_lossy` |
 | `synchronized`, mutable singletons | build once, share immutably (`OnceLock`, `Arc`) |
 | Java regex written in Tika's code | `regex` crate; translate Java-only syntax by hand (see below) |
 | back-reference to an owner that equals/orders/hashes by one key (`Magic`/`RootXML` → `MimeType`) | hold the key (`MediaType`); the owner is looked up through the registry |

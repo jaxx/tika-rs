@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Port of `tika-core/src/test/java/org/apache/tika/detect/MagicDetectorTest.java`.
-//! - **pending** (needs `DefaultDetector`): `testBZ2Detection`.
 //! - `matches(null)` in `testMatchesByteArrayRegEx` is n/a (no null slice).
 
 mod common;
@@ -10,7 +9,7 @@ use std::io::{self, Read};
 use std::sync::Arc;
 
 use common::panic_msg;
-use tika_core::detect::{Detector, MagicDetector};
+use tika_core::detect::{DefaultDetector, Detector, MagicDetector};
 use tika_core::io::TikaInputStream;
 use tika_core::java::io::InputStream;
 use tika_core::metadata::Metadata;
@@ -465,4 +464,27 @@ fn unescape(s: &str) -> String {
         .replace("&quot;", "\"")
         .replace("&apos;", "'")
         .replace("&amp;", "&")
+}
+
+// Java: MagicDetectorTest#testBZ2Detection
+#[test]
+fn test_bz2_detection() {
+    let detector = DefaultDetector::new();
+    for bz2 in [
+        "bzip2-8-file.txt.bz2",
+        "empty-file.txt.bz2",
+        "lbzip2-8-file.txt.bz2",
+        "small-file.txt.bz2",
+        "test-file-1.csv.bz2",
+        "test-file-2.csv.bz2",
+    ] {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("tests/fixtures/detect/bz2")
+            .join(bz2);
+        let mut tis = TikaInputStream::from_bytes(std::fs::read(path).unwrap());
+        let t = detector
+            .detect(Some(&mut tis), &mut Metadata::new(), &ParseContext::new())
+            .unwrap();
+        assert_eq!("application/x-bzip2", t.to_string(), "{bz2}");
+    }
 }

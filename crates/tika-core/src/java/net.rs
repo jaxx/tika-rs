@@ -203,6 +203,83 @@ impl JavaUri {
     }
 }
 
+/// `URLDecoder.decode(s, UTF_8)`: `+` is a space, `%XX` runs are decoded
+/// as UTF-8 (the JDK's replacement rules). Panics with Java's
+/// `IllegalArgumentException` message on a bad or incomplete escape.
+pub fn url_decode(s: &str) -> String {
+    let u: Vec<u16> = s.encode_utf16().collect();
+    let n = u.len();
+    let mut out: Vec<u16> = Vec::with_capacity(n);
+    let pct = u16::from(b'%');
+    let mut i = 0;
+    while i < n {
+        let c = u[i];
+        if c == u16::from(b'+') {
+            out.push(u16::from(b' '));
+            i += 1;
+        } else if c == pct {
+            let mut bytes = Vec::new();
+            let mut c = c;
+            while i + 2 < n && c == pct {
+                let v = parse_int_units(&u[i + 1..i + 3], 16).unwrap_or_else(|e| {
+                    panic!("URLDecoder: Illegal hex characters in escape (%) pattern - {e}")
+                });
+                if v < 0 {
+                    panic!(
+                        "URLDecoder: Illegal hex characters in escape (%) pattern - negative value"
+                    );
+                }
+                bytes.push(v as u8);
+                i += 3;
+                if i < n {
+                    c = u[i];
+                }
+            }
+            if i < n && c == pct {
+                panic!("URLDecoder: Incomplete trailing escape (%) pattern");
+            }
+            out.extend(crate::java::lang::new_string_utf8(&bytes).encode_utf16());
+        } else {
+            out.push(c);
+            i += 1;
+        }
+    }
+    String::from_utf16_lossy(&out)
+}
+
+/// `Integer.parseInt(CharSequence, begin, end, radix)` over UTF-16 units;
+/// `Err` is the `NumberFormatException` message.
+fn parse_int_units(s: &[u16], radix: u32) -> Result<i32, String> {
+    let error = |i: usize| format!("Error at index {i} in: \"{}\"", String::from_utf16_lossy(s));
+    let mut i = 0;
+    let mut negative = false;
+    if s.is_empty() {
+        return Err(error(0));
+    }
+    if s[0] < u16::from(b'0') {
+        if s[0] == u16::from(b'-') {
+            negative = true;
+        } else if s[0] != u16::from(b'+') {
+            return Err(error(0));
+        }
+        i += 1;
+        if i == s.len() {
+            return Err(error(i));
+        }
+    }
+    let mut result: i64 = 0;
+    while i < s.len() {
+        let d = crate::java::lang::digit(u32::from(s[i]), radix).ok_or_else(|| error(i))?;
+        result = result * i64::from(radix) + i64::from(d);
+        if result > i64::from(i32::MAX) + 1 {
+            return Err(error(i));
+        }
+        i += 1;
+    }
+    let v = if negative { -result } else { result };
+    i32::try_from(v).map_err(|_| error(s.len() - 1))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -240,6 +317,97 @@ mod tests {
             "a#b#c",
         ] {
             assert_eq!(Err(UriSyntaxError), JavaUri::parse(s), "{s}");
+        }
+    }
+
+    /// `URLDecoder.decode(s, "UTF-8")` on JDK 21 (generated in Docker).
+    const URL_DECODE: &[(&str, Result<&str, &str>)] = &[
+        ("text%2Etxt", Ok("text.txt")),
+        ("a+b", Ok("a b")),
+        ("%C3%A9", Ok("\u{e9}")),
+        ("%e9", Ok("\u{fffd}")),
+        ("%e9x", Ok("\u{fffd}x")),
+        (
+            "%zz",
+            Err(
+                "URLDecoder: Illegal hex characters in escape (%) pattern - Error at index 0 in: \"zz\"",
+            ),
+        ),
+        (
+            "%-1",
+            Err("URLDecoder: Illegal hex characters in escape (%) pattern - negative value"),
+        ),
+        ("%+41", Ok("\u{4}1")),
+        (
+            "a%4",
+            Err("URLDecoder: Incomplete trailing escape (%) pattern"),
+        ),
+        (
+            "%",
+            Err("URLDecoder: Incomplete trailing escape (%) pattern"),
+        ),
+        (
+            "%41%zz",
+            Err(
+                "URLDecoder: Illegal hex characters in escape (%) pattern - Error at index 0 in: \"zz\"",
+            ),
+        ),
+        (
+            "x%",
+            Err("URLDecoder: Incomplete trailing escape (%) pattern"),
+        ),
+        (
+            "%%41",
+            Err(
+                "URLDecoder: Illegal hex characters in escape (%) pattern - Error at index 0 in: \"%4\"",
+            ),
+        ),
+        (
+            "%4",
+            Err("URLDecoder: Incomplete trailing escape (%) pattern"),
+        ),
+        ("%ED%A0%80", Ok("\u{fffd}")),
+        ("%F0%9F%98%80", Ok("\u{1f600}")),
+        ("%41+%42", Ok("A B")),
+        (
+            "%41%4",
+            Err("URLDecoder: Incomplete trailing escape (%) pattern"),
+        ),
+        ("%-0", Ok("\u{0}")),
+        (
+            "%0g",
+            Err(
+                "URLDecoder: Illegal hex characters in escape (%) pattern - Error at index 1 in: \"0g\"",
+            ),
+        ),
+        (
+            "%+-1",
+            Err(
+                "URLDecoder: Illegal hex characters in escape (%) pattern - Error at index 1 in: \"+-\"",
+            ),
+        ),
+        (
+            "%\u{e9}1",
+            Err(
+                "URLDecoder: Illegal hex characters in escape (%) pattern - Error at index 0 in: \"\u{e9}1\"",
+            ),
+        ),
+    ];
+
+    #[test]
+    fn url_decode_matches_java() {
+        for &(input, expected) in URL_DECODE {
+            let ours = std::panic::catch_unwind(|| url_decode(input)).map_err(|e| {
+                e.downcast_ref::<String>()
+                    .cloned()
+                    .or_else(|| e.downcast_ref::<&str>().map(|s| s.to_string()))
+                    .unwrap_or_default()
+            });
+            assert_eq!(
+                expected.map(String::from).map_err(String::from),
+                ours,
+                "{input:?}"
+            );
         }
     }
 }
