@@ -167,3 +167,50 @@ pub fn read_channel(ch: &mut tika_core::io::SeekableByteChannel) -> Vec<u8> {
     }
     buf
 }
+
+/// `java.util.Random` (the 48-bit LCG), for tests that seed it.
+pub struct JavaRandom(u64);
+
+impl JavaRandom {
+    const MULTIPLIER: u64 = 0x5DEECE66D;
+    const MASK: u64 = (1 << 48) - 1;
+
+    pub fn new(seed: i64) -> Self {
+        JavaRandom((seed as u64 ^ Self::MULTIPLIER) & Self::MASK)
+    }
+
+    fn next(&mut self, bits: u32) -> i32 {
+        self.0 = (self.0.wrapping_mul(Self::MULTIPLIER).wrapping_add(0xB)) & Self::MASK;
+        (self.0 >> (48 - bits)) as i32
+    }
+
+    pub fn next_int(&mut self) -> i32 {
+        self.next(32)
+    }
+
+    /// `nextInt(bound)`.
+    pub fn next_int_bound(&mut self, bound: i32) -> i32 {
+        assert!(bound > 0);
+        if bound & -bound == bound {
+            return ((i64::from(bound) * i64::from(self.next(31))) >> 31) as i32;
+        }
+        loop {
+            let bits = self.next(31);
+            let val = bits % bound;
+            if bits.wrapping_sub(val).wrapping_add(bound - 1) >= 0 {
+                return val;
+            }
+        }
+    }
+
+    /// `nextBytes`: four bytes per `nextInt`, low byte first.
+    pub fn next_bytes(&mut self, bytes: &mut [u8]) {
+        for chunk in bytes.chunks_mut(4) {
+            let mut rnd = self.next_int();
+            for b in chunk {
+                *b = rnd as u8;
+                rnd >>= 8;
+            }
+        }
+    }
+}

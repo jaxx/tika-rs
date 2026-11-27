@@ -3,11 +3,18 @@
 //! Port of `org.apache.tika.detect` (as needed so far).
 
 mod magic_detector;
+pub mod text_binary_classifier;
+mod text_detector;
+mod text_statistics;
+mod xml_root_extractor;
 
 use std::fmt;
 use std::io;
 
 pub use magic_detector::MagicDetector;
+pub use text_detector::TextDetector;
+pub use text_statistics::TextStatistics;
+pub use xml_root_extractor::{QName, XmlRootExtractor};
 
 use crate::io::TikaInputStream;
 use crate::metadata::Metadata;

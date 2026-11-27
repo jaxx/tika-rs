@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! Port of `MimeTypesReaderTest`. Tests that call `MimeTypes.detect` wait
-//! for detection (next slice): `testMinShouldMatch`,
-//! `testExternalMimeTypes`, and the detect half of `testCustomMimeTypes`.
+//! Port of `MimeTypesReaderTest`.
 
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+use tika_core::detect::Detector;
+use tika_core::io::TikaInputStream;
+use tika_core::metadata::{Metadata, tika_core_properties};
 use tika_core::mime::{
     APPLICATION_ZIP, MediaType, MimeType, MimeTypes, MimeTypesFactory, TIKA_MIMETYPES_XML,
 };
+use tika_core::parser::ParseContext;
 
 fn fixture(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -134,8 +136,7 @@ fn test3_mf_name_and_supertype() {
     assert_eq!(Some(APPLICATION_ZIP.clone()), registry.supertype(&three_mf));
 }
 
-// Java: MimeTypesReaderTest#testCustomMimeTypes — the detect assertions
-// are pending (detection).
+// Java: MimeTypesReaderTest#testCustomMimeTypes
 #[test]
 fn test_custom_mime_types() {
     let types = types_with_custom();
@@ -159,9 +160,11 @@ fn test_custom_mime_types() {
     assert_eq!(".x-hello-world", hxw.get_extension());
     assert_eq!(1, hxw.get_magics().len());
 
-    // By name (the name half of Java's detect checks)
-    assert_eq!(hwf, types.get_mime_type("test.hello.world"));
-    assert_eq!(hxw, types.get_mime_type("test.x-hello-world"));
+    // Check that we can correct detect with the file one: by name
+    assert_eq!(hwf.to_string(), detect_name(&types, "test.hello.world"));
+    assert_eq!(hxw.to_string(), detect_name(&types, "test.x-hello-world"));
+    // By contents - picks the x one as that sorts later
+    assert_eq!(hxw.to_string(), type_as_string(&types, "Hello, World!"));
 }
 
 // Java: MimeTypesReaderTest#testGetExtensionForPowerPoint
@@ -401,4 +404,62 @@ fn reader_details() {
     let registry = types.get_media_type_registry();
     assert!(registry.is_specialization_of(b.get_type(), a.get_type()));
     assert_eq!(MimeType::new(MediaType::parse("x/b").unwrap()), *b);
+}
+
+/// `mimeTypes.detect(null, metadata)` with a resource name.
+fn detect_name(types: &MimeTypes, name: &str) -> String {
+    let mut m = Metadata::new();
+    m.add(&tika_core_properties::RESOURCE_NAME_KEY, name);
+    types
+        .detect(None, &mut m, &ParseContext::new())
+        .unwrap()
+        .to_string()
+}
+
+/// `getTypeAsString`: detection on the UTF-8 bytes of `text`.
+fn type_as_string(types: &MimeTypes, text: &str) -> String {
+    let mut tis = TikaInputStream::from_bytes(text.as_bytes().to_vec());
+    types
+        .detect(Some(&mut tis), &mut Metadata::new(), &ParseContext::new())
+        .unwrap()
+        .to_string()
+}
+
+// Java: MimeTypesReaderTest#testExternalMimeTypes
+#[test]
+fn test_external_mime_types() {
+    let types = load_custom("external-mimetypes.xml");
+    assert_eq!(
+        "external/mime-type",
+        detect_name(&types, "test.external.mime.type")
+    );
+}
+
+// Java: MimeTypesReaderTest#testMinShouldMatch
+#[test]
+fn test_min_should_match() {
+    let types = load_custom("custom-mimetypes-minShouldMatch.xml");
+    //matches one
+    assert_eq!(
+        "hello/world-min-file",
+        type_as_string(&types, "Hello World!")
+    );
+    //matches two
+    assert_eq!(
+        "hello/world-min-file",
+        type_as_string(&types, "Hello Welt!")
+    );
+    assert_eq!(
+        "hello/world-min-file",
+        type_as_string(&types, "Hallo Welt!")
+    );
+    //missing !
+    assert_eq!("text/plain", type_as_string(&types, "Hello World"));
+    //Hello requires world, welt or hallo; monde requires bonjour le
+    assert_eq!("text/plain", type_as_string(&types, "Hello Monde"));
+    //this matcher is treated as "or" with minshouldmatch clause
+    assert_eq!(
+        "hello/world-min-file",
+        type_as_string(&types, "Bonjour le Monde!")
+    );
 }

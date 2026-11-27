@@ -5,14 +5,23 @@
 
 use std::collections::HashMap;
 use std::fmt;
+use std::io::{self, Read};
 use std::ops::Deref;
 use std::sync::{Arc, LazyLock, PoisonError, RwLock, RwLockReadGuard};
 
+use crate::detect::{
+    Detector, TextDetector, TextStatistics, XmlRootExtractor, text_binary_classifier,
+};
 use crate::error::{Result, TikaError};
+use crate::io::TikaInputStream;
+use crate::java::io::InputStream;
+use crate::java::net::JavaUri;
+use crate::metadata::{Metadata, http_headers, tika_core_properties};
 use crate::mime::{
     APPLICATION_XML, Magic, MediaType, MediaTypeRegistry, MimeType, MimeTypesFactory, OCTET_STREAM,
-    Patterns, TEXT_PLAIN,
+    Patterns, TEXT_HTML, TEXT_PLAIN,
 };
+use crate::parser::ParseContext;
 
 /// `MimeTypes.OCTET_STREAM`.
 pub const OCTET_STREAM_NAME: &str = "application/octet-stream";
@@ -33,9 +42,7 @@ pub struct MimeTypes {
     patterns: Patterns,
     /// All magics, sorted (filled by `init`).
     magics: Vec<Magic>,
-    /// Types with root-XML rules, sorted (filled by `init`; read by
-    /// detection, which is not ported yet).
-    #[allow(dead_code)]
+    /// Types with root-XML rules, sorted (filled by `init`).
     xmls: Vec<Arc<MimeType>>,
 }
 
@@ -262,5 +269,398 @@ impl MimeTypes {
         }
         self.magics.sort();
         self.xmls.sort();
+    }
+}
+
+/// `text/x-tika-text-based-message`: a message type whose magic is the
+/// verdict over a text name hint.
+static TEXT_BASED_MESSAGE: LazyLock<MediaType> =
+    LazyLock::new(|| MediaType::parse("text/x-tika-text-based-message").unwrap());
+
+/// Below this share of control bytes (percent), a text glob still wins
+/// over binary-looking content.
+const BINARY_CONTROL_PERCENT: i64 = 5;
+const MIN_TEXT_BEFORE_NUL_TAIL: usize = 128;
+
+/// Controls that text may contain: tab, LF, form feed, CR, escape.
+fn safe_control(c: u32) -> bool {
+    matches!(c, 0x09 | 0x0A | 0x0C | 0x0D | 0x1B)
+}
+
+fn starts_with_utf8_bom(data: &[u8]) -> bool {
+    data.len() > 3 && data.starts_with(&[0xEF, 0xBB, 0xBF])
+}
+
+/// The data without a trailing run of NULs, if at least
+/// `MIN_TEXT_BEFORE_NUL_TAIL` bytes precede it and they hold a newline
+/// (a zero-filled log); otherwise the data as is.
+fn without_nul_tail(data: &[u8]) -> &[u8] {
+    let mut end = data.len();
+    while end > 0 && data[end - 1] == 0 {
+        end -= 1;
+    }
+    if end == data.len() || end < MIN_TEXT_BEFORE_NUL_TAIL {
+        return data;
+    }
+    if data[..end].contains(&b'\n') {
+        &data[..end]
+    } else {
+        data
+    }
+}
+
+/// Whether the data reads as UTF-16 text (script-agnostic: only that the
+/// code units are plausible characters, under 2% bad).
+fn decodes_as_utf16(data: &[u8], big_endian: bool) -> bool {
+    let units = data.len() / 2;
+    let mut bad = 0i64;
+    let mut pending_high = false;
+    for i in 0..units {
+        let a = u32::from(data[2 * i]);
+        let b = u32::from(data[2 * i + 1]);
+        let c = if big_endian { a << 8 | b } else { b << 8 | a };
+        let low = (0xDC00..=0xDFFF).contains(&c);
+        if pending_high {
+            pending_high = false;
+            if low {
+                continue;
+            }
+            bad += 1;
+        }
+        if (0xD800..=0xDBFF).contains(&c) {
+            pending_high = true;
+        } else if low
+            || c == 0xFFFE
+            || c == 0xFFFF
+            || (c < 0x20 && !safe_control(c))
+            || (0x7F..0xA0).contains(&c)
+        {
+            bad += 1;
+        }
+    }
+    units > 0 && bad * 100 < units as i64 * 2
+}
+
+fn decodes_as_utf32(data: &[u8], big_endian: bool) -> bool {
+    let units = data.len() / 4;
+    let mut bad = 0i64;
+    for i in 0..units {
+        let w = [
+            data[4 * i],
+            data[4 * i + 1],
+            data[4 * i + 2],
+            data[4 * i + 3],
+        ];
+        // Java builds a signed int
+        let cp = if big_endian {
+            i32::from_be_bytes(w)
+        } else {
+            i32::from_le_bytes(w)
+        };
+        if !(0..=0x10FFFF).contains(&cp)
+            || (0xD800..=0xDFFF).contains(&cp)
+            || (cp & 0xFFFE) == 0xFFFE
+            || (cp < 0x20 && !safe_control(cp as u32))
+            || (0x7F..0xA0).contains(&cp)
+        {
+            bad += 1;
+        }
+    }
+    units > 0 && bad * 100 < units as i64 * 2
+}
+
+/// Content with no magic that is not text: enough unsafe control bytes
+/// and not plausible UTF-16 or UTF-32.
+fn looks_binary(data: &[u8]) -> bool {
+    let data = without_nul_tail(data);
+    if data.is_empty() {
+        return false;
+    }
+    let control = data
+        .iter()
+        .filter(|&&b| b < 0x20 && !safe_control(u32::from(b)))
+        .count() as i64;
+    if control * 100 < data.len() as i64 * BINARY_CONTROL_PERCENT {
+        return false;
+    }
+    !decodes_as_utf16(data, false)
+        && !decodes_as_utf16(data, true)
+        && !decodes_as_utf32(data, false)
+        && !decodes_as_utf32(data, true)
+}
+
+/// `readMagicHeader(stream, maxBytes)`: up to `max_bytes` bytes, fewer at
+/// the end of the stream.
+fn read_magic_header(stream: &mut TikaInputStream, max_bytes: usize) -> io::Result<Vec<u8>> {
+    let mut bytes = vec![0u8; max_bytes];
+    let mut total = 0;
+    while total < max_bytes {
+        let n = stream.read(&mut bytes[total..])?;
+        if n == 0 {
+            break;
+        }
+        total += n;
+    }
+    bytes.truncate(total);
+    Ok(bytes)
+}
+
+impl MimeTypes {
+    /// The registered type for a media type, if any.
+    fn registered(&self, t: &MediaType) -> Option<Arc<MimeType>> {
+        self.read().get(t).cloned()
+    }
+
+    fn root_type(&self) -> Arc<MimeType> {
+        self.registered(&OCTET_STREAM)
+            .expect("root type is registered")
+    }
+
+    fn text_type(&self) -> Arc<MimeType> {
+        self.registered(&TEXT_PLAIN)
+            .expect("text type is registered")
+    }
+
+    /// Java's `htmlMimeType`: a detached `text/html` (not registered by the
+    /// constructor); only its media type is ever used.
+    fn html_type(&self) -> Arc<MimeType> {
+        Arc::new(MimeType::new(TEXT_HTML.clone()))
+    }
+
+    /// The `MimeType` a magic belongs to.
+    fn magic_type(&self, magic: &Magic) -> Arc<MimeType> {
+        self.registered(magic.get_type())
+            .expect("a magic's type is registered")
+    }
+
+    /// `getMimeType(byte[])`: the types the leading bytes suggest, best
+    /// first. Package-private in Java.
+    pub fn get_mime_types_for_bytes(&self, data: &[u8]) -> Vec<Arc<MimeType>> {
+        if data.is_empty() {
+            // TIKA-483
+            return vec![self.root_type()];
+        }
+        // A UTF-8 BOM in front of binary magic (a server prepending one)
+        // is not text.
+        if starts_with_utf8_bom(data)
+            && let Some(after_bom) = self.binary_magic_after_bom(data)
+        {
+            return after_bom;
+        }
+        let mut result = self.match_magics(data);
+        if !result.is_empty() {
+            for slot in result.iter_mut() {
+                let name = slot.get_name();
+                // For generic XML (or possibly XHTML), match the root
+                // element against known types.
+                if name == XML || name == "text/html" {
+                    match XmlRootExtractor::new().extract_root_element(data) {
+                        Some(root) => {
+                            if let Some(t) = self.xmls.iter().find(|t| {
+                                t.matches_xml(Some(&root.namespace_uri), Some(&root.local_part))
+                            }) {
+                                *slot = t.clone();
+                            }
+                        }
+                        None if name == XML => {
+                            // XML magic outranks HTML magic, so this may
+                            // be HTML that is not well-formed XML
+                            // (TIKA-2419); otherwise downgrade to text.
+                            let is_html = self
+                                .magics
+                                .iter()
+                                .filter(|m| *m.get_type() == *TEXT_HTML)
+                                .any(|m| m.eval(data));
+                            *slot = if is_html {
+                                self.html_type()
+                            } else {
+                                self.text_type()
+                            };
+                        }
+                        None => {}
+                    }
+                }
+            }
+            return result;
+        }
+        let content = without_nul_tail(data);
+        if content.len() >= text_binary_classifier::MIN_LENGTH {
+            return vec![if text_binary_classifier::is_text(content) {
+                self.text_type()
+            } else {
+                self.root_type()
+            }];
+        }
+        // too short for the classifier: plain text only if no control
+        // bytes are found
+        let detector = TextDetector::with_bytes_to_test(self.get_min_length());
+        let mut tis = TikaInputStream::from_bytes(content.to_vec());
+        let detected = detector.detect(Some(&mut tis), &mut Metadata::new(), &ParseContext::new());
+        match detected.ok().map(|t| self.for_name(&t.to_string())) {
+            Some(Ok(t)) => vec![t],
+            _ => vec![self.root_type()],
+        }
+    }
+
+    fn match_magics(&self, data: &[u8]) -> Vec<Arc<MimeType>> {
+        let mut result = Vec::with_capacity(1);
+        let mut current_priority = -1;
+        for magic in &self.magics {
+            if current_priority > 0 && current_priority > magic.get_priority() {
+                break;
+            }
+            if magic.eval(data) {
+                result.push(self.magic_type(magic));
+                current_priority = magic.get_priority();
+            }
+        }
+        result
+    }
+
+    /// Magic of a non-text type matched after the BOM, provided the rest
+    /// does not read as text.
+    fn binary_magic_after_bom(&self, data: &[u8]) -> Option<Vec<Arc<MimeType>>> {
+        let rest = &data[3..];
+        let result = self.match_magics(rest);
+        if result.is_empty() || result.iter().any(|t| self.is_text_based(t)) {
+            return None;
+        }
+        let mut stats = TextStatistics::new();
+        stats.add_data(rest);
+        if stats.is_mostly_ascii() || stats.looks_like_utf8() {
+            return None;
+        }
+        Some(result)
+    }
+
+    fn is_text_based(&self, t: &MimeType) -> bool {
+        *TEXT_PLAIN == *t.get_type()
+            || self
+                .read()
+                .registry
+                .is_specialization_of(t.get_type(), &TEXT_PLAIN)
+    }
+
+    fn is_root(&self, possible: &[Arc<MimeType>]) -> bool {
+        possible.len() == 1 && *possible[0].get_type() == *OCTET_STREAM
+    }
+
+    fn apply_hint(
+        &self,
+        possible: Option<Vec<Arc<MimeType>>>,
+        hint: Arc<MimeType>,
+    ) -> Option<Vec<Arc<MimeType>>> {
+        let Some(possible) = possible.filter(|p| !p.is_empty()) else {
+            return Some(vec![hint]);
+        };
+        let state = self.read();
+        let registry = &state.registry;
+        for t in &possible {
+            if hint == *t {
+                return Some(vec![hint]);
+            }
+            // a message type's magic is the verdict: prose named .emlx is
+            // not mail, though prose named .java is still java source
+            if registry.is_specialization_of(hint.get_type(), t.get_type())
+                && !(*TEXT_PLAIN == *t.get_type()
+                    && registry.is_specialization_of(hint.get_type(), &TEXT_BASED_MESSAGE))
+            {
+                return Some(vec![hint]);
+            }
+        }
+        // Hint didn't help, sorry
+        Some(possible)
+    }
+
+    /// The last path segment of a resource name, as Java takes it through
+    /// `java.net.URI`, and whether the name is an http(s) URL.
+    fn resource_name_hint(resource_name: &str) -> (Option<String>, bool) {
+        // A space guarantees URISyntaxException.
+        if resource_name.contains(' ') {
+            return (Some(resource_name.to_string()), false);
+        }
+        match JavaUri::parse(resource_name) {
+            Ok(uri) => {
+                let is_http = uri.scheme.as_deref().is_some_and(|s| s.starts_with("http"));
+                let name = uri.path.and_then(|path| {
+                    let slash = path.rfind('/').map_or(0, |i| i + 1);
+                    (slash < path.len()).then(|| path[slash..].to_string())
+                });
+                (name, is_http)
+            }
+            Err(_) => (Some(resource_name.to_string()), false),
+        }
+    }
+
+    fn detect_with(
+        &self,
+        tis: Option<&mut TikaInputStream>,
+        metadata: &Metadata,
+    ) -> io::Result<MediaType> {
+        let mut possible: Option<Vec<Arc<MimeType>>> = None;
+        // content with no magic that is not text: a text type from a name
+        // or header can't win
+        let mut binary_content = false;
+
+        if let Some(tis) = tis {
+            let mut to_read = self.get_min_length();
+            // Only a measured length may shrink the read: a lying declared
+            // Content-Length would silently truncate the magic prefix.
+            if tis.has_reliable_length() {
+                let known = tis.get_length()? - tis.get_position();
+                if known >= 0 && (known as u64) < to_read as u64 {
+                    to_read = known as usize;
+                }
+            }
+            tis.mark(self.get_min_length());
+            let prefix = read_magic_header(tis, to_read);
+            // Java: finally { tis.reset(); } -- a failing reset wins
+            tis.reset()?;
+            let prefix = prefix?;
+            let types = self.get_mime_types_for_bytes(&prefix);
+            binary_content = self.is_root(&types) && looks_binary(&prefix);
+            possible = Some(types);
+        }
+
+        if let Some(resource_name) = metadata.get(&*tika_core_properties::RESOURCE_NAME_KEY) {
+            let (name, is_http) = Self::resource_name_hint(resource_name);
+            if let Some(name) = name {
+                let hint = self.get_mime_type(&name);
+                // A server-side script name says nothing about the
+                // response.
+                if !(is_http && hint.is_interpreted())
+                    && !(binary_content && self.is_text_based(&hint))
+                {
+                    possible = self.apply_hint(possible, hint);
+                }
+            }
+        }
+
+        if let Some(type_name) = metadata.get(&*http_headers::CONTENT_TYPE) {
+            // a malformed type name is ignored
+            if let Ok(hint) = self.for_name(type_name)
+                && !(binary_content && self.is_text_based(&hint))
+            {
+                possible = self.apply_hint(possible, hint);
+            }
+        }
+
+        Ok(match possible {
+            Some(p) if !p.is_empty() => p[0].get_type().clone(),
+            _ => OCTET_STREAM.clone(),
+        })
+    }
+}
+
+impl Detector for MimeTypes {
+    /// Magic on the first `get_min_length()` bytes, refined by the root
+    /// XML element, then the resource name and `Content-Type` hints.
+    fn detect(
+        &self,
+        tis: Option<&mut TikaInputStream>,
+        metadata: &mut Metadata,
+        _context: &ParseContext,
+    ) -> io::Result<MediaType> {
+        self.detect_with(tis, metadata)
     }
 }
