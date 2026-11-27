@@ -44,6 +44,10 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | `synchronized`, mutable singletons | build once, share immutably (`OnceLock`, `Arc`) |
 | Java regex written in Tika's code | `regex` crate; translate Java-only syntax by hand (see below) |
 | back-reference to an owner that equals/orders/hashes by one key (`Magic`/`RootXML` → `MimeType`) | hold the key (`MediaType`); the owner is looked up through the registry |
+| Java object that stays mutable after it is shared (`MimeTypes.forName` adding a type) | the mutable part behind an `RwLock`; getters return `Arc<T>` or a read-guard view (`RegistryRef`); building uses `&mut self` and `RwLock::get_mut` |
+| SAX `DefaultHandler` over a trusted XML resource | quick-xml event loop that reproduces SAX's observable rules (raw qNames, attribute-value and line-end normalization, predefined and character references, CDATA as `characters`) |
+| class meant to be subclassed (protected hooks such as `MimeTypesReader.handleGlobError`) | a `...Hooks` trait with default methods; protected state is passed in as a `&mut` view |
+| Java system property read by library code (`tika.custom-mimetypes`) | environment variable, upper-cased, `.`/`-` → `_` (`TIKA_CUSTOM_MIMETYPES`); the Java name is kept as a constant |
 | Java regex that is *data* (from `tika-mimetypes.xml`, config, users) matched against bytes | `java::regex::Latin1Regex` over `Latin1Text`: Java syntax and semantics (lookaround, backreferences, atomic groups, ASCII classes and case folding, Java line terminators) on fancy-regex |
 | `Integer.parseInt`, `Character.isDigit`, ... where Java's rules matter (Unicode digits, exact `NumberFormatException` messages) | `java::lang` |
 | JSON config (Tika 4.x) | `serde` structs (phase 3+) |

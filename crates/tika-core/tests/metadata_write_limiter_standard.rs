@@ -18,6 +18,7 @@ use tika_core::metadata::{
     Metadata, MetadataWriteLimiterFactory, http_headers, office_open_xml_extended as ooxml,
     tika_core_properties as tcp,
 };
+use tika_core::mime::{MediaType, MediaTypeRegistry};
 
 fn assert_truncated(m: &Metadata) {
     assert_eq!(Some("true"), m.get(&tcp::TRUNCATED_METADATA));
@@ -96,12 +97,10 @@ fn test_after_max_hit() {
 }
 
 // Java: StandardMetadataLimiterTest#testMinSizeForAlwaysInclude
-// Java takes the longest type in the default MimeTypes registry (phase 2);
-// until then a 146-char stand-in, the length the Java source cites.
 #[test]
 fn test_min_size_for_always_include() {
     let mut m = filter(100, 10, 10000, 100, true);
-    let mime = format!("application/{}", "x".repeat(146 - "application/".len()));
+    let mime = get_longest_mime().to_string();
     m.set(&http_headers::CONTENT_TYPE, mime.as_str());
     assert_eq!(Some(mime.as_str()), m.get(&http_headers::CONTENT_TYPE));
 
@@ -109,6 +108,22 @@ fn test_min_size_for_always_include() {
     m.set_str("dc:title", "abcdefghij");
     assert_eq!(Some("abcde"), m.get("dc:title"));
     assert_truncated(&m);
+}
+
+/// The first longest type of the default registry (Java walks a
+/// `HashSet`; here the set is sorted, so ties may resolve differently).
+fn get_longest_mime() -> MediaType {
+    let registry = MediaTypeRegistry::get_default_registry();
+    let mut longest: Option<MediaType> = None;
+    for mt in registry.types() {
+        if longest
+            .as_ref()
+            .is_none_or(|l| mt.to_string().len() > l.to_string().len())
+        {
+            longest = Some(mt);
+        }
+    }
+    longest.unwrap()
 }
 
 // Java: StandardMetadataLimiterTest#testMaxFieldValues

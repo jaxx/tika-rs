@@ -176,3 +176,17 @@ fn compile_escapes_regex_specials() {
     assert_eq!(Some(text.get_type()), p.matches("q.(a+b){1}|$^-"));
     assert_eq!(None, p.matches("q.aab"));
 }
+
+// Java: PatternsTest#testExtensions
+#[test]
+fn test_extensions() {
+    let full_types = tika_core::mime::MimeTypes::get_default_mime_types();
+    let jpeg = full_types.for_name("image/jpeg").unwrap();
+
+    assert_eq!(".jpg", jpeg.get_extension());
+
+    let extensions = jpeg.get_extensions();
+    assert!(extensions.len() > 1);
+    assert!(extensions.iter().any(|e| e == ".jpg"));
+    assert!(extensions.iter().any(|e| e == ".jpeg"));
+}

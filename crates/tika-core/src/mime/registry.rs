@@ -26,6 +26,12 @@ impl MediaTypeRegistry {
     }
 
     /// All canonical types, sorted.
+    /// `getDefaultRegistry()`: the registry of
+    /// `MimeTypes::get_default_mime_types()`.
+    pub fn get_default_registry() -> crate::mime::RegistryRef<'static> {
+        crate::mime::MimeTypes::get_default_mime_types().get_media_type_registry()
+    }
+
     pub fn types(&self) -> BTreeSet<MediaType> {
         self.registry.values().cloned().collect()
     }
