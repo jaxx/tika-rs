@@ -1,12 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Ports of `BareContextEmbeddedSkipTest`, `EmbeddedContentLengthTest`,
-//! `ParsingEmbeddedDocumentExtractorTimeoutTest` and an adapted
-//! `EmbeddedDepthLimitTest` (without `RecursiveParserWrapper`), plus the
-//! extractor's markup, failure handling and selection rules.
+//! `ParsingEmbeddedDocumentExtractorTimeoutTest`,
+//! plus the extractor's markup, failure handling and selection rules.
 
 use std::collections::BTreeSet;
-use std::io::Read;
 use std::path::Path;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -350,95 +348,6 @@ fn test_throw_on_deadline_propagates_through_composite_parser_unwrapped() {
         .parse(&mut tis(), &mut DefaultHandler, &mut metadata, &mut context)
         .unwrap_err();
     assert_limit(e, EmbeddedLimitType::Deadline);
-}
-
-// ---- EmbeddedDepthLimitTest, adapted ----
-
-fn nested() -> MediaType {
-    MediaType::parse("application/x-nested").unwrap()
-}
-
-/// Every document contains one document of the same type, five deep.
-struct NestingParser(Arc<AtomicUsize>);
-
-impl Parser for NestingParser {
-    fn get_supported_types(&self, _c: &ParseContext) -> BTreeSet<MediaType> {
-        BTreeSet::from([nested()])
-    }
-    fn parse(
-        &self,
-        tis: &mut TikaInputStream,
-        handler: &mut dyn ContentHandler,
-        _metadata: &mut Metadata,
-        context: &mut ParseContext,
-    ) -> Result<(), TikaError> {
-        self.0.fetch_add(1, Ordering::Relaxed);
-        let mut s = String::new();
-        tis.read_to_string(&mut s)?;
-        let level: i32 = s.parse().unwrap();
-        if level >= 5 {
-            return Ok(());
-        }
-        let mut child = Metadata::new();
-        child.set(&http_headers::CONTENT_TYPE, nested().to_string().as_str());
-        let extractor = get_embedded_document_extractor(context);
-        if extractor.should_parse_embedded(&child, context)? {
-            let mut tis = TikaInputStream::from_bytes((level + 1).to_string().into_bytes());
-            extractor.parse_embedded(&mut tis, handler, &mut child, context, false)?;
-        }
-        Ok(())
-    }
-}
-
-// Java: EmbeddedDepthLimitTest#testMaxDepthCountsEmbeddingLevels — the
-// documents are counted by the parser, and the flag read from the
-// container's metadata (RecursiveParserWrapper is not ported yet)
-#[test]
-fn test_max_depth_counts_embedding_levels() {
-    for (max_depth, expected_documents, limit_reached) in [
-        (-1, 6, false),
-        (0, 1, true),
-        (1, 2, true),
-        (2, 3, true),
-        (3, 4, true),
-        (5, 6, false),
-    ] {
-        let count = Arc::new(AtomicUsize::new(0));
-        // two composite layers, as AutoDetectParser over DefaultParser
-        let inner = CompositeParser::new(
-            MediaTypeRegistry::new(),
-            vec![Arc::new(NestingParser(Arc::clone(&count)))],
-        );
-        let parser: Arc<dyn Parser> = Arc::new(CompositeParser::new(
-            MediaTypeRegistry::new(),
-            vec![Arc::new(inner)],
-        ));
-        let mut context = ParseContext::new();
-        let mut limits = EmbeddedLimits::default();
-        limits.set_max_depth(max_depth);
-        context.set(Some(limits));
-        context.set(Some(Arc::clone(&parser)));
-        let mut metadata = Metadata::new();
-        metadata.set(&http_headers::CONTENT_TYPE, nested().to_string().as_str());
-        parser
-            .parse(
-                &mut TikaInputStream::from_bytes(b"0".to_vec()),
-                &mut DefaultHandler,
-                &mut metadata,
-                &mut context,
-            )
-            .unwrap();
-        assert_eq!(
-            expected_documents,
-            count.load(Ordering::Relaxed),
-            "maxDepth {max_depth}"
-        );
-        assert_eq!(
-            limit_reached.then_some("true"),
-            metadata.get(&tika_core_properties::EMBEDDED_DEPTH_LIMIT_REACHED),
-            "maxDepth {max_depth}"
-        );
-    }
 }
 
 // ---- markup, failures, selection ----

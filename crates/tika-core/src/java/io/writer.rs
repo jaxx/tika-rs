@@ -105,14 +105,19 @@ impl Charset {
     }
 }
 
+/// `StreamEncoder`'s byte buffer.
+const BUFFER_SIZE: usize = 8192;
+
 /// `java.io.OutputStreamWriter` for UTF-8, UTF-16 (with/without BOM,
 /// either byte order), US-ASCII and ISO-8859-1; unmappable characters
-/// become `?`, as Java's encoder replaces them. Bytes go straight to the
-/// stream (Java buffers up to 8 KiB until `flush`).
+/// become `?`, as Java's encoder replaces them. As Java's, the bytes are
+/// buffered (8 KiB) until the buffer fills or [`flush`](Writer::flush):
+/// dropped unflushed, what is buffered is lost.
 pub struct OutputStreamWriter<W: io::Write> {
     out: W,
     charset: Charset,
     bom_written: bool,
+    buffer: Vec<u8>,
 }
 
 impl<W: io::Write> std::fmt::Debug for OutputStreamWriter<W> {
@@ -133,6 +138,7 @@ impl<W: io::Write> OutputStreamWriter<W> {
             out,
             charset,
             bom_written: false,
+            buffer: Vec::new(),
         })
     }
 
@@ -142,6 +148,7 @@ impl<W: io::Write> OutputStreamWriter<W> {
             out,
             charset: Charset::Utf8,
             bom_written: false,
+            buffer: Vec::new(),
         }
     }
 
@@ -154,7 +161,7 @@ impl<W: io::Write> OutputStreamWriter<W> {
 impl<W: io::Write> Writer for OutputStreamWriter<W> {
     fn write_str(&mut self, s: &str) -> io::Result<()> {
         let bytes: Vec<u8> = match self.charset {
-            Charset::Utf8 => return self.out.write_all(s.as_bytes()),
+            Charset::Utf8 => s.as_bytes().to_vec(),
             Charset::Utf16 => {
                 let mut b = Vec::with_capacity(s.len() * 2 + 2);
                 if !self.bom_written && !s.is_empty() {
@@ -175,10 +182,19 @@ impl<W: io::Write> Writer for OutputStreamWriter<W> {
                 .map(|c| u8::try_from(u32::from(c)).unwrap_or(b'?'))
                 .collect(),
         };
-        self.out.write_all(&bytes)
+        self.buffer.extend_from_slice(&bytes);
+        if self.buffer.len() >= BUFFER_SIZE {
+            self.out.write_all(&self.buffer)?;
+            self.buffer.clear();
+        }
+        Ok(())
     }
 
     fn flush(&mut self) -> io::Result<()> {
+        if !self.buffer.is_empty() {
+            self.out.write_all(&self.buffer)?;
+            self.buffer.clear();
+        }
         self.out.flush()
     }
 }

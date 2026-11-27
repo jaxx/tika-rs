@@ -25,10 +25,14 @@ pub fn get_embedded_document_extractor(
         .unwrap_or_else(ParsingEmbeddedDocumentExtractor::instance)
 }
 
-/// `getStatelessParser(context)`: the context's parser. (Java unwraps a
-/// `StatefulParser`, which is not ported.)
+/// `getStatelessParser(context)`: the context's parser, or what it wraps
+/// when it is stateful ([`Parser::is_stateful`]).
 pub fn get_stateless_parser(context: &ParseContext) -> Option<Arc<dyn Parser>> {
-    context.get::<Arc<dyn Parser>>().cloned()
+    let p = context.get::<Arc<dyn Parser>>()?;
+    if p.is_stateful() {
+        return p.wrapped_parser();
+    }
+    Some(Arc::clone(p))
 }
 
 /// `getDetector(context)`: the context's, else a [`NoOpDetector`] (never a

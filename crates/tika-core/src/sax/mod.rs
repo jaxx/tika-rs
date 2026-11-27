@@ -21,7 +21,9 @@ mod attributes;
 mod body_content_handler;
 mod content_handler_decorator;
 mod content_handler_decorator_factory;
+mod content_handler_factory;
 mod embedded_content_handler;
+mod recursive_parser_wrapper_handler;
 mod safe_content_handler;
 mod secure_content_handler;
 mod tagged_content_handler;
@@ -41,7 +43,14 @@ pub use content_handler_decorator::ContentHandlerDecorator;
 pub use content_handler_decorator_factory::{
     ContentHandlerDecoratorFactory, NoopContentHandlerDecoratorFactory,
 };
+pub use content_handler_factory::{
+    BasicContentHandlerFactory, ContentHandlerFactory, HandlerType, StreamingContentHandlerFactory,
+    VALID_HANDLER_TYPE_NAMES,
+};
 pub use embedded_content_handler::{EmbeddedContentHandler, XhtmlBalancingHandler};
+pub use recursive_parser_wrapper_handler::{
+    AbstractRecursiveParserWrapperHandler, RecursiveHandlerBase, RecursiveParserWrapperHandler,
+};
 pub use safe_content_handler::{SafeContentHandler, is_invalid_xml};
 pub use secure_content_handler::SecureContentHandler;
 pub use tagged_content_handler::{TaggedContentHandler, throw_if_tagged_by};
@@ -49,6 +58,7 @@ pub use tee_content_handler::TeeContentHandler;
 pub use text_content_handler::TextContentHandler;
 pub use to_text_content_handler::ToTextContentHandler;
 pub use to_xml_content_handler::{ToHtmlContentHandler, ToXmlContentHandler};
+pub(crate) use write_out_content_handler::utf16_prefix;
 pub use write_out_content_handler::{WriteLimiter, WriteOutContentHandler};
 pub use xhtml_content_handler::{ENDLINE, SaxOutputConfig, XHTML, XhtmlContentHandler};
 
@@ -104,6 +114,15 @@ pub trait ContentHandler {
             Some(d) => d.handle_exception(e),
             None => Err(e),
         }
+    }
+
+    /// `instanceof AbstractRecursiveParserWrapperHandler`: the shared
+    /// handler a [`RecursiveParserWrapper`](crate::parser::RecursiveParserWrapper)
+    /// reports each document to.
+    fn as_recursive_parser_wrapper_handler(
+        &self,
+    ) -> Option<Arc<dyn AbstractRecursiveParserWrapperHandler>> {
+        None
     }
 
     /// Java `toString()`: the handler's output (a decorator's is its
@@ -182,6 +201,11 @@ impl<H: ContentHandler + ?Sized> ContentHandler for &mut H {
     fn as_string(&self) -> String {
         (**self).as_string()
     }
+    fn as_recursive_parser_wrapper_handler(
+        &self,
+    ) -> Option<Arc<dyn AbstractRecursiveParserWrapperHandler>> {
+        (**self).as_recursive_parser_wrapper_handler()
+    }
     fn set_document_locator(&mut self, locator: Arc<dyn Locator>) {
         (**self).set_document_locator(locator)
     }
@@ -229,6 +253,11 @@ impl<H: ContentHandler + ?Sized> ContentHandler for Box<H> {
     }
     fn as_string(&self) -> String {
         (**self).as_string()
+    }
+    fn as_recursive_parser_wrapper_handler(
+        &self,
+    ) -> Option<Arc<dyn AbstractRecursiveParserWrapperHandler>> {
+        (**self).as_recursive_parser_wrapper_handler()
     }
     fn set_document_locator(&mut self, locator: Arc<dyn Locator>) {
         (**self).set_document_locator(locator)

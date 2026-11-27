@@ -158,7 +158,7 @@ impl<'a> WriteOutContentHandler<'a> {
 
 /// The longest prefix of `s` of at most `units` UTF-16 units (a pair Java
 /// would split at the limit is left out whole).
-fn utf16_prefix(s: &str, units: usize) -> &str {
+pub(crate) fn utf16_prefix(s: &str, units: usize) -> &str {
     let mut n = 0;
     for (i, c) in s.char_indices() {
         n += c.len_utf16();

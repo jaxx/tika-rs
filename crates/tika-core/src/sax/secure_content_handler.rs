@@ -113,6 +113,16 @@ impl<'a> SecureContentHandler<'a> {
         }
     }
 
+    /// The decorated handler, bypassing this one's checks.
+    pub(crate) fn handler_mut(&mut self) -> &mut (dyn ContentHandler + 'a) {
+        &mut *self.handler
+    }
+
+    /// The decorated handler.
+    pub(crate) fn handler_ref(&self) -> &(dyn ContentHandler + 'a) {
+        &*self.handler
+    }
+
     fn secure_error(&self, message: String) -> TikaError {
         TikaError::SecureSax {
             owner: self.id,
@@ -122,24 +132,28 @@ impl<'a> SecureContentHandler<'a> {
 
     /// `getByteCount(stream)`: the measured length, else the bytes read so
     /// far (a declared `Content-Length` is only a claim).
-    fn get_byte_count(&self) -> i64 {
-        if self.stream.has_reliable_length() {
-            self.stream.get_reliable_length()
+    fn get_byte_count(source: &StreamGauge) -> i64 {
+        if source.has_reliable_length() {
+            source.get_reliable_length()
         } else {
-            self.stream.get_position()
+            source.get_position()
         }
     }
 
     /// `advance(length)`: count output characters (UTF-16 units).
-    fn advance(&mut self, length: i64) -> SaxResult {
+    pub(crate) fn advance(&mut self, length: i64) -> SaxResult {
         self.character_count += length;
-        self.check_compression_ratio(self.character_count)
+        self.check_compression_ratio(self.character_count, &self.stream)
     }
 
     /// `checkCompressionRatio(characterCount, source)`.
-    fn check_compression_ratio(&self, character_count: i64) -> SaxResult {
+    pub(crate) fn check_compression_ratio(
+        &self,
+        character_count: i64,
+        source: &StreamGauge,
+    ) -> SaxResult {
         if character_count > self.threshold {
-            let byte_count = self.get_byte_count();
+            let byte_count = Self::get_byte_count(source);
             // Java long arithmetic: the product may wrap
             if character_count > byte_count.wrapping_mul(self.ratio) {
                 return Err(self.secure_error(format!(

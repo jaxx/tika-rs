@@ -64,6 +64,13 @@ pub trait Parser: Send + Sync {
     fn is_content_enricher(&self) -> bool {
         false
     }
+
+    /// `instanceof StatefulParser`: a decorator holding per-parse state,
+    /// which must not be reused as a stateless parser (its
+    /// [`wrapped_parser`](Self::wrapped_parser) is).
+    fn is_stateful(&self) -> bool {
+        false
+    }
 }
 
 /// `ContentEnrichers.isEnricher(parser)`: under any decorators, an

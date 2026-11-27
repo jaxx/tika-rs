@@ -18,7 +18,7 @@ pub type MetadataData = IndexMap<String, Vec<String>>;
 
 /// Gatekeeper for every write into a `Metadata`. `value == None` is Java's
 /// `null` (for `set`: remove the field).
-pub trait MetadataWriteLimiter: fmt::Debug + Send {
+pub trait MetadataWriteLimiter: fmt::Debug + Send + Sync {
     fn add(&mut self, field: &str, value: Option<&str>, data: &mut MetadataData);
     fn set(&mut self, field: &str, value: Option<&str>, data: &mut MetadataData);
     /// Clone into a box (so `Metadata` can be `Clone`).

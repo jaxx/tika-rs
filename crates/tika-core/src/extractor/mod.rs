@@ -5,6 +5,7 @@
 //! `ParsingEmbeddedDocumentExtractor` and `EmbeddedDocumentUtil`.
 
 pub mod embedded_document_util;
+mod embedded_metadata_lookup;
 mod parsing_embedded_document_extractor;
 
 use std::fmt;
@@ -15,6 +16,7 @@ use crate::metadata::Metadata;
 use crate::parser::ParseContext;
 use crate::sax::ContentHandler;
 
+pub use embedded_metadata_lookup::{EmbeddedMetadataLookup, ParentMetadata};
 pub use parsing_embedded_document_extractor::ParsingEmbeddedDocumentExtractor;
 
 /// `EmbeddedDocumentExtractor`: what a container parser does with each

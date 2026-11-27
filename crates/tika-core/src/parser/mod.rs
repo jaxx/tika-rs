@@ -10,6 +10,7 @@ mod parse_context;
 mod parse_record;
 #[allow(clippy::module_inception)]
 mod parser;
+mod recursive_parser_wrapper;
 
 pub use auto_detect_parser::{
     AutoDetectParser, AutoDetectParserConfig, MetadataOnlyParse, ParsingIntent,
@@ -21,3 +22,4 @@ pub use parse_context::ParseContext;
 pub use parse_context::WriteLimiterFactory;
 pub use parse_record::ParseRecord;
 pub use parser::{EmptyParser, MimeFilteringDecorator, Parser, ParserDecorator, is_enricher};
+pub use recursive_parser_wrapper::RecursiveParserWrapper;
