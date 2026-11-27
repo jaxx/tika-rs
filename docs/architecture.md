@@ -25,7 +25,9 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | `static final MediaType X` | `pub static X: LazyLock<MediaType>` |
 | method returning `null` | `Option<T>` |
 | checked exceptions (`TikaException` and subclasses, `IOException`, `SAXException`) and Tika's data-dependent unchecked ones (`EmbeddedLimitReachedException`, `TempLimitReachedException`) | one `tika_core::error::TikaError` enum (thiserror), `error::Result<T>`; `instanceof` → `is_tika_exception()` / `is_io_exception()` / `is_sax_exception()`; a Java cause → `.with_source(e)`; class name and `toString` for stored traces → `java_class_name()` / `java_to_string()` |
-| `TikaInputStream` mark/reset | `TikaInput`: `peek(n)` for detection, `Read + Seek`, spills to a temp file when a parser needs a path |
+| `java.io.InputStream` (read/skip/available/mark/reset/close contract) | `tika_core::java::io::InputStream` trait over `std::io::Read`: Java `-1` = `Ok(0)` on a non-empty buffer, `read()` = `read_byte()` (`None` = `-1`), the rest are trait methods with Java's defaults; a port overrides exactly what its Java class overrides. `ByteArrayInputStream`, `ReadInputStream` (any `Read`), `io_utils_skip` (commons-io) live beside it |
+| `TikaInputStream` mark/reset | to be decided with the `TikaInputStream` slice (built on `java::io::InputStream`) |
+| wrapper stream that must rewind its source on `close()` (`LookaheadInputStream`) | borrows `&mut S`; `close()` rewinds, and `Drop` calls it (try-with-resources) |
 | `Metadata` (multi-valued string map) | `Metadata`: insertion-ordered `name → Vec<String>`; `Property` consts keep Java key strings exactly |
 | SAX `ContentHandler` + `XHTMLContentHandler` | `ContentHandler` trait (start/end element, characters) + `XhtmlWriter` helper; output handlers (text, xml, html, markdown) implement the trait |
 | `ParseContext` (class → object map) | `ParseContext` backed by a type map (`TypeId → Box<dyn Any>`) |

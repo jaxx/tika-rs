@@ -116,6 +116,9 @@ pub enum TikaError {
     /// `ZeroByteFileException`.
     #[error("{message}")]
     ZeroByteFile { message: String },
+    /// `EndianUtils.BufferUnderrunException`.
+    #[error("Insufficient data left in stream for required read")]
+    BufferUnderrun,
     /// `java.io.IOException` (any I/O failure).
     #[error(transparent)]
     Io(#[from] std::io::Error),
@@ -259,6 +262,11 @@ impl TikaError {
         }
     }
 
+    /// `new EndianUtils.BufferUnderrunException()`.
+    pub fn buffer_underrun() -> Self {
+        TikaError::BufferUnderrun
+    }
+
     /// `new FileTooLongException(msg)`.
     pub fn file_too_long(message: impl Into<String>) -> Self {
         TikaError::FileTooLong {
@@ -331,6 +339,7 @@ impl TikaError {
                 "org.apache.tika.exception.UnsupportedFormatException"
             }
             TikaError::ZeroByteFile { .. } => "org.apache.tika.exception.ZeroByteFileException",
+            TikaError::BufferUnderrun => "org.apache.tika.io.EndianUtils$BufferUnderrunException",
             TikaError::Io(_) => "java.io.IOException",
             TikaError::FileTooLong { .. } => "org.apache.tika.exception.FileTooLongException",
             TikaError::Sax { .. } => "org.xml.sax.SAXException",
@@ -365,6 +374,7 @@ impl TikaError {
                 | TikaError::Timeout { .. }
                 | TikaError::UnsupportedFormat { .. }
                 | TikaError::ZeroByteFile { .. }
+                | TikaError::BufferUnderrun
         )
     }
 
