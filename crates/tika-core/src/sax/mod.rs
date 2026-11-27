@@ -20,7 +20,9 @@
 mod attributes;
 mod body_content_handler;
 mod content_handler_decorator;
+mod content_handler_decorator_factory;
 mod safe_content_handler;
+mod secure_content_handler;
 mod tagged_content_handler;
 mod tee_content_handler;
 mod text_content_handler;
@@ -35,7 +37,11 @@ use std::sync::Arc;
 pub use attributes::Attributes;
 pub use body_content_handler::BodyContentHandler;
 pub use content_handler_decorator::ContentHandlerDecorator;
+pub use content_handler_decorator_factory::{
+    ContentHandlerDecoratorFactory, NoopContentHandlerDecoratorFactory,
+};
 pub use safe_content_handler::{SafeContentHandler, is_invalid_xml};
+pub use secure_content_handler::SecureContentHandler;
 pub use tagged_content_handler::{TaggedContentHandler, throw_if_tagged_by};
 pub use tee_content_handler::TeeContentHandler;
 pub use text_content_handler::TextContentHandler;

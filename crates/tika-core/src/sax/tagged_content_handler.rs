@@ -74,7 +74,12 @@ impl ContentHandler for TaggedContentHandler<'_> {
         Some(&*self.handler)
     }
 
+    /// Wraps `e` in this handler's tag; an error it already tagged (handed
+    /// back down by an outer decorator) passes unchanged.
     fn handle_exception(&mut self, e: TikaError) -> SaxResult {
+        if is_tagged_by(&e, self.tag) {
+            return Err(e);
+        }
         Err(TikaError::TaggedSax {
             tag: self.tag,
             cause: Box::new(e),

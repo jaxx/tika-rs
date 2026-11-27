@@ -4,6 +4,7 @@
 
 pub mod config;
 pub mod detect;
+pub mod digest;
 pub mod error;
 pub mod io;
 pub mod java;

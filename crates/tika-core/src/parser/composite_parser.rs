@@ -36,6 +36,9 @@ impl fmt::Debug for ParserMapCache {
     }
 }
 
+/// A composite's registry: a snapshot shared with its copies.
+type Registry = Arc<MediaTypeRegistry>;
+
 /// Dispatches each document to the parser registered for its
 /// `Content-Type` (or the override), walking up the type hierarchy, else
 /// to the fallback ([`EmptyParser`]). Records the parsers used and, at the
@@ -43,9 +46,24 @@ impl fmt::Debug for ParserMapCache {
 pub struct CompositeParser {
     /// Identity, for the per-context map cache (Java's `IdentityHashMap`).
     id: u64,
-    registry: Arc<MediaTypeRegistry>,
+    registry: Registry,
     parsers: Vec<Arc<dyn Parser>>,
     fallback: Arc<dyn Parser>,
+    /// `DefaultParser.getParsers`: enrichers never dispatched to.
+    skip_enrichers: bool,
+}
+
+impl Clone for CompositeParser {
+    /// A copy with its own identity (and so its own cached type map).
+    fn clone(&self) -> Self {
+        CompositeParser {
+            id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
+            registry: self.registry.clone(),
+            parsers: self.parsers.clone(),
+            fallback: Arc::clone(&self.fallback),
+            skip_enrichers: self.skip_enrichers,
+        }
+    }
 }
 
 impl fmt::Debug for CompositeParser {
@@ -85,30 +103,59 @@ impl CompositeParser {
         parsers: Vec<Arc<dyn Parser>>,
         exclude_parsers: &[&str],
     ) -> Self {
+        Self::build(Arc::new(registry), parsers, exclude_parsers)
+    }
+
+    /// `new CompositeParser(MediaTypeRegistry.getDefaultRegistry(), parsers)`:
+    /// a snapshot of the default registry (Java holds the shared one).
+    pub fn with_default_registry(parsers: Vec<Arc<dyn Parser>>) -> Self {
+        Self::build(
+            Arc::new(MediaTypeRegistry::get_default_registry().clone()),
+            parsers,
+            &[],
+        )
+    }
+
+    fn build(registry: Registry, parsers: Vec<Arc<dyn Parser>>, exclude_parsers: &[&str]) -> Self {
         let parsers = parsers
             .into_iter()
             .filter(|p| !exclude_parsers.contains(&p.class_name()))
             .collect();
         CompositeParser {
             id: NEXT_ID.fetch_add(1, Ordering::Relaxed),
-            registry: Arc::new(registry),
+            registry,
             parsers,
             fallback: Arc::new(EmptyParser),
+            skip_enrichers: false,
         }
     }
 
     /// `new CompositeParser(compositeParser)`: a composite over that one,
     /// with its registry.
     pub fn wrapping(composite: Arc<CompositeParser>) -> Self {
-        let registry = (*composite.registry).clone();
-        Self::new(registry, vec![composite])
+        let registry = composite.registry.clone();
+        Self::build(registry, vec![composite], &[])
     }
 
     /// `getParsers(context)`: type → parser, a later parser winning a type
     /// over an earlier one, except that an enricher only fills types no
     /// other parser claims.
     pub fn get_parsers(&self, context: &ParseContext) -> ParserMap {
+        if self.skip_enrichers {
+            let all: Vec<_> = self
+                .parsers
+                .iter()
+                .filter(|p| !is_enricher(&***p))
+                .cloned()
+                .collect();
+            return self.build_parser_map(&all, context);
+        }
         self.build_parser_map(&self.parsers, context)
+    }
+
+    /// For `DefaultParser`: leave enrichers out of the type map.
+    pub(crate) fn set_skip_enrichers(&mut self, skip: bool) {
+        self.skip_enrichers = skip;
     }
 
     /// `buildParserMap(candidates, context)`.

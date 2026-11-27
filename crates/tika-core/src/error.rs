@@ -161,6 +161,10 @@ pub enum TikaError {
         #[source]
         cause: Box<TikaError>,
     },
+    /// `SecureContentHandler.SecureSAXException`: a suspected zip bomb,
+    /// raised by the handler numbered `owner`.
+    #[error("{message}")]
+    SecureSax { owner: u64, message: String },
     /// A `RuntimeException`: here, a panic caught where Java catches
     /// `RuntimeException` (`CompositeParser`); the message is the panic's.
     #[error("{message}")]
@@ -396,6 +400,9 @@ impl TikaError {
                 "org.apache.tika.exception.TempLimitReachedException"
             }
             TikaError::TaggedSax { .. } => "org.apache.tika.sax.TaggedSAXException",
+            TikaError::SecureSax { .. } => {
+                "org.apache.tika.sax.SecureContentHandler$SecureSAXException"
+            }
             TikaError::Runtime { .. } => "java.lang.RuntimeException",
         }
     }
@@ -436,6 +443,7 @@ impl TikaError {
             TikaError::Sax { .. }
                 | TikaError::WriteLimitReached { .. }
                 | TikaError::TaggedSax { .. }
+                | TikaError::SecureSax { .. }
         )
     }
 

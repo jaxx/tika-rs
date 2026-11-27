@@ -7,7 +7,7 @@ use std::fmt;
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicI64, AtomicU64, Ordering};
 
 use crate::io::byte_array_source::ByteArraySource;
 use crate::io::caching_source::CachingSource;
@@ -43,6 +43,39 @@ pub struct TikaInputStream {
     override_length: i64,
     /// Identity for `TaggedInputStream`: marks this stream's I/O errors.
     tag: u64,
+    /// Position and length, readable while the stream is borrowed.
+    gauge: StreamGauge,
+}
+
+/// A read-only view of a [`TikaInputStream`]'s position and measured
+/// length, for a component that watches the stream while a parser reads
+/// it (Java's `SecureContentHandler` keeps the stream itself). A `Clone`
+/// handle on state the stream updates.
+#[derive(Debug, Clone, Default)]
+pub struct StreamGauge(Arc<GaugeState>);
+
+#[derive(Debug, Default)]
+struct GaugeState {
+    position: AtomicI64,
+    /// The length when it is measured (`hasReliableLength`), else -1.
+    reliable_length: AtomicI64,
+}
+
+impl StreamGauge {
+    /// `getPosition()`.
+    pub fn get_position(&self) -> i64 {
+        self.0.position.load(Ordering::Relaxed)
+    }
+
+    /// `hasReliableLength()`.
+    pub fn has_reliable_length(&self) -> bool {
+        self.get_reliable_length() >= 0
+    }
+
+    /// The measured length, or -1.
+    pub fn get_reliable_length(&self) -> i64 {
+        self.0.reliable_length.load(Ordering::Relaxed)
+    }
 }
 
 fn extension(metadata: Option<&Metadata>) -> String {
@@ -107,7 +140,7 @@ impl TaggedIoError {
 
 impl TikaInputStream {
     fn new(source: Box<dyn TikaInputSource>, tmp: TemporaryResources, suffix: String) -> Self {
-        TikaInputStream {
+        let tis = TikaInputStream {
             source,
             tmp,
             position: 0,
@@ -118,7 +151,10 @@ impl TikaInputStream {
             suffix,
             override_length: -1,
             tag: NEXT_TAG.fetch_add(1, Ordering::Relaxed),
-        }
+            gauge: StreamGauge::default(),
+        };
+        tis.sync_gauge();
+        tis
     }
 
     // ========== factories ==========
@@ -249,6 +285,7 @@ impl TikaInputStream {
         let mut tis = Self::from_bytes_with(Vec::new(), metadata);
         tis.set_open_container(open_container);
         tis.override_length = length;
+        tis.sync_gauge();
         metadata.set(&http_headers::CONTENT_LENGTH, length.to_string().as_str());
         tis
     }
@@ -258,6 +295,7 @@ impl TikaInputStream {
     fn after_read(&mut self, n: i64) -> io::Result<()> {
         if n != -1 {
             self.position += n;
+            self.sync_gauge();
             self.consecutive_eofs = 0;
         } else {
             self.consecutive_eofs += 1;
@@ -325,7 +363,9 @@ impl TikaInputStream {
     /// close) if needed. A stream-backed source spills only from position
     /// 0 unless [`enable_rewind`](Self::enable_rewind) was called first.
     pub fn get_path(&mut self) -> io::Result<PathBuf> {
-        self.source.get_path(Some(&self.suffix))
+        let path = self.source.get_path(Some(&self.suffix));
+        self.sync_gauge();
+        path
     }
 
     /// Java `getFile()`: the same as [`get_path`](Self::get_path).
@@ -361,12 +401,32 @@ impl TikaInputStream {
         if len == -1 && !self.source.is_placeholder() {
             self.get_path()?; // force a spill to get the length
             len = self.source.get_length();
+            self.sync_gauge();
         }
         Ok(len)
     }
 
     pub fn get_position(&self) -> i64 {
         self.position
+    }
+
+    /// A [`StreamGauge`] on this stream.
+    pub fn gauge(&self) -> StreamGauge {
+        self.gauge.clone()
+    }
+
+    /// Publish the position and measured length to the gauge.
+    fn sync_gauge(&self) {
+        let g = &self.gauge.0;
+        g.position.store(self.position, Ordering::Relaxed);
+        let len = if !self.has_reliable_length() {
+            -1
+        } else if self.override_length >= 0 {
+            self.override_length
+        } else {
+            self.source.get_length()
+        };
+        g.reliable_length.store(len, Ordering::Relaxed);
     }
 
     /// Make [`close`](InputStream::close) a no-op until a matching
@@ -391,6 +451,7 @@ impl TikaInputStream {
     pub fn rewind(&mut self) -> io::Result<()> {
         self.source.seek_to(0)?;
         self.position = 0;
+        self.sync_gauge();
         self.mark = -1;
         self.consecutive_eofs = 0;
         Ok(())
@@ -515,6 +576,7 @@ impl InputStream for TikaInputStream {
         }
         let skipped = io_utils_skip(&mut *self.source, n).map_err(|e| self.tag_error(e))?;
         self.position += skipped;
+        self.sync_gauge();
         Ok(skipped)
     }
 
@@ -538,6 +600,7 @@ impl InputStream for TikaInputStream {
         }
         self.source.reset().map_err(|e| self.tag_error(e))?;
         self.position = self.mark;
+        self.sync_gauge();
         self.consecutive_eofs = 0;
         Ok(())
     }

@@ -2,13 +2,19 @@
 
 //! Port of `org.apache.tika.parser` (as needed so far).
 
+mod auto_detect_parser;
 mod composite_parser;
+mod default_parser;
 mod parse_context;
 mod parse_record;
 #[allow(clippy::module_inception)]
 mod parser;
 
+pub use auto_detect_parser::{
+    AutoDetectParser, AutoDetectParserConfig, MetadataOnlyParse, ParsingIntent,
+};
 pub use composite_parser::{CompositeParser, ParserMap};
+pub use default_parser::DefaultParser;
 pub use parse_context::ParseContext;
 pub use parse_context::WriteLimiterFactory;
 pub use parse_record::ParseRecord;
