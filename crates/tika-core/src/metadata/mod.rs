@@ -26,8 +26,9 @@ mod key_prefix;
 mod property;
 mod reserved;
 mod store;
-mod write_limiter;
+pub mod write_limiter;
 
+pub mod access_permissions;
 pub mod dublin_core;
 pub mod geographic;
 pub mod http_headers;
@@ -42,12 +43,15 @@ pub use key_prefix::{KeyPrefix, Provenance};
 pub use property::{Property, PropertyType, ValueType};
 pub use reserved::is_tika_native;
 pub use store::{Metadata, MetadataKey};
-pub use write_limiter::{AcceptAllLimiter, MetadataData, MetadataWriteLimiter};
+pub use write_limiter::{
+    AcceptAllLimiter, MetadataData, MetadataWriteLimiter, MetadataWriteLimiterFactory,
+};
 
 /// Force every built-in constant into the registries (once).
 pub(crate) fn ensure_builtins() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
+        access_permissions::register_all();
         dublin_core::register_all();
         geographic::register_all();
         http_headers::register_all();

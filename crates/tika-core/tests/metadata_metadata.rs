@@ -12,6 +12,8 @@ use std::sync::{Arc, Mutex};
 
 use common::{panic_msg, unique};
 use tika_core::java::time::Instant;
+use tika_core::metadata::MetadataWriteLimiterFactory;
+use tika_core::metadata::write_limiter::StandardMetadataLimiterFactory;
 use tika_core::metadata::{
     KeyPrefix, Metadata, MetadataData, MetadataWriteLimiter, Property, dublin_core, tiff,
     tika_core_properties as tcp, xmpdm,
@@ -732,8 +734,21 @@ fn test_reserved_multi_valued_key_replaces_wholesale() {
     assert_eq!(dest.get_values(name), ["v1", "v2"]);
 }
 
-// Java: MetadataPutAllTest#testLimiterCapsValuesWithoutThrowing — needs
-// StandardMetadataLimiter (pending, see porting-status.md).
+// Java: MetadataPutAllTest#testLimiterCapsValuesWithoutThrowing
+#[test]
+fn test_limiter_caps_values_without_throwing() {
+    let mut src = Metadata::new();
+    for v in ["a", "b", "c", "d"] {
+        src.add_str("multi", v);
+    }
+    let mut factory = StandardMetadataLimiterFactory::new();
+    factory.set_max_values_per_field(2);
+    let mut dest = Metadata::with_limiter(factory.new_instance());
+    dest.put_all(&src);
+    // the limiter silently caps at maxValuesPerField and flags truncation
+    assert_eq!(dest.get_values("multi"), ["a", "b"]);
+    assert_eq!(Some("true"), dest.get(&tcp::TRUNCATED_METADATA));
+}
 
 // Java: MetadataPutAllTest#testPerKeyReplaceSemantics
 #[test]
