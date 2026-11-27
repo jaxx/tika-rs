@@ -21,6 +21,7 @@ mod attributes;
 mod body_content_handler;
 mod content_handler_decorator;
 mod content_handler_decorator_factory;
+mod embedded_content_handler;
 mod safe_content_handler;
 mod secure_content_handler;
 mod tagged_content_handler;
@@ -40,6 +41,7 @@ pub use content_handler_decorator::ContentHandlerDecorator;
 pub use content_handler_decorator_factory::{
     ContentHandlerDecoratorFactory, NoopContentHandlerDecoratorFactory,
 };
+pub use embedded_content_handler::{EmbeddedContentHandler, XhtmlBalancingHandler};
 pub use safe_content_handler::{SafeContentHandler, is_invalid_xml};
 pub use secure_content_handler::SecureContentHandler;
 pub use tagged_content_handler::{TaggedContentHandler, throw_if_tagged_by};

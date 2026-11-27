@@ -51,6 +51,13 @@ pub trait Parser: Send + Sync {
         None
     }
 
+    /// `instanceof CompositeParser`: its component parsers
+    /// (`getAllComponentParsers()`); `None` for a parser that is not a
+    /// composite.
+    fn component_parsers(&self) -> Option<Vec<Arc<dyn Parser>>> {
+        None
+    }
+
     /// `instanceof ContentEnricher`: a parser that only adds to what
     /// another produced (OCR, captioning); it fills only types no other
     /// parser claims.

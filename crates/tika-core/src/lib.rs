@@ -6,6 +6,7 @@ pub mod config;
 pub mod detect;
 pub mod digest;
 pub mod error;
+pub mod extractor;
 pub mod io;
 pub mod java;
 pub mod metadata;

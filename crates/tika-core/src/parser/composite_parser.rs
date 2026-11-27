@@ -448,4 +448,8 @@ impl Parser for CompositeParser {
     fn class_name(&self) -> &'static str {
         "org.apache.tika.parser.CompositeParser"
     }
+
+    fn component_parsers(&self) -> Option<Vec<Arc<dyn Parser>>> {
+        Some(self.parsers.clone())
+    }
 }

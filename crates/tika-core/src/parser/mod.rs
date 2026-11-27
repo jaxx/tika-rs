@@ -5,6 +5,7 @@
 mod auto_detect_parser;
 mod composite_parser;
 mod default_parser;
+mod delegating_parser;
 mod parse_context;
 mod parse_record;
 #[allow(clippy::module_inception)]
@@ -15,6 +16,7 @@ pub use auto_detect_parser::{
 };
 pub use composite_parser::{CompositeParser, ParserMap};
 pub use default_parser::DefaultParser;
+pub use delegating_parser::DelegatingParser;
 pub use parse_context::ParseContext;
 pub use parse_context::WriteLimiterFactory;
 pub use parse_record::ParseRecord;

@@ -15,6 +15,7 @@ use tika_core::config::TempLimits;
 use tika_core::detect::{CompositeDetector, Detector};
 use tika_core::digest::{Digester, DigesterFactory, SkipContainerDocumentDigest};
 use tika_core::error::TikaError;
+use tika_core::extractor::embedded_document_util::get_embedded_document_extractor;
 use tika_core::io::{TempBytesBudget, TikaInputStream};
 use tika_core::java::io::{ByteArrayInputStream, InputStream};
 use tika_core::metadata::{Metadata, http_headers, tika_core_properties};
@@ -142,8 +143,56 @@ fn test_no_temp_limits_no_limit() {
     parse(&parser, &spools(), &mut ParseContext::new()).unwrap();
 }
 
-// Java: TempLimitFailsTheTaskTest#testEmbeddedLimitEndsTheContainer waits
-// for EmbeddedDocumentExtractor.
+fn container() -> MediaType {
+    MediaType::parse("application/x-tika-test-container").unwrap()
+}
+
+/// Two embedded streams; the first is over the budget, and a failed entry
+/// is skipped.
+struct ContainerParser;
+
+impl Parser for ContainerParser {
+    fn get_supported_types(&self, _c: &ParseContext) -> BTreeSet<MediaType> {
+        BTreeSet::from([container()])
+    }
+    fn parse(
+        &self,
+        _tis: &mut TikaInputStream,
+        handler: &mut dyn ContentHandler,
+        _metadata: &mut Metadata,
+        context: &mut ParseContext,
+    ) -> Result<(), TikaError> {
+        for size in [3 * MB, 1024] {
+            let mut entry = TikaInputStream::from_stream(
+                ByteArrayInputStream::new(vec![0u8; size]),
+                None,
+                None,
+            );
+            let extractor = get_embedded_document_extractor(context);
+            // next entry
+            let _ =
+                extractor.parse_embedded(&mut entry, handler, &mut Metadata::new(), context, false);
+        }
+        Ok(())
+    }
+}
+
+// Java: TempLimitFailsTheTaskTest#testEmbeddedLimitEndsTheContainer
+#[test]
+fn test_embedded_limit_ends_the_container() {
+    let embedded = Arc::new(SpoolingParser::new(OnLimit::Throw));
+    let mut context = context_with_budget();
+    // not an AutoDetectParser: only the extractor can put the entry under the budget
+    context.set::<Arc<dyn Parser>>(Some(Arc::clone(&embedded) as Arc<dyn Parser>));
+    let parser = AutoDetectParser::with_parsers(vec![Arc::new(ContainerParser)]);
+    let e = parse(&parser, &container(), &mut context).unwrap_err();
+    assert!(matches!(e, TikaError::TempLimitReached { .. }), "{e:?}");
+    assert_eq!(
+        1,
+        embedded.parsed.load(Ordering::Relaxed),
+        "the entry after the limit was parsed"
+    );
+}
 
 /// Spools the stream during detection.
 #[derive(Debug)]

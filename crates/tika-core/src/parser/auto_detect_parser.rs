@@ -295,4 +295,8 @@ impl Parser for AutoDetectParser {
     fn class_name(&self) -> &'static str {
         "org.apache.tika.parser.AutoDetectParser"
     }
+
+    fn component_parsers(&self) -> Option<Vec<Arc<dyn Parser>>> {
+        self.composite.component_parsers()
+    }
 }

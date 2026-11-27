@@ -130,4 +130,8 @@ impl Parser for DefaultParser {
     fn class_name(&self) -> &'static str {
         "org.apache.tika.parser.DefaultParser"
     }
+
+    fn component_parsers(&self) -> Option<Vec<Arc<dyn Parser>>> {
+        self.composite.component_parsers()
+    }
 }

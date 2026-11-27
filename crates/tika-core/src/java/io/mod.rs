@@ -283,3 +283,11 @@ impl std::fmt::Debug for dyn InputStream + Send {
         f.write_str("InputStream")
     }
 }
+
+/// `java.io.FilenameFilter`: accepts or rejects a file name in a
+/// directory. Lives in the `ParseContext` as `Arc<dyn FilenameFilter>`
+/// (`ParsingEmbeddedDocumentExtractor` asks it about embedded names).
+pub trait FilenameFilter: Send + Sync {
+    /// `accept(dir, name)`.
+    fn accept(&self, dir: &std::path::Path, name: &str) -> bool;
+}
