@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! Java's `InputStream` contract (`java.io.InputStream`) on top of
-//! [`std::io::Read`], plus `ByteArrayInputStream` and commons-io's
-//! `IOUtils.skip`.
+//! [`std::io::Read`], the JDK streams Tika builds on (`ByteArrayInputStream`,
+//! `BufferedInputStream`, `BufferedOutputStream`, file streams) and the
+//! commons-io helpers (`IOUtils.skip`, `skipFully`).
 //!
 //! Mapping: Java `read(b, off, len)` is [`Read::read`] on `&mut b[off..off +
 //! len]`, and its `-1` (end of stream) is `Ok(0)` for a non-empty buffer;
@@ -12,6 +13,16 @@
 //! their Java class overrides.
 
 use std::io::{self, ErrorKind, Read};
+use std::sync::Arc;
+
+mod buffered;
+mod file;
+
+pub use buffered::{BufferedInputStream, BufferedOutputStream};
+pub use file::{FileInputStream, create_temp_directory, create_temp_file};
+
+/// An owned, sendable Java `InputStream`.
+pub type BoxInputStream = Box<dyn InputStream + Send>;
 
 /// commons-io `IOUtils` skip buffer size (`DEFAULT_BUFFER_SIZE`).
 const SKIP_BUFFER_SIZE: usize = 8192;
@@ -19,7 +30,7 @@ const SKIP_BUFFER_SIZE: usize = 8192;
 const MAX_SKIP_BUFFER_SIZE: usize = 2048;
 
 /// Read into `buf`, retrying on `Interrupted` (Java never reports it).
-fn read_retrying<R: Read + ?Sized>(r: &mut R, buf: &mut [u8]) -> io::Result<usize> {
+pub(crate) fn read_retrying<R: Read + ?Sized>(r: &mut R, buf: &mut [u8]) -> io::Result<usize> {
     loop {
         match r.read(buf) {
             Err(e) if e.kind() == ErrorKind::Interrupted => continue,
@@ -163,23 +174,34 @@ impl<R: Read> Read for ReadInputStream<R> {
 }
 impl<R: Read> InputStream for ReadInputStream<R> {}
 
-/// Java `java.io.ByteArrayInputStream`: an owned byte buffer with
-/// mark/reset (the mark starts at 0; the read limit is ignored).
+/// Java `java.io.ByteArrayInputStream` over a shared buffer: reads
+/// `buf[offset..offset + length]`; the mark starts at `offset` and the read
+/// limit is ignored. Sharing (`Arc`) stands in for Java passing the same
+/// array to several readers.
 #[derive(Debug, Clone)]
 pub struct ByteArrayInputStream {
-    buf: Vec<u8>,
+    buf: Arc<Vec<u8>>,
     pos: usize,
+    count: usize,
     mark: usize,
 }
 
 impl ByteArrayInputStream {
     pub fn new(buf: impl Into<Vec<u8>>) -> Self {
+        Self::with_range(Arc::new(buf.into()), 0, usize::MAX)
+    }
+
+    /// Java `new ByteArrayInputStream(buf, offset, length)`.
+    pub fn with_range(buf: Arc<Vec<u8>>, offset: usize, length: usize) -> Self {
+        let count = offset.saturating_add(length).min(buf.len());
         ByteArrayInputStream {
-            buf: buf.into(),
-            pos: 0,
-            mark: 0,
+            buf,
+            pos: offset,
+            count,
+            mark: offset,
         }
     }
+
     pub fn position(&self) -> usize {
         self.pos
     }
@@ -187,7 +209,7 @@ impl ByteArrayInputStream {
 
 impl Read for ByteArrayInputStream {
     fn read(&mut self, out: &mut [u8]) -> io::Result<usize> {
-        let n = out.len().min(self.buf.len() - self.pos);
+        let n = out.len().min(self.count.saturating_sub(self.pos));
         out[..n].copy_from_slice(&self.buf[self.pos..self.pos + n]);
         self.pos += n;
         Ok(n)
@@ -196,12 +218,12 @@ impl Read for ByteArrayInputStream {
 
 impl InputStream for ByteArrayInputStream {
     fn skip(&mut self, n: i64) -> io::Result<i64> {
-        let k = ((self.buf.len() - self.pos) as i64).min(n.max(0));
+        let k = (self.count.saturating_sub(self.pos) as i64).min(n.max(0));
         self.pos += k as usize;
         Ok(k)
     }
     fn available(&mut self) -> io::Result<usize> {
-        Ok(self.buf.len() - self.pos)
+        Ok(self.count.saturating_sub(self.pos))
     }
     fn mark_supported(&self) -> bool {
         true
@@ -233,4 +255,29 @@ pub fn io_utils_skip<S: InputStream + ?Sized>(input: &mut S, to_skip: i64) -> io
         remain -= n as i64;
     }
     Ok(to_skip - remain)
+}
+
+/// commons-io `IOUtils.skipFully`: skip exactly `to_skip` bytes or fail with
+/// Java's `EOFException` message (`ErrorKind::UnexpectedEof`).
+pub fn io_utils_skip_fully<S: InputStream + ?Sized>(input: &mut S, to_skip: i64) -> io::Result<()> {
+    let skipped = io_utils_skip(input, to_skip)?;
+    if skipped != to_skip {
+        return Err(io::Error::new(
+            ErrorKind::UnexpectedEof,
+            format!("Bytes to skip: {to_skip} actual: {skipped}"),
+        ));
+    }
+    Ok(())
+}
+
+/// Lock a mutex, ignoring poisoning (a panic elsewhere must not turn every
+/// later close into a second panic).
+pub(crate) fn lock<T: ?Sized>(m: &std::sync::Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    m.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+impl std::fmt::Debug for dyn InputStream + Send {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("InputStream")
+    }
 }

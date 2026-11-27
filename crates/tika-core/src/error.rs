@@ -121,7 +121,7 @@ pub enum TikaError {
     BufferUnderrun,
     /// `java.io.IOException` (any I/O failure).
     #[error(transparent)]
-    Io(#[from] std::io::Error),
+    Io(std::io::Error),
     /// `FileTooLongException` (an `IOException`).
     #[error("{message}")]
     FileTooLong { message: String },
@@ -305,6 +305,21 @@ impl TikaError {
         TikaError::TempLimitReached { max_bytes }
     }
 
+    /// Carry this error through an `io::Read`/`io::Write` boundary (Java
+    /// throws Tika's unchecked exceptions straight through stream calls).
+    /// `From<io::Error>` unwraps it again, so `?` restores the variant.
+    pub fn into_io_error(self) -> std::io::Error {
+        match self {
+            TikaError::Io(e) => e,
+            other => std::io::Error::other(other),
+        }
+    }
+
+    /// The `TikaError` carried by `e` (see [`into_io_error`](Self::into_io_error)).
+    pub fn carried_by(e: &std::io::Error) -> Option<&TikaError> {
+        e.get_ref().and_then(|r| r.downcast_ref::<TikaError>())
+    }
+
     /// Attach a cause (the Java `(..., Throwable cause)` constructors). Only
     /// the kinds whose Java class takes a cause accept one; on the others
     /// this panics, as there is no such Java constructor.
@@ -455,3 +470,19 @@ pub fn throw_if_write_limit_reached(err: &(dyn Error + 'static)) -> Result<()> {
 /// files instead of failing.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct IgnoreZeroByteFile;
+
+/// Unwraps a `TikaError` carried inside the `io::Error`
+/// ([`TikaError::into_io_error`]); any other I/O failure is `Io`.
+impl From<std::io::Error> for TikaError {
+    fn from(e: std::io::Error) -> Self {
+        if TikaError::carried_by(&e).is_some() {
+            if let Some(inner) = e.into_inner() {
+                if let Ok(t) = inner.downcast::<TikaError>() {
+                    return *t;
+                }
+            }
+            unreachable!("checked above");
+        }
+        TikaError::Io(e)
+    }
+}
