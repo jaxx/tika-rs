@@ -43,6 +43,7 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | SPI / service-loader discovery | explicit registration in `tika-parsers-standard`, gated by cargo features |
 | `synchronized`, mutable singletons | build once, share immutably (`OnceLock`, `Arc`) |
 | Java regex written in Tika's code | `regex` crate; translate Java-only syntax by hand (see below) |
+| back-reference to an owner that equals/orders/hashes by one key (`Magic`/`RootXML` → `MimeType`) | hold the key (`MediaType`); the owner is looked up through the registry |
 | Java regex that is *data* (from `tika-mimetypes.xml`, config, users) matched against bytes | `java::regex::Latin1Regex` over `Latin1Text`: Java syntax and semantics (lookaround, backreferences, atomic groups, ASCII classes and case folding, Java line terminators) on fancy-regex |
 | `Integer.parseInt`, `Character.isDigit`, ... where Java's rules matter (Unicode digits, exact `NumberFormatException` messages) | `java::lang` |
 | JSON config (Tika 4.x) | `serde` structs (phase 3+) |

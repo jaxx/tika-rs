@@ -42,6 +42,12 @@ pub fn java_len(s: &str) -> usize {
     s.encode_utf16().count()
 }
 
+/// Java `String.compareTo`: UTF-16 code unit order (differs from `str`
+/// byte order only when non-BMP characters meet U+E000..=U+FFFF).
+pub fn java_compare(a: &str, b: &str) -> std::cmp::Ordering {
+    a.encode_utf16().cmp(b.encode_utf16())
+}
+
 /// Java `Double.toString(double)` (JDK 19+ shortest-repr algorithm).
 ///
 /// Decimal notation for `1e-3 <= |v| < 1e7`, otherwise computerized

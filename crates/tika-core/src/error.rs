@@ -99,6 +99,12 @@ pub enum TikaError {
         message: String,
         source: Option<BoxError>,
     },
+    /// `MimeTypeException`.
+    #[error("{message}")]
+    MimeType {
+        message: String,
+        source: Option<BoxError>,
+    },
     /// `TikaMemoryLimitException`.
     #[error("{message}")]
     MemoryLimit { message: String },
@@ -189,6 +195,14 @@ impl TikaError {
     pub fn encrypted_document_msg(info: impl Into<String>) -> Self {
         TikaError::EncryptedDocument {
             message: info.into(),
+            source: None,
+        }
+    }
+
+    /// `new MimeTypeException(msg)`.
+    pub fn mime_type(message: impl Into<String>) -> Self {
+        TikaError::MimeType {
+            message: message.into(),
             source: None,
         }
     }
@@ -330,6 +344,7 @@ impl TikaError {
             | TikaError::CorruptedFile { source, .. }
             | TikaError::EncryptedDocument { source, .. }
             | TikaError::Config { source, .. }
+            | TikaError::MimeType { source, .. }
             | TikaError::Sax { source, .. } => *source = Some(cause.into()),
             other => panic!("{} takes no cause", other.java_class_name()),
         }
@@ -348,6 +363,7 @@ impl TikaError {
                 "org.apache.tika.exception.EncryptedDocumentException"
             }
             TikaError::Config { .. } => "org.apache.tika.exception.TikaConfigException",
+            TikaError::MimeType { .. } => "org.apache.tika.mime.MimeTypeException",
             TikaError::MemoryLimit { .. } => "org.apache.tika.exception.TikaMemoryLimitException",
             TikaError::Timeout { .. } => "org.apache.tika.exception.TikaTimeoutException",
             TikaError::UnsupportedFormat { .. } => {
@@ -385,6 +401,7 @@ impl TikaError {
                 | TikaError::CorruptedFile { .. }
                 | TikaError::EncryptedDocument { .. }
                 | TikaError::Config { .. }
+                | TikaError::MimeType { .. }
                 | TikaError::MemoryLimit { .. }
                 | TikaError::Timeout { .. }
                 | TikaError::UnsupportedFormat { .. }
