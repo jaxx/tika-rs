@@ -41,25 +41,37 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | overloads `get(String)` / `get(Property)` | generic read over `MetadataKey`; writes split by semantics: `set`/`add` (Property) vs `set_str`/`add_str` (raw name) |
 | nullable `String` parameter | `impl Into<Option<&str>>` (accepts `"x"` or `None`) |
 | `StringUtils.wellFormed` (lone-surrogate repair) | no-op: a Rust `str` cannot contain lone surrogates |
+| Java std-library semantics (`String.trim`, `Double.toString`, ...) | `tika_core::java` helpers; `org.apache.tika.utils` is `tika_core::utils` |
+| `java.time` (`Instant`, `LocalDateTime`, `ZoneOffset`) | `tika_core::java::time`: own minimal types with Java validation and `toString` forms (no date crate) |
+| `java.util.Date` / `Calendar` parameters | `java::time::Instant` (Tika only uses their instant; there is no JVM default zone) |
+| `throw` caught by the caller to mean "give up" (e.g. `DateTimeException` inside a parser) | inner `Result<Option<T>, E>`: `Err` = Java threw, `Ok(None)` = Java returned null; keeps "null → try next" distinct from "throw → abort" |
 
 ## Translation gotchas
 
 - **Java `String.trim()`** strips every char `<= U+0020`, not Unicode
-  whitespace → use `util::java_trim`.
-- **Java regex `\s`** is ASCII `[ \t\n\x0B\f\r]`; Rust's is Unicode → spell
-  the class out.
+  whitespace → use `java::java_trim`.
+- **Java regex `\s` and `\d`** are ASCII (`[ \t\n\x0B\f\r]`, `[0-9]`);
+  Rust's are Unicode → spell the classes out.
+- **Java regex `$`** (no MULTILINE) also matches before a final line
+  terminator (`\n`, `\r\n`, `\r`, U+0085, U+2028, U+2029), and **`.`**
+  excludes all of them. Where input can still contain one, emulate with
+  an optional `(?P<eol>...)` group before `$` and put `${eol}` back in
+  replacements (see `utils::tika_dates`).
+- **Backreferences / lookaround** are not in the `regex` crate. Rewrite as
+  a capture plus a post-match check, or a negated class, and prove in a
+  comment that the accepted language and captures are unchanged.
 - **Java regex `\cX`** is a control char (`X ^ 0x40`), and inside a class it
   consumes the next char — `[^\c\(...]` excludes U+001C, not a backslash.
   Port the *effective* set and leave a comment.
 - **`String.compareTo`** is UTF-16 order; Rust `str` order is byte order.
   Identical for BMP-only text; flag it where non-BMP sort order matters.
 - **`Locale.ENGLISH` lowercasing** → `str::to_lowercase`.
-- **`Double.toString` / `Double.valueOf`** → `util::java_double_to_string`
+- **`Double.toString` / `Double.valueOf`** → `java::java_double_to_string`
   (JDK 19+ shortest form: `1.0`, `1.0E7`, `1.0E-4`) and the private
   `java_parse_double` in `metadata::store`. Never `f64`'s `Display`.
-- **`String.length()`** counts UTF-16 units → `util::java_len` where Java
+- **`String.length()`** counts UTF-16 units → `java::java_len` where Java
   enforces a length limit; **`isBlank`/`Character.isWhitespace`** →
-  `util::java_is_blank`/`java_is_whitespace`.
+  `java::java_is_blank`/`java_is_whitespace`.
 - **`HashMap` iteration order** is unspecified in Java; we use insertion
   order (`IndexMap`) and keep equality/hash order-independent.
 - Byte arithmetic: Java `byte` is signed; mask with `& 0xFF` disappears in

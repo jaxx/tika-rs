@@ -3,7 +3,6 @@
 //! Port of the `Metadata` tests in `tika-core/src/test/java/org/apache/tika/metadata/`:
 //! `TestMetadata`, `MetadataInternalKeyGuardTest`, `MetadataKeyPrefixRouteTest`,
 //! `MetadataPutAllTest`, `MetadataTypedAccessorsTest`.
-//! Date-related tests are ported with `TikaDates` (next slice).
 
 mod common;
 
@@ -12,10 +11,12 @@ use std::hash::{Hash, Hasher};
 use std::sync::{Arc, Mutex};
 
 use common::{panic_msg, unique};
+use tika_core::java::time::Instant;
 use tika_core::metadata::{
     KeyPrefix, Metadata, MetadataData, MetadataWriteLimiter, Property, dublin_core, tiff,
     tika_core_properties as tcp, xmpdm,
 };
+use tika_core::utils::date_utils;
 
 const CONTENTTYPE: &str = "contenttype";
 
@@ -158,6 +159,112 @@ fn test_get_set_int() {
     assert_eq!(Some(22), meta.get_int(&tiff::IMAGE_WIDTH));
     assert_eq!(None, meta.get_int(&tiff::BITS_PER_SAMPLE));
     assert_eq!(None, meta.get_int(&tcp::CREATED));
+}
+
+// Java: TestMetadata#testGetSetDate
+#[test]
+fn test_get_set_date() {
+    let mut meta = Metadata::new();
+    let hour: i64 = 60 * 60 * 1000;
+    let ms = |m: &Metadata| {
+        m.get_date(&tcp::CREATED)
+            .map(|d| d.to_epoch_milli().unwrap())
+    };
+
+    // Isn't initially set, will get null back
+    assert_eq!(None, meta.get(&tcp::CREATED));
+    assert_eq!(None, meta.get_int(&tcp::CREATED));
+
+    // Can only set as a single valued date
+    panic_msg(|| Metadata::new().set_date(&tiff::BITS_PER_SAMPLE, Instant::of_epoch_milli(1000)));
+    panic_msg(|| Metadata::new().set_date(&tiff::IMAGE_WIDTH, Instant::of_epoch_milli(1000)));
+
+    // Can set it and retrieve it
+    meta.set_date(&tcp::CREATED, Instant::of_epoch_milli(1000));
+    assert_eq!(Some("1970-01-01T00:00:01Z"), meta.get(&tcp::CREATED));
+    assert_eq!(Some(1000), ms(&meta));
+
+    // If you save a non date value, you get null
+    meta.set(&tcp::CREATED, "INVALID");
+    assert_eq!(Some("INVALID"), meta.get(&tcp::CREATED));
+    assert_eq!(None, meta.get_date(&tcp::CREATED));
+
+    // If you try to retrieve a non simple date value, you get null
+    meta.set_date(&tcp::CREATED, Instant::of_epoch_milli(1000));
+    assert_eq!(Some(1000), ms(&meta));
+    assert_eq!(None, meta.get_int(&tiff::BITS_PER_SAMPLE));
+    assert_eq!(None, meta.get_int(&tcp::CREATED));
+
+    // Our format doesn't include milliseconds
+    meta.set_date(&tcp::CREATED, Instant::of_epoch_milli(1050));
+    assert_eq!(Some("1970-01-01T00:00:01Z"), meta.get(&tcp::CREATED));
+    assert_eq!(Some(1000), ms(&meta));
+
+    // We can accept a number of different ISO-8601 variants
+    for v in [
+        "1970-01-01T00:00:01Z",
+        "1970-01-01 00:00:01Z",
+        "1970-01-01T01:00:01+01:00",
+        "1970-01-01 01:00:01+01:00",
+        "1970-01-01T12:00:01+12:00",
+        "1969-12-31T12:00:01-12:00",
+    ] {
+        meta.set(&tcp::CREATED, v);
+        assert_eq!(Some(1000), ms(&meta), "{v}");
+    }
+
+    // Dates without times, come in at midday UTC
+    meta.set(&tcp::CREATED, "1970-01-01");
+    assert_eq!(Some(12 * hour), ms(&meta));
+    meta.set(&tcp::CREATED, "1970:01:01");
+    assert_eq!(Some(12 * hour), ms(&meta));
+}
+
+// Java: TestMetadata#testGetSetDateUnspecifiedTimezone
+#[test]
+fn test_get_set_date_unspecified_timezone() {
+    let mut meta = Metadata::new();
+    meta.set(&tcp::CREATED, "1970-01-01T00:00:01");
+    assert_eq!(Some("1970-01-01T00:00:01"), meta.get(&tcp::CREATED));
+    meta.set(
+        &tcp::CREATED,
+        date_utils::format_date_unknown_timezone(Instant::of_epoch_milli(1000)).as_str(),
+    );
+    assert_eq!(Some("1970-01-01T00:00:01"), meta.get(&tcp::CREATED));
+}
+
+// Java: TestMetadata#testMultithreadedDates (Java formats with a per-thread
+// SimpleDateFormat "yyyy-MM-dd'T'HH:mm:ss'Z'" in UTC: format_date's output)
+#[test]
+fn test_multithreaded_dates() {
+    let threads: Vec<_> = (0..10u64)
+        .map(|t| {
+            std::thread::spawn(move || {
+                let now = std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .unwrap()
+                    .as_millis() as i64;
+                let mut seed = unique() ^ t;
+                for _ in 0..1000 {
+                    // stand-in for Random.nextInt(1000000)
+                    seed = seed
+                        .wrapping_mul(6364136223846793005)
+                        .wrapping_add(1442695040888963407);
+                    let start = now + ((seed >> 33) % 1_000_000) as i64;
+                    let mut m = Metadata::new();
+                    m.set(
+                        &tcp::CREATED,
+                        date_utils::format_date(Instant::of_epoch_milli(start)).as_str(),
+                    );
+                    let got = m.get_date(&tcp::CREATED).unwrap().to_epoch_milli().unwrap();
+                    assert!((start - got).abs() < 2000);
+                }
+            })
+        })
+        .collect();
+    for t in threads {
+        t.join().unwrap();
+    }
 }
 
 // Java: TestMetadata#testCompositeProperty
@@ -563,8 +670,28 @@ fn test_name_flood_caps_new_names_but_not_existing_ones() {
     assert_eq!(m.get_values(&kp.key("first")), ["v", "v2"]);
 }
 
-// Java: MetadataKeyPrefixRouteTest#testInstantStoredInCanonicalForm — dates slice.
-// Java: MetadataKeyPrefixRouteTest#testUnrepresentableInstantSkippedNotFatal — dates slice.
+// Java: MetadataKeyPrefixRouteTest#testInstantStoredInCanonicalForm
+#[test]
+fn test_instant_stored_in_canonical_form() {
+    let kp = unique_kp("instant");
+    let mut m = Metadata::new();
+    let instant = Instant::parse("2026-08-13T01:02:03Z").unwrap();
+    m.add_prefixed_instant(&kp, "when", instant);
+    assert_eq!(
+        Some(date_utils::format_date(instant).as_str()),
+        m.get(&kp.key("when"))
+    );
+}
+
+// Java: MetadataKeyPrefixRouteTest#testUnrepresentableInstantSkippedNotFatal
+#[test]
+fn test_unrepresentable_instant_skipped_not_fatal() {
+    let kp = unique_kp("instant-extreme");
+    let mut m = Metadata::new();
+    m.add_prefixed_instant(&kp, "when", Instant::MAX);
+    m.add_prefixed_instant(&kp, "when", None);
+    assert_eq!(0, m.len());
+}
 
 // ---- MetadataPutAllTest ----
 

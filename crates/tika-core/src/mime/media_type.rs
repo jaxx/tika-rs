@@ -9,7 +9,7 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-use crate::util::java_trim;
+use crate::java::java_trim;
 
 /// Java regex `\s` (ASCII only).
 const WS: &str = r"[\x20\t\n\x0B\x0C\r]";

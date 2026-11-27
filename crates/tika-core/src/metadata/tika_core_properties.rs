@@ -6,7 +6,7 @@
 use std::fmt;
 
 use super::Property;
-use crate::util::{java_is_blank, java_is_whitespace};
+use crate::java::{java_is_blank, java_is_whitespace};
 
 pub use super::dublin_core::{
     CONTRIBUTOR, COVERAGE, CREATED, CREATOR, DESCRIPTION, FORMAT, IDENTIFIER, LANGUAGE, MODIFIED,

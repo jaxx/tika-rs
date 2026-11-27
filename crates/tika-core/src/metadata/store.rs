@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! Port of `org.apache.tika.metadata.Metadata` (non-date parts; dates land
-//! with `TikaDates`).
+//! Port of `org.apache.tika.metadata.Metadata`.
 
 use std::fmt;
 use std::hash::{DefaultHasher, Hash, Hasher};
@@ -12,7 +11,10 @@ use super::key_prefix::KeyPrefix;
 use super::property::{Property, PropertyType, ValueType, type_error};
 use super::reserved::is_tika_native;
 use super::write_limiter::{AcceptAllLimiter, MetadataData, MetadataWriteLimiter};
-use crate::util::{java_double_to_string, java_is_blank, java_len, java_trim};
+use crate::java::time::Instant;
+use crate::java::{java_double_to_string, java_is_blank, java_len, java_trim};
+use crate::utils::date_utils::format_date;
+use crate::utils::tika_dates::{self, ParsedDate};
 
 /// Anything usable as a metadata name for reads: `&str`, `String`, `Property`.
 pub trait MetadataKey {
@@ -208,6 +210,19 @@ impl Metadata {
         java_parse_double(self.get(p)?)
     }
 
+    /// First value of a SIMPLE DATE property, read with `TikaDates`: a
+    /// zone-less value is UTC (there is no JVM default zone), a date-only one
+    /// midday UTC. Partial dates, garbage and years outside
+    /// `TikaDates::MIN_YEAR..=MAX_YEAR` give `None`. (Java returns a `Date`.)
+    pub fn get_date(&self, p: &Property) -> Option<Instant> {
+        if !simple_of(p, &[ValueType::Date]) {
+            return None;
+        }
+        tika_dates::parse(self.get(p)?)
+            .filter(ParsedDate::is_full_precision)
+            .map(|d| d.to_instant())
+    }
+
     /// Values of an INTEGER SEQ property. Panics on a type mismatch; an
     /// unparsable value is an `Err` (Java throws `NumberFormatException`).
     pub fn get_int_values(&self, p: &Property) -> Result<Vec<i32>, ParseIntError> {
@@ -316,6 +331,29 @@ impl Metadata {
             self.prefix_route_names += 1;
         }
         self.add_str(&key, value);
+    }
+
+    /// [`add_prefixed`](Self::add_prefixed) for a source-typed date (e.g. an
+    /// OLE `VT_DATE` custom property), stored in the canonical form of
+    /// `DateUtils::format_date`. An instant outside Java `Date`'s
+    /// millisecond range is skipped with a warning; `None` is a no-op.
+    /// (Java `add(KeyPrefix, String, Instant)`.)
+    pub fn add_prefixed_instant(
+        &mut self,
+        prefix: &KeyPrefix,
+        name: &str,
+        value: impl Into<Option<Instant>>,
+    ) {
+        let Some(value) = value.into() else {
+            return;
+        };
+        // Java: Date.from(instant) throws for instants beyond epoch-millis.
+        let Some(millis) = value.to_epoch_milli() else {
+            log::warn!("skipping '{prefix}{name}' write: unrepresentable instant");
+            return;
+        };
+        let formatted = format_date(Instant::of_epoch_milli(millis));
+        self.add_prefixed(prefix, name, formatted.as_str());
     }
 
     /// Re-create a stored value (e.g. deserialisation): reserved names go
@@ -427,6 +465,23 @@ impl Metadata {
         require_seq(p);
         require_value(p, ValueType::Integer, &[ValueType::Integer]);
         self.add(p, &value.to_string());
+    }
+
+    /// Set a SIMPLE DATE property to `DateUtils::format_date(date)`; `None`
+    /// removes. Panics on any other property type. (Java `set(Property,
+    /// Date)` and `set(Property, Calendar)`.)
+    pub fn set_date(&mut self, p: &Property, date: impl Into<Option<Instant>>) {
+        require_simple(p);
+        require_value(p, ValueType::Date, &[ValueType::Date]);
+        let formatted = date.into().map(format_date);
+        self.set(p, formatted.as_deref());
+    }
+
+    /// Add a date value; panics unless `p` is DATE-valued (any cardinality).
+    /// (Java `add(Property, Calendar)`; a null calendar is not ported.)
+    pub fn add_date(&mut self, p: &Property, date: Instant) {
+        require_value(p, ValueType::Date, &[ValueType::Date]);
+        self.add(p, &format_date(date));
     }
 }
 
