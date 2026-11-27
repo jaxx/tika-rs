@@ -153,6 +153,18 @@ pub enum TikaError {
     /// `TempLimitReachedException` (unchecked in Java).
     #[error("Temp file limit of {max_bytes} bytes reached; see temp-limits.maxTempBytes")]
     TempLimitReached { max_bytes: i64 },
+    /// `org.apache.tika.sax.TaggedSAXException`: a `SAXException` from the
+    /// handler tagged `tag` (a `TaggedContentHandler`), wrapping it.
+    #[error("{cause}")]
+    TaggedSax {
+        tag: u64,
+        #[source]
+        cause: Box<TikaError>,
+    },
+    /// A `RuntimeException`: here, a panic caught where Java catches
+    /// `RuntimeException` (`CompositeParser`); the message is the panic's.
+    #[error("{message}")]
+    Runtime { message: String },
 }
 
 impl TikaError {
@@ -383,6 +395,8 @@ impl TikaError {
             TikaError::TempLimitReached { .. } => {
                 "org.apache.tika.exception.TempLimitReachedException"
             }
+            TikaError::TaggedSax { .. } => "org.apache.tika.sax.TaggedSAXException",
+            TikaError::Runtime { .. } => "java.lang.RuntimeException",
         }
     }
 
@@ -419,7 +433,9 @@ impl TikaError {
     pub fn is_sax_exception(&self) -> bool {
         matches!(
             self,
-            TikaError::Sax { .. } | TikaError::WriteLimitReached { .. }
+            TikaError::Sax { .. }
+                | TikaError::WriteLimitReached { .. }
+                | TikaError::TaggedSax { .. }
         )
     }
 
@@ -427,7 +443,9 @@ impl TikaError {
     pub fn is_runtime_exception(&self) -> bool {
         matches!(
             self,
-            TikaError::EmbeddedLimitReached { .. } | TikaError::TempLimitReached { .. }
+            TikaError::EmbeddedLimitReached { .. }
+                | TikaError::TempLimitReached { .. }
+                | TikaError::Runtime { .. }
         )
     }
 

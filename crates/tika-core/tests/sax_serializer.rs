@@ -472,3 +472,15 @@ fn decorator_forwards_and_routes_errors() {
     d.characters("y").unwrap();
     assert_eq!("y", d.as_string());
 }
+
+#[test]
+fn non_throwing_limit_is_recorded_in_the_parse_record() {
+    use tika_core::parser::ParseRecord;
+    let mut ctx = ParseContext::new();
+    let record = ParseRecord::new();
+    ctx.set(Some(record.clone()));
+    let mut w =
+        WriteOutContentHandler::with_options(ToTextContentHandler::new(), 2, false, Some(&ctx));
+    w.characters("abc").unwrap();
+    assert!(record.is_write_limit_reached());
+}

@@ -9,7 +9,7 @@ use crate::config::OutputLimits;
 use crate::error::TikaError;
 use crate::java::io::{StringWriter, Writer};
 use crate::java::java_len;
-use crate::parser::ParseContext;
+use crate::parser::{ParseContext, ParseRecord};
 use crate::sax::{ContentHandler, SaxResult, ToTextContentHandler};
 
 /// `org.apache.tika.sax.WriteLimiter`: something that carries a write
@@ -29,6 +29,8 @@ pub struct WriteOutContentHandler<'a> {
     write_count: i32,
     throw_on_write_limit_reached: bool,
     write_limit_reached: bool,
+    /// Where a reached limit is recorded when not throwing.
+    parse_record: Option<ParseRecord>,
 }
 
 impl fmt::Debug for WriteOutContentHandler<'_> {
@@ -67,14 +69,15 @@ impl<'a> WriteOutContentHandler<'a> {
     }
 
     /// `new WriteOutContentHandler(handler, writeLimit,
-    /// throwOnWriteLimitReached, parseContext)`. The context is where Java
-    /// records a reached limit when not throwing (in its `ParseRecord`,
-    /// not ported yet: read [`is_write_limit_reached`](Self::is_write_limit_reached)).
+    /// throwOnWriteLimitReached, parseContext)`. When not throwing, a reached
+    /// limit is recorded in the context's [`ParseRecord`]: the one present
+    /// now (Java looks it up when the limit is reached). Also readable as
+    /// [`is_write_limit_reached`](Self::is_write_limit_reached).
     pub fn with_options(
         handler: impl ContentHandler + 'a,
         write_limit: i32,
         throw_on_write_limit_reached: bool,
-        _parse_context: Option<&ParseContext>,
+        parse_context: Option<&ParseContext>,
     ) -> Self {
         WriteOutContentHandler {
             handler: Box::new(handler),
@@ -82,6 +85,9 @@ impl<'a> WriteOutContentHandler<'a> {
             write_count: 0,
             throw_on_write_limit_reached,
             write_limit_reached: false,
+            parse_record: parse_context
+                .and_then(ParseContext::get::<ParseRecord>)
+                .cloned(),
         }
     }
 
@@ -142,6 +148,9 @@ impl<'a> WriteOutContentHandler<'a> {
         if self.throw_on_write_limit_reached {
             Err(TikaError::write_limit_reached(self.write_limit))
         } else {
+            if let Some(record) = &self.parse_record {
+                record.set_write_limit_reached(true);
+            }
             Ok(())
         }
     }

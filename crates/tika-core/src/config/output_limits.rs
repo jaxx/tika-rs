@@ -29,16 +29,7 @@ impl Default for OutputLimits {
     }
 }
 
-/// `EmbeddedLimits.tighter`: a negative value is unlimited.
-fn tighter(requested: i32, ceiling: i32) -> i32 {
-    if ceiling < 0 {
-        requested
-    } else if requested < 0 {
-        ceiling
-    } else {
-        requested.min(ceiling)
-    }
-}
+use crate::config::embedded_limits::tighter;
 
 impl OutputLimits {
     pub const UNLIMITED: i32 = -1;

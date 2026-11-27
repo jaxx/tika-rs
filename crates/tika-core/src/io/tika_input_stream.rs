@@ -7,6 +7,7 @@ use std::fmt;
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::io::byte_array_source::ByteArraySource;
 use crate::io::caching_source::CachingSource;
@@ -40,6 +41,8 @@ pub struct TikaInputStream {
     close_shield_depth: i32,
     suffix: String,
     override_length: i64,
+    /// Identity for `TaggedInputStream`: marks this stream's I/O errors.
+    tag: u64,
 }
 
 fn extension(metadata: Option<&Metadata>) -> String {
@@ -62,6 +65,46 @@ fn file_name(path: &Path) -> String {
         .unwrap_or_default()
 }
 
+/// Source of [`TikaInputStream`] tags.
+static NEXT_TAG: AtomicU64 = AtomicU64::new(1);
+
+/// commons-io `TaggedIOException`: an I/O failure of one
+/// [`TikaInputStream`], carried inside the `io::Error` the stream returns
+/// (same kind, same message). Lets a caller tell the stream's failures
+/// from a parser's own ([`TikaInputStream::is_cause_of`]).
+#[derive(Debug)]
+pub struct TaggedIoError {
+    tag: u64,
+    inner: io::Error,
+}
+
+impl fmt::Display for TaggedIoError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        fmt::Display::fmt(&self.inner, f)
+    }
+}
+
+impl std::error::Error for TaggedIoError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        Some(&self.inner)
+    }
+}
+
+impl TaggedIoError {
+    /// The original error inside a tagged one (`TaggedIOException.getCause()`);
+    /// any other error as it is.
+    pub fn untag(e: io::Error) -> io::Error {
+        if e.get_ref().is_some_and(|r| r.is::<TaggedIoError>()) {
+            let inner = e.into_inner().expect("checked above");
+            return inner
+                .downcast::<TaggedIoError>()
+                .map(|t| t.inner)
+                .unwrap_or_else(io::Error::other);
+        }
+        e
+    }
+}
+
 impl TikaInputStream {
     fn new(source: Box<dyn TikaInputSource>, tmp: TemporaryResources, suffix: String) -> Self {
         TikaInputStream {
@@ -74,6 +117,7 @@ impl TikaInputStream {
             close_shield_depth: 0,
             suffix,
             override_length: -1,
+            tag: NEXT_TAG.fetch_add(1, Ordering::Relaxed),
         }
     }
 
@@ -408,6 +452,35 @@ impl TikaInputStream {
         }
     }
 
+    /// `TaggedInputStream.isCauseOf`: did this stream fail with `e`?
+    pub fn is_cause_of(&self, e: &crate::error::TikaError) -> bool {
+        match e {
+            crate::error::TikaError::Io(ioe) => ioe
+                .get_ref()
+                .and_then(|r| r.downcast_ref::<TaggedIoError>())
+                .is_some_and(|t| t.tag == self.tag),
+            _ => false,
+        }
+    }
+
+    /// `TaggedInputStream.handleIOException`: tag an error of this stream;
+    /// a Tika error carried through the stream (`TempLimitReached`) stays
+    /// as it is, as Java's unchecked exceptions are not `IOException`s.
+    fn tag_error(&self, e: io::Error) -> io::Error {
+        if crate::error::TikaError::carried_by(&e).is_some()
+            || e.get_ref().is_some_and(|r| r.is::<TaggedIoError>())
+        {
+            return e;
+        }
+        io::Error::new(
+            e.kind(),
+            TaggedIoError {
+                tag: self.tag,
+                inner: e,
+            },
+        )
+    }
+
     /// The [`TemporaryResources`] this stream closes with.
     pub fn temporary_resources(&self) -> &TemporaryResources {
         &self.tmp
@@ -416,7 +489,7 @@ impl TikaInputStream {
 
 impl Read for TikaInputStream {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
-        let n = self.source.read(buf)?;
+        let n = self.source.read(buf).map_err(|e| self.tag_error(e))?;
         let r = if n == 0 && !buf.is_empty() {
             -1
         } else {
@@ -429,7 +502,7 @@ impl Read for TikaInputStream {
 
 impl InputStream for TikaInputStream {
     fn read_byte(&mut self) -> io::Result<Option<u8>> {
-        let b = self.source.read_byte()?;
+        let b = self.source.read_byte().map_err(|e| self.tag_error(e))?;
         self.after_read(if b.is_some() { 1 } else { -1 })?;
         Ok(b)
     }
@@ -440,13 +513,13 @@ impl InputStream for TikaInputStream {
         if n <= 0 {
             return Ok(0);
         }
-        let skipped = io_utils_skip(&mut *self.source, n)?;
+        let skipped = io_utils_skip(&mut *self.source, n).map_err(|e| self.tag_error(e))?;
         self.position += skipped;
         Ok(skipped)
     }
 
     fn available(&mut self) -> io::Result<usize> {
-        self.source.available()
+        self.source.available().map_err(|e| self.tag_error(e))
     }
 
     fn mark_supported(&self) -> bool {
@@ -463,7 +536,7 @@ impl InputStream for TikaInputStream {
         if self.mark < 0 {
             return Err(io::Error::other("Resetting to invalid mark"));
         }
-        self.source.reset()?;
+        self.source.reset().map_err(|e| self.tag_error(e))?;
         self.position = self.mark;
         self.consecutive_eofs = 0;
         Ok(())
@@ -480,7 +553,7 @@ impl InputStream for TikaInputStream {
         let mut c = Closer::new();
         c.close(|| self.source.close());
         c.close(|| self.tmp.close());
-        c.finish()
+        c.finish().map_err(|e| self.tag_error(e))
     }
 }
 

@@ -47,4 +47,4 @@ pub use tail_stream::TailStream;
 pub use temp_bytes_budget::TempBytesBudget;
 pub use temporary_resources::{ChargingOutputStream, Closer, TemporaryResources, close_all};
 pub use tika_input_source::TikaInputSource;
-pub use tika_input_stream::TikaInputStream;
+pub use tika_input_stream::{TaggedIoError, TikaInputStream};

@@ -57,3 +57,36 @@ fn defaults_get_and_to_string() {
         OutputLimits::get(Some(&ctx)).get_max_package_entry_depth()
     );
 }
+
+// Java: LimitsTightenedToTest#testEmbeddedLimits
+#[test]
+fn test_embedded_limits() {
+    use tika_core::config::EmbeddedLimits;
+    let ceiling = EmbeddedLimits::new(5, false, 100, false);
+
+    let looser = EmbeddedLimits::new(EmbeddedLimits::UNLIMITED, true, 1000, true);
+    let clamped = looser.tightened_to(&ceiling);
+    assert_eq!(5, clamped.get_max_depth());
+    assert_eq!(100, clamped.get_max_count());
+    assert!(clamped.is_throw_on_max_depth());
+    assert!(clamped.is_throw_on_max_count());
+
+    let tighter = EmbeddedLimits::new(2, false, 10, false);
+    assert_eq!(tighter, tighter.tightened_to(&ceiling));
+
+    // default maxCount is unlimited, so any request count is allowed
+    let any_count = EmbeddedLimits::new(5, false, 1_000_000, false);
+    assert_eq!(
+        any_count,
+        any_count.tightened_to(&EmbeddedLimits::new(
+            20,
+            false,
+            EmbeddedLimits::UNLIMITED,
+            false
+        ))
+    );
+    assert_eq!(
+        "EmbeddedLimits{maxDepth=20, throwOnMaxDepth=false, maxCount=-1, throwOnMaxCount=false}",
+        EmbeddedLimits::get(None).to_string()
+    );
+}
