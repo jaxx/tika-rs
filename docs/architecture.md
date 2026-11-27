@@ -73,6 +73,7 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | interface of `Property` constants (`TikaCoreProperties`, `DublinCore`, ...) | module of `pub static X: LazyLock<Property>` declared with the `properties!` macro; aliases are `pub use` |
 | global registry populated by class init (`Property.PROPERTIES`, `KeyPrefix.REGISTRY`) | `LazyLock<RwLock<HashMap>>`; lookups call `metadata::ensure_builtins()` first so every built-in constant is registered; never panic while holding the lock |
 | Java reference identity (`==`, `assertSame`) on shared objects | `Arc` handle + `.same()` (`Arc::ptr_eq`) |
+| context state that holds a caller's live object (a document's `Metadata` in `ParentMetadata`, `ParseHooks.Run`) | a copy taken when the state is entered (with the address kept only to test identity, never dereferenced); writes Java makes to the live object mid-parse are queued in the state and applied when the owner, which holds `&mut`, leaves it |
 | overloads `get(String)` / `get(Property)` | generic read over `MetadataKey`; writes split by semantics: `set`/`add` (Property) vs `set_str`/`add_str` (raw name) |
 | nullable `String` parameter | `impl Into<Option<&str>>` (accepts `"x"` or `None`) |
 | `StringUtils.wellFormed` (lone-surrogate repair) | no-op: a Rust `str` cannot contain lone surrogates |

@@ -51,6 +51,12 @@ impl fmt::Debug for RecursiveParserWrapper {
 }
 
 impl RecursiveParserWrapper {
+    /// `context.get(RecursivelySecureContentHandler.class) != null`: a
+    /// wrapper's secure handler is in the context (the wrapper is parsing).
+    pub(crate) fn is_secure_handler_in(context: &ParseContext) -> bool {
+        context.get::<SecureState>().is_some()
+    }
+
     /// `new RecursiveParserWrapper(wrappedParser)`: embedded failures are
     /// recorded, not returned.
     pub fn new(parser: Arc<dyn Parser>) -> Self {

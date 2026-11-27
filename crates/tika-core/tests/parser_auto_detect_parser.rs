@@ -22,10 +22,11 @@ use tika_core::metadata::{Metadata, http_headers, tika_core_properties};
 use tika_core::mime::{MediaType, MediaTypeRegistry, OCTET_STREAM};
 use tika_core::parser::{
     AutoDetectParser, AutoDetectParserConfig, CompositeParser, DefaultParser, EmptyParser,
-    MetadataOnlyParse, ParseContext, ParseRecord, Parser, ParsingIntent,
+    MetadataOnlyParse, ParseContext, ParseRecord, Parser, ParsingIntent, RecursiveParserWrapper,
 };
 use tika_core::sax::{
-    ContentHandler, ContentHandlerDecoratorFactory, DefaultHandler, SaxResult, ToXmlContentHandler,
+    BasicContentHandlerFactory, ContentHandler, ContentHandlerDecoratorFactory, DefaultHandler,
+    HandlerType, RecursiveParserWrapperHandler, SaxResult, ToXmlContentHandler,
     XhtmlContentHandler,
 };
 
@@ -664,4 +665,121 @@ fn parse_default_uses_a_fresh_context() {
         .parse_default(&mut tis, &mut DefaultHandler, &mut metadata)
         .unwrap();
     assert!(metadata.get(&http_headers::CONTENT_TYPE).is_some());
+}
+
+/// Records the characters it lets through.
+#[derive(Debug, Default)]
+struct RecordingDecorator(Arc<Mutex<String>>);
+
+impl ContentHandlerDecoratorFactory for RecordingDecorator {
+    fn decorate<'a>(
+        &self,
+        handler: Box<dyn ContentHandler + 'a>,
+        _metadata: &Metadata,
+        _context: &ParseContext,
+    ) -> Box<dyn ContentHandler + 'a> {
+        struct Wrap<'a>(Box<dyn ContentHandler + 'a>, Arc<Mutex<String>>);
+        impl ContentHandler for Wrap<'_> {
+            fn delegate(&mut self) -> Option<&mut dyn ContentHandler> {
+                Some(&mut *self.0)
+            }
+            fn delegate_ref(&self) -> Option<&dyn ContentHandler> {
+                Some(&*self.0)
+            }
+            fn characters(&mut self, ch: &str) -> SaxResult {
+                self.1.lock().unwrap().push_str(ch);
+                self.0.characters(ch)
+            }
+        }
+        Box::new(Wrap(handler, Arc::clone(&self.0)))
+    }
+}
+
+/// Detection by the declared type.
+#[derive(Debug)]
+struct DeclaredType;
+
+impl Detector for DeclaredType {
+    fn detect(
+        &self,
+        _tis: Option<&mut TikaInputStream>,
+        metadata: &mut Metadata,
+        _context: &ParseContext,
+    ) -> io::Result<MediaType> {
+        Ok(metadata
+            .get(&http_headers::CONTENT_TYPE)
+            .and_then(MediaType::parse)
+            .unwrap_or_else(|| MediaType::parse("text/plain").unwrap()))
+    }
+}
+
+/// Writes "top", then a text child that writes "child".
+struct OneChildContainer;
+
+impl Parser for OneChildContainer {
+    fn get_supported_types(&self, _context: &ParseContext) -> BTreeSet<MediaType> {
+        BTreeSet::from([
+            MediaType::application("x-one-child").unwrap(),
+            MediaType::parse("text/plain").unwrap(),
+        ])
+    }
+
+    fn parse(
+        &self,
+        tis: &mut TikaInputStream,
+        handler: &mut dyn ContentHandler,
+        metadata: &mut Metadata,
+        context: &mut ParseContext,
+    ) -> Result<(), TikaError> {
+        let mut text = String::new();
+        io::Read::read_to_string(tis, &mut text)?;
+        let is_container =
+            metadata.get(&http_headers::CONTENT_TYPE) == Some("application/x-one-child");
+        let mut xhtml = XhtmlContentHandler::new(handler, metadata);
+        xhtml.start_document()?;
+        xhtml.characters(&text)?;
+        if is_container {
+            let mut child = TikaInputStream::from_bytes("child");
+            get_embedded_document_extractor(context).parse_embedded(
+                &mut child,
+                &mut xhtml,
+                &mut Metadata::new(),
+                context,
+                false,
+            )?;
+        }
+        xhtml.end_document()?;
+        Ok(())
+    }
+}
+
+// Java: AutoDetectParser#decorateHandler's RecursiveParserWrapper branch
+#[test]
+fn under_the_recursive_parser_wrapper_every_handler_is_decorated() {
+    let seen = Arc::new(Mutex::new(String::new()));
+    let mut config = AutoDetectParserConfig::new();
+    config.set_content_handler_decorator_factory(Arc::new(RecordingDecorator(Arc::clone(&seen))));
+    let mut parser = AutoDetectParser::with_detector_and_parsers(
+        Arc::new(DeclaredType),
+        vec![Arc::new(OneChildContainer)],
+    );
+    parser.set_auto_detect_parser_config(config);
+
+    let mut metadata = Metadata::new();
+    metadata.set(&http_headers::CONTENT_TYPE, "application/x-one-child");
+    let mut handler = RecursiveParserWrapperHandler::new(Arc::new(
+        BasicContentHandlerFactory::new(HandlerType::Text, -1),
+    ));
+    RecursiveParserWrapper::new(Arc::new(parser))
+        .parse(
+            &mut TikaInputStream::from_bytes("top"),
+            &mut handler,
+            &mut metadata,
+            &mut ParseContext::new(),
+        )
+        .unwrap();
+    let seen = seen.lock().unwrap();
+    assert!(seen.contains("top"), "{seen:?}");
+    // the child's handler is the wrapper's own, decorated too
+    assert!(seen.contains("child"), "{seen:?}");
 }

@@ -6,6 +6,7 @@ mod auto_detect_parser;
 mod composite_parser;
 mod default_parser;
 mod delegating_parser;
+pub mod hook;
 mod parse_context;
 mod parse_record;
 #[allow(clippy::module_inception)]

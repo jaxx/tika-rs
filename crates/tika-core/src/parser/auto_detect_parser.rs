@@ -15,7 +15,10 @@ use crate::io::TikaInputStream;
 use crate::java::io::InputStream;
 use crate::metadata::{Metadata, http_headers};
 use crate::mime::{MediaType, MediaTypeRegistry};
-use crate::parser::{CompositeParser, DefaultParser, ParseContext, ParseRecord, Parser};
+use crate::parser::hook::{ParseHooks, Run};
+use crate::parser::{
+    CompositeParser, DefaultParser, ParseContext, ParseRecord, Parser, RecursiveParserWrapper,
+};
 use crate::sax::{
     ContentHandler, ContentHandlerDecoratorFactory, NoopContentHandlerDecoratorFactory,
     SecureContentHandler,
@@ -92,6 +95,7 @@ pub struct AutoDetectParser {
     composite: CompositeParser,
     detector: Arc<dyn Detector>,
     config: AutoDetectParserConfig,
+    parse_hooks: Option<Arc<ParseHooks>>,
 }
 
 impl fmt::Debug for AutoDetectParser {
@@ -137,6 +141,7 @@ impl AutoDetectParser {
             composite: CompositeParser::with_default_registry(parsers),
             detector,
             config: AutoDetectParserConfig::default(),
+            parse_hooks: None,
         }
     }
 
@@ -159,6 +164,7 @@ impl AutoDetectParser {
             composite,
             detector,
             config,
+            parse_hooks: None,
         }
     }
 
@@ -186,6 +192,17 @@ impl AutoDetectParser {
 
     pub fn set_auto_detect_parser_config(&mut self, config: AutoDetectParserConfig) {
         self.config = config;
+    }
+
+    /// `setParseHooks(parseHooks)`: hooks set at config load, seeded into
+    /// each parse's context.
+    pub fn set_parse_hooks(&mut self, parse_hooks: Option<Arc<ParseHooks>>) {
+        self.parse_hooks = parse_hooks;
+    }
+
+    /// `getParseHooks()`.
+    pub fn get_parse_hooks(&self) -> Option<&Arc<ParseHooks>> {
+        self.parse_hooks.as_ref()
     }
 
     /// The [`CompositeParser`] this is (Java: the superclass).
@@ -218,10 +235,13 @@ impl AutoDetectParser {
         metadata: &Metadata,
         context: &ParseContext,
     ) -> Box<dyn ContentHandler + 'h> {
-        let top = context
-            .get::<ParseRecord>()
-            .is_none_or(|r| r.get_depth() == 0);
-        if top {
+        // under the RecursiveParserWrapper every document's handler is
+        // decorated; otherwise only the top level's
+        let decorate = RecursiveParserWrapper::is_secure_handler_in(context)
+            || context
+                .get::<ParseRecord>()
+                .is_none_or(|r| r.get_depth() == 0);
+        if decorate {
             self.config.content_handler_decorator_factory.decorate(
                 Box::new(handler),
                 metadata,
@@ -284,12 +304,61 @@ impl Parser for AutoDetectParser {
         let mut sch = SecureContentHandler::new_instance(&mut *decorated, tis, Some(context));
 
         self.initialize_embedded_parser_and_detector(context);
-        match self.composite.parse(tis, &mut sch, metadata, context) {
-            Err(e) if e.is_sax_exception() => Err(match sch.throw_if_cause_of(e) {
-                Ok(e) | Err(e) => e,
-            }),
-            r => r,
+        // every document, top-level or embedded, enters here once: the
+        // hooks' seam
+        let seeded = self.parse_hooks.is_some() && context.get::<ParseHooks>().is_none();
+        if seeded {
+            context.set_arc(self.parse_hooks.clone());
         }
+        let hooks = context.get_arc::<ParseHooks>();
+        let top_level = hooks.is_some() && context.get::<Run>().is_none();
+        if top_level {
+            context.set(Some(Run::new()));
+        }
+        let run = hooks.as_ref().and(context.get_arc::<Run>());
+        let parent = run.as_ref().and_then(|r| r.enter(metadata));
+        let mut failed = true;
+        let result = 'body: {
+            if top_level
+                && let Some(h) = &hooks
+                && let Err(e) = h.start(metadata, context)
+            {
+                break 'body Err(e);
+            }
+            let pinned = match &hooks {
+                Some(h) => match h.pin(&type_, metadata, tis, context) {
+                    Ok(p) => p,
+                    Err(e) => break 'body Err(e),
+                },
+                None => None,
+            };
+            let parsed = match self.composite.parse(tis, &mut sch, metadata, context) {
+                Err(e) if e.is_sax_exception() => Err(match sch.throw_if_cause_of(e) {
+                    Ok(e) | Err(e) => e,
+                }),
+                r => r,
+            };
+            if parsed.is_err() {
+                break 'body parsed;
+            }
+            failed = false;
+            if let (Some(h), Some(p)) = (&hooks, pinned) {
+                h.offer(&type_, metadata, parent.as_ref(), &p, context);
+            }
+            Ok(())
+        };
+        // Java's finally
+        if let Some(run) = &run {
+            run.exit(metadata);
+        }
+        if top_level && let Some(h) = &hooks {
+            h.end(metadata, failed, context);
+            context.set::<Run>(None);
+            if seeded {
+                context.set::<ParseHooks>(None);
+            }
+        }
+        result
     }
 
     fn class_name(&self) -> &'static str {
