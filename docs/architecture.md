@@ -34,6 +34,13 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | `synchronized`, mutable singletons | build once, share immutably (`OnceLock`, `Arc`) |
 | Java regex | `regex` crate; translate Java-only syntax by hand (see below) |
 | JSON config (Tika 4.x) | `serde` structs (phase 3+) |
+| unchecked exceptions marking programmer error (`IllegalArgumentException`, `PropertyTypeException`, `IllegalStateException`, NPE) | `panic!` with the Java message; checked and data-dependent failures → `Result` |
+| interface of `Property` constants (`TikaCoreProperties`, `DublinCore`, ...) | module of `pub static X: LazyLock<Property>` declared with the `properties!` macro; aliases are `pub use` |
+| global registry populated by class init (`Property.PROPERTIES`, `KeyPrefix.REGISTRY`) | `LazyLock<RwLock<HashMap>>`; lookups call `metadata::ensure_builtins()` first so every built-in constant is registered; never panic while holding the lock |
+| Java reference identity (`==`, `assertSame`) on shared objects | `Arc` handle + `.same()` (`Arc::ptr_eq`) |
+| overloads `get(String)` / `get(Property)` | generic read over `MetadataKey`; writes split by semantics: `set`/`add` (Property) vs `set_str`/`add_str` (raw name) |
+| nullable `String` parameter | `impl Into<Option<&str>>` (accepts `"x"` or `None`) |
+| `StringUtils.wellFormed` (lone-surrogate repair) | no-op: a Rust `str` cannot contain lone surrogates |
 
 ## Translation gotchas
 
@@ -47,6 +54,14 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 - **`String.compareTo`** is UTF-16 order; Rust `str` order is byte order.
   Identical for BMP-only text; flag it where non-BMP sort order matters.
 - **`Locale.ENGLISH` lowercasing** → `str::to_lowercase`.
+- **`Double.toString` / `Double.valueOf`** → `util::java_double_to_string`
+  (JDK 19+ shortest form: `1.0`, `1.0E7`, `1.0E-4`) and the private
+  `java_parse_double` in `metadata::store`. Never `f64`'s `Display`.
+- **`String.length()`** counts UTF-16 units → `util::java_len` where Java
+  enforces a length limit; **`isBlank`/`Character.isWhitespace`** →
+  `util::java_is_blank`/`java_is_whitespace`.
+- **`HashMap` iteration order** is unspecified in Java; we use insertion
+  order (`IndexMap`) and keep equality/hash order-independent.
 - Byte arithmetic: Java `byte` is signed; mask with `& 0xFF` disappears in
   Rust since we use `u8`.
 

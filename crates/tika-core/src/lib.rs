@@ -2,5 +2,6 @@
 
 //! Core of tika-rs, a port of `tika-core` (`org.apache.tika`).
 
+pub mod metadata;
 pub mod mime;
 pub mod util;

@@ -9,6 +9,8 @@ license = "Apache-2.0"
 rust-version = "1.85"
 
 [workspace.dependencies]
+indexmap = "2"
+log = "0.4"
 regex = "1"
 
 [workspace.lints.rust]
