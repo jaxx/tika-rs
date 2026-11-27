@@ -56,9 +56,10 @@ impl SkipContainerDocumentDigest {
 /// document when the context has a [`DigesterFactory`], unless it is the
 /// container (depth 0) and the container is to be skipped.
 ///
-/// Java first offers the stream to the `EmbeddedStreamTranslator`s its
-/// `ServiceLoader` finds (none in tika-core) and digests the translation;
-/// no translator is ported, so the stream is digested as is.
+/// Java first offers the stream to a `DefaultEmbeddedStreamTranslator` of
+/// the translators its `ServiceLoader` finds (none in tika-core) and
+/// digests the translation; that path waits for `Digester.digestSink`, so
+/// the stream is digested as is.
 pub fn maybe_digest(
     tis: &mut TikaInputStream,
     metadata: &mut Metadata,

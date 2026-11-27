@@ -53,7 +53,7 @@ impl Default for DefaultDetector {
 
 /// `CompareUtils.compareClassName`: by name, but a Tika class (here a
 /// type in a `tika_*` crate) after any other.
-fn compare_class_name(a: &str, b: &str) -> Ordering {
+pub(crate) fn compare_class_name(a: &str, b: &str) -> Ordering {
     let tika_a = a.starts_with("tika_");
     let tika_b = b.starts_with("tika_");
     if tika_a == tika_b {

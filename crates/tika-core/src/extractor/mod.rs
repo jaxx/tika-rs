@@ -2,11 +2,15 @@
 
 //! Port of `org.apache.tika.extractor` (as needed so far):
 //! `EmbeddedDocumentExtractor`, `DocumentSelector`,
-//! `ParsingEmbeddedDocumentExtractor` and `EmbeddedDocumentUtil`.
+//! `ParsingEmbeddedDocumentExtractor`, `EmbeddedDocumentUtil`, the container
+//! extractors, the stream translators and the unpack hooks.
 
+mod container_extractor;
 pub mod embedded_document_util;
 mod embedded_metadata_lookup;
+mod embedded_stream_translator;
 mod parsing_embedded_document_extractor;
+mod unpack;
 
 use std::fmt;
 
@@ -16,8 +20,13 @@ use crate::metadata::Metadata;
 use crate::parser::ParseContext;
 use crate::sax::ContentHandler;
 
+pub use container_extractor::{
+    ContainerExtractor, EmbeddedResourceHandler, ParserContainerExtractor,
+};
 pub use embedded_metadata_lookup::{EmbeddedMetadataLookup, ParentMetadata};
+pub use embedded_stream_translator::{DefaultEmbeddedStreamTranslator, EmbeddedStreamTranslator};
 pub use parsing_embedded_document_extractor::ParsingEmbeddedDocumentExtractor;
+pub use unpack::{ACCEPT_ALL, AcceptAll, UnpackHandler, UnpackSelector};
 
 /// `EmbeddedDocumentExtractor`: what a container parser does with each
 /// document it finds. Lives in the `ParseContext` as
@@ -51,4 +60,15 @@ pub trait EmbeddedDocumentExtractor: fmt::Debug + Send + Sync {
 pub trait DocumentSelector: Send + Sync {
     /// `select(metadata)`.
     fn select(&self, metadata: &Metadata) -> bool;
+}
+
+/// `SkipEmbeddedDocumentSelector`: selects no embedded document, so none
+/// is parsed.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub struct SkipEmbeddedDocumentSelector;
+
+impl DocumentSelector for SkipEmbeddedDocumentSelector {
+    fn select(&self, _metadata: &Metadata) -> bool {
+        false
+    }
 }
