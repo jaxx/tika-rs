@@ -106,7 +106,8 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
   `java_parse_double` in `metadata::store`. Never `f64`'s `Display`.
 - **`String.length()`** counts UTF-16 units → `java::java_len` where Java
   enforces a length limit; **`isBlank`/`Character.isWhitespace`** →
-  `java::java_is_blank`/`java_is_whitespace`.
+  `java::java_is_blank`/`java_is_whitespace`; **`String.strip()`** → `java::java_strip`; **`Character.isSpaceChar`** (Unicode `Zs`/`Zl`/`Zp`, so U+00A0 but no `	`) → `java::java_is_space_char`.
+- **Third-party Java libraries with no Rust equivalent of the same output** (commonmark-java's Markdown renderer) are ported into a crate-private module (`sax::markdown`), trimmed to what Tika calls; tests may check the result with a Rust crate standing in for the library's other half (`pulldown-cmark` for commonmark's HTML renderer, dev-dependency only).
 - **`HashMap` iteration order** is unspecified in Java; we use insertion
   order (`IndexMap`) and keep equality/hash order-independent.
 - Byte arithmetic: Java `byte` is signed; mask with `& 0xFF` disappears in

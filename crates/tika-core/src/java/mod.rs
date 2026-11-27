@@ -34,6 +34,21 @@ pub fn java_is_whitespace(c: char) -> bool {
     }
 }
 
+/// Java `Character.isSpaceChar(int)`: Unicode space, line and paragraph
+/// separators (Zs, Zl, Zp), the non-breaking ones included.
+pub fn java_is_space_char(c: char) -> bool {
+    matches!(
+        c,
+        ' ' | '\u{A0}' | '\u{1680}' | '\u{2000}'
+            ..='\u{200A}' | '\u{2028}' | '\u{2029}' | '\u{202F}' | '\u{205F}' | '\u{3000}'
+    )
+}
+
+/// Java `String.strip()`: trims [`java_is_whitespace`] characters.
+pub fn java_strip(s: &str) -> &str {
+    s.trim_matches(java_is_whitespace)
+}
+
 /// Java `String.isBlank()`.
 pub fn java_is_blank(s: &str) -> bool {
     s.chars().all(java_is_whitespace)

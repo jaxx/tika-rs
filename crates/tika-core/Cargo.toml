@@ -20,4 +20,6 @@ workspace = true
 
 [dev-dependencies]
 serde_json = "1"
+# commonmark parsing for the Markdown tests (Java: commonmark-java Parser + HtmlRenderer)
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
 tika-golden = { path = "../tika-golden" }

@@ -10,8 +10,9 @@ use crate::config::OutputLimits;
 use crate::java::io::OutputStreamWriter;
 use crate::parser::ParseContext;
 use crate::sax::{
-    BodyContentHandler, ContentHandler, DefaultHandler, ToHtmlContentHandler, ToTextContentHandler,
-    ToXmlContentHandler, WriteLimiter, WriteOutContentHandler,
+    BodyContentHandler, ContentHandler, DefaultHandler, StrictXhtmlValidator, ToHtmlContentHandler,
+    ToMarkdownContentHandler, ToTextContentHandler, ToXmlContentHandler, WriteLimiter,
+    WriteOutContentHandler,
 };
 
 /// `ContentHandlerFactory`: a fresh handler per document.
@@ -172,10 +173,10 @@ impl BasicContentHandlerFactory {
         self.validate_xhtml
     }
 
-    /// `maybeValidate`: `StrictXHTMLValidator` is not ported yet.
+    /// `maybeValidate`: behind a [`StrictXhtmlValidator`] when `validateXHTML`.
     fn maybe_validate<'a>(&self, h: Box<dyn ContentHandler + 'a>) -> Box<dyn ContentHandler + 'a> {
         if self.validate_xhtml {
-            unimplemented!("StrictXHTMLValidator is not ported yet");
+            return Box::new(StrictXhtmlValidator::new(h));
         }
         h
     }
@@ -184,14 +185,10 @@ impl BasicContentHandlerFactory {
         match self.type_ {
             HandlerType::Html => Box::new(ToHtmlContentHandler::new()),
             HandlerType::Xml => Box::new(ToXmlContentHandler::new()),
-            HandlerType::Markdown => markdown(),
+            HandlerType::Markdown => Box::new(ToMarkdownContentHandler::new()),
             _ => Box::new(ToTextContentHandler::new()),
         }
     }
-}
-
-fn markdown() -> ! {
-    unimplemented!("ToMarkdownContentHandler is not ported yet")
 }
 
 impl ContentHandlerFactory for BasicContentHandlerFactory {
@@ -253,7 +250,7 @@ impl StreamingContentHandlerFactory for BasicContentHandlerFactory {
             )),
             HandlerType::Html => Box::new(ToHtmlContentHandler::with_stream(os, charset)?),
             HandlerType::Xml => Box::new(ToXmlContentHandler::with_stream(os, charset)?),
-            HandlerType::Markdown => markdown(),
+            HandlerType::Markdown => Box::new(ToMarkdownContentHandler::with_stream(os, charset)?),
             _ => Box::new(ToTextContentHandler::with_stream(os, charset)?),
         };
         let h: Box<dyn ContentHandler + 'a> = if self.write_limit > -1 {
