@@ -29,3 +29,13 @@ fn rmeta_strips_volatile_and_java_only_keys() {
     assert!(!first.contains_key("tk:parse-time-millis"));
     assert!(!first.contains_key("tk:parsed-by"));
 }
+
+#[test]
+fn stack_traces_reduced_to_header() {
+    assert_eq!(
+        "org.apache.tika.exception.TikaException: boom",
+        tika_golden::stack_trace_header(
+            "org.apache.tika.exception.TikaException: boom\n\tat a.B.c(B.java:1)\n"
+        )
+    );
+}

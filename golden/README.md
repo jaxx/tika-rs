@@ -26,3 +26,13 @@ tools/golden/gen.sh list                   # corpus ids
 
 After pulling a new Java commit, rebuild and regenerate everything, then
 review the golden diff: a changed golden is a Java behaviour change to port.
+
+## What parity ignores
+
+`tika_golden::Corpus::rmeta` drops or normalises values a Rust port cannot
+reproduce:
+
+- `VOLATILE_KEYS` (timings) and `JAVA_ONLY_KEYS` (values naming Java
+  classes, e.g. `tk:parsed-by`) are removed.
+- `tk:exception:*` values are Java stack traces; only the first line
+  (`<class name>: <message>`, `TikaError::java_to_string()`) is compared.

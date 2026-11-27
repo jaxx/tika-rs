@@ -1,6 +1,6 @@
 # Porting status
 
-**Next:** Phase 1 — `exception/*` (14 classes, ~650 lines) as the `tika_core::error::TikaError` enum, then `io/TikaInputStream.java` with its `io/` support classes (`TikaInputSource`, `CachingSource`, `FileSource`, `ByteArraySource`, `TemporaryResources`, ...).
+**Next:** Phase 1 — `io/` (5.3k lines, 21 test classes), in slices: (1) leaf utilities `EndianUtils`, `FilenameUtils`, `BoundedInputStream`, `LookaheadInputStream`, `TailStream` with their tests; (2) `TikaInputStream` and its sources (`TikaInputSource`, `ByteArraySource`, `FileSource`, `CachingSource`, `ReopenableSource`, `StreamCache`, `TemporaryResources`, budgets) with `TikaInputStreamTest` and friends.
 
 Status: `todo` · `wip` · `done` · `skip` (with reason). Paths are relative to
 `tika-core/src/main/java/org/apache/tika/` unless shown otherwise.
@@ -24,7 +24,7 @@ Status: `todo` · `wip` · `done` · `skip` (with reason). Paths are relative to
 | other `metadata/*` constant interfaces (PDF, OfficeOpenXMLCore, MAPI, ...) | | todo | | port with the parser that needs them |
 | `utils/TikaDates.java`, `utils/DateUtils.java` | `tika_core::utils::{tika_dates, date_utils}` | done | `TikaDatesTest` (16/16) + 2 extra; parity: every DATE-property value in rmeta goldens is a fixed point of `to_metadata_string_keep_partial` | free functions (`TikaDates` is static; `DateUtils.tryToParse` was an instance method); `Date`/`Calendar` → `Instant`; nullable `String` → `impl Into<Option<&str>>`; regexes translated (ASCII `\d`/`\s`, Java `$` before a final terminator, ISO `\5`/lookbehind → post-match check, `AFTER_OFFSET` lookahead → negated class); first-char `Character.isDigit`/`isLetter`/`charAt` checks are ASCII byte checks (differ only on non-ASCII input, which every family rejects); JVM default-zone test setup n/a |
 | `java.time.{Instant, LocalDateTime, ZoneOffset}` (JDK) | `tika_core::java::time` | done | unit tests in module | only what Tika uses: `LocalDateTime` has no fraction; `Instant::parse` accepts the `Instant.toString` forms only |
-| `exception/*` | | todo | | |
+| `exception/*` (14 classes) + `utils/ExceptionUtils` header form | `tika_core::error::{TikaError, Result, EmbeddedLimitType, IgnoreZeroByteFile, is_write_limit_reached, throw_if_write_limit_reached}` | done | no Java test class; `ParsingEmbeddedDocumentExtractorTimeoutTest#testChildTimeoutMessageReportsRequestedAndGranted` + 7 tests of messages, hierarchy, causes | one enum, Java classes → variants, `instanceof` → `is_*_exception()`; unchecked `EmbeddedLimitReached`/`TempLimitReached` are `Result` errors, not panics; `RuntimeSAXException` n/a (wrapper); `throw_if_write_limit_reached` returns an equal new error (Java rethrows the same object); `with_source` panics on kinds whose Java class takes no cause; `ExceptionUtils.format` (stack traces, redaction) waits for `ParseContext`/`ExceptionReporting` — parity compares only the trace header (`java_to_string`) |
 | `io/TikaInputStream.java` | | todo | `TikaInputStreamTest` | |
 
 ## Phase 2 — type detection

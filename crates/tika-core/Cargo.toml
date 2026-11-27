@@ -9,6 +9,7 @@ rust-version.workspace = true
 [dependencies]
 indexmap.workspace = true
 log.workspace = true
+thiserror.workspace = true
 regex.workspace = true
 
 [lints]

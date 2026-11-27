@@ -24,7 +24,7 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | `MediaType` (immutable, interned) | `MediaType` value type: `Clone + Eq + Ord + Hash`, `Display` |
 | `static final MediaType X` | `pub static X: LazyLock<MediaType>` |
 | method returning `null` | `Option<T>` |
-| checked exceptions (`TikaException`, `IOException`, `SAXException`) | `tika_core::error::TikaError` (thiserror), `type Result<T>` |
+| checked exceptions (`TikaException` and subclasses, `IOException`, `SAXException`) and Tika's data-dependent unchecked ones (`EmbeddedLimitReachedException`, `TempLimitReachedException`) | one `tika_core::error::TikaError` enum (thiserror), `error::Result<T>`; `instanceof` → `is_tika_exception()` / `is_io_exception()` / `is_sax_exception()`; a Java cause → `.with_source(e)`; class name and `toString` for stored traces → `java_class_name()` / `java_to_string()` |
 | `TikaInputStream` mark/reset | `TikaInput`: `peek(n)` for detection, `Read + Seek`, spills to a temp file when a parser needs a path |
 | `Metadata` (multi-valued string map) | `Metadata`: insertion-ordered `name → Vec<String>`; `Property` consts keep Java key strings exactly |
 | SAX `ContentHandler` + `XHTMLContentHandler` | `ContentHandler` trait (start/end element, characters) + `XhtmlWriter` helper; output handlers (text, xml, html, markdown) implement the trait |

@@ -24,6 +24,33 @@ pub const JAVA_ONLY_KEYS: &[&str] = &[
     "tk:encoding-detection-trace",
 ];
 
+/// Keys holding a Java stack trace. Parity compares only the first line
+/// (`<class name>: <message>`, what `TikaError::java_to_string` gives);
+/// frames are JVM-specific.
+pub const STACK_TRACE_KEY_PREFIX: &str = "tk:exception:";
+
+/// The first line of a stack-trace value.
+pub fn stack_trace_header(v: &str) -> &str {
+    v.lines().next().unwrap_or("")
+}
+
+fn normalize_stack_traces(k: &str, v: &mut serde_json::Value) {
+    if !k.starts_with(STACK_TRACE_KEY_PREFIX) {
+        return;
+    }
+    match v {
+        serde_json::Value::String(s) => *s = stack_trace_header(s).to_string(),
+        serde_json::Value::Array(a) => {
+            for x in a {
+                if let serde_json::Value::String(s) = x {
+                    *s = stack_trace_header(s).to_string();
+                }
+            }
+        }
+        _ => {}
+    }
+}
+
 pub fn workspace_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
@@ -129,7 +156,7 @@ impl Corpus {
     }
 
     /// The `-J -x` metadata list for one document, with [`VOLATILE_KEYS`] and
-    /// [`JAVA_ONLY_KEYS`] removed.
+    /// [`JAVA_ONLY_KEYS`] removed and stack traces cut to their first line.
     /// `None` if rmeta goldens were not generated for this corpus.
     pub fn rmeta(&self, rel: &str) -> Option<Vec<BTreeMap<String, serde_json::Value>>> {
         let p = self.golden_dir.join("rmeta").join(format!("{rel}.json"));
@@ -143,6 +170,9 @@ impl Corpus {
                         !VOLATILE_KEYS.contains(&k.as_str())
                             && !JAVA_ONLY_KEYS.contains(&k.as_str())
                     });
+                    for (k, v) in m.iter_mut() {
+                        normalize_stack_traces(k, v);
+                    }
                     m
                 })
                 .collect(),
