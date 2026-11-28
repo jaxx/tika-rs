@@ -4,6 +4,7 @@
 
 pub mod io;
 pub mod lang;
+pub mod locale;
 pub mod net;
 pub mod nio;
 pub mod regex;

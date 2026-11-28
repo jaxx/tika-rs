@@ -10,6 +10,7 @@ pub mod error;
 pub mod extractor;
 pub mod io;
 pub mod java;
+pub mod language;
 pub mod metadata;
 pub mod mime;
 pub mod parser;
