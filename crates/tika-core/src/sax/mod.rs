@@ -25,6 +25,7 @@ mod content_handler_factory;
 mod element_mapping_content_handler;
 mod embedded_content_handler;
 mod end_document_shielding_content_handler;
+mod expanded_title_content_handler;
 mod link_content_handler;
 mod markdown;
 mod recursive_parser_wrapper_handler;
@@ -58,6 +59,7 @@ pub use content_handler_factory::{
 pub use element_mapping_content_handler::{ElementMappingContentHandler, TargetElement};
 pub use embedded_content_handler::{EmbeddedContentHandler, XhtmlBalancingHandler};
 pub use end_document_shielding_content_handler::EndDocumentShieldingContentHandler;
+pub use expanded_title_content_handler::ExpandedTitleContentHandler;
 pub use link_content_handler::{Link, LinkContentHandler};
 pub use recursive_parser_wrapper_handler::{
     AbstractRecursiveParserWrapperHandler, RecursiveHandlerBase, RecursiveParserWrapperHandler,

@@ -161,6 +161,11 @@ pub enum TikaError {
         #[source]
         cause: Box<TikaError>,
     },
+    /// `org.apache.tika.sax.StoppingEarlyException` (a `SAXException`, used
+    /// as its `INSTANCE`): thrown by a handler to stop a SAX parse once it
+    /// has what it wants, and caught by the caller. It has no message.
+    #[error("")]
+    StoppingEarly,
     /// `SecureContentHandler.SecureSAXException`: a suspected zip bomb,
     /// raised by the handler numbered `owner`.
     #[error("{message}")]
@@ -446,6 +451,7 @@ impl TikaError {
             TikaError::SecureSax { .. } => {
                 "org.apache.tika.sax.SecureContentHandler$SecureSAXException"
             }
+            TikaError::StoppingEarly => "org.apache.tika.sax.StoppingEarlyException",
             TikaError::Runtime { class_name, .. } => class_name,
         }
     }
@@ -453,6 +459,10 @@ impl TikaError {
     /// Java `Throwable.toString()`: `<class name>: <message>` (the first
     /// line of a stack trace).
     pub fn java_to_string(&self) -> String {
+        if matches!(self, TikaError::StoppingEarly) {
+            // a null message: the class name alone
+            return self.java_class_name().to_string();
+        }
         format!("{}: {self}", self.java_class_name())
     }
 
@@ -487,6 +497,7 @@ impl TikaError {
                 | TikaError::WriteLimitReached { .. }
                 | TikaError::TaggedSax { .. }
                 | TikaError::SecureSax { .. }
+                | TikaError::StoppingEarly
         )
     }
 
