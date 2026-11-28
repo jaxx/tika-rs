@@ -1,0 +1,13 @@
+[package]
+name = "tika-serialization"
+description = "JSON serialization of tika-rs metadata (Java tika-serialization)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tika-core = { path = "../tika-core" }
+
+[lints]
+workspace = true

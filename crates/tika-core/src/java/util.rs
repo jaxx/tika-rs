@@ -17,6 +17,8 @@ pub fn string_hash_code(s: &str) -> i32 {
 #[derive(Debug, Clone)]
 pub struct JavaHashMap<V> {
     entries: Vec<(String, V)>,
+    /// key -> its index in `entries` (lookups stay O(1))
+    index: std::collections::HashMap<String, usize>,
     capacity: usize,
 }
 
@@ -30,16 +32,18 @@ impl<V> JavaHashMap<V> {
     pub fn new() -> Self {
         JavaHashMap {
             entries: Vec::new(),
+            index: std::collections::HashMap::new(),
             capacity: 16,
         }
     }
 
     /// `put`: a present key keeps its place and takes the new value.
     pub fn put(&mut self, key: &str, value: V) {
-        if let Some(e) = self.entries.iter_mut().find(|(k, _)| k == key) {
-            e.1 = value;
+        if let Some(&i) = self.index.get(key) {
+            self.entries[i].1 = value;
             return;
         }
+        self.index.insert(key.to_string(), self.entries.len());
         self.entries.push((key.to_string(), value));
         while self.entries.len() * 4 > self.capacity * 3 {
             self.capacity *= 2;
@@ -47,7 +51,7 @@ impl<V> JavaHashMap<V> {
     }
 
     pub fn get(&self, key: &str) -> Option<&V> {
-        self.entries.iter().find(|(k, _)| k == key).map(|(_, v)| v)
+        self.index.get(key).map(|&i| &self.entries[i].1)
     }
 
     pub fn len(&self) -> usize {
@@ -60,6 +64,7 @@ impl<V> JavaHashMap<V> {
 
     pub fn clear(&mut self) {
         self.entries.clear();
+        self.index.clear();
     }
 
     fn bucket(&self, key: &str) -> usize {

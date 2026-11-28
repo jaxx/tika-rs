@@ -10,6 +10,7 @@ crates/
   tika-core/            # org.apache.tika.{mime,metadata,detect,parser,sax,io,exception,...}
   tika-parser-<family>/ # one crate per Java parser module (text, html, pkg, microsoft, pdf, ...)
   tika-parsers-standard/# facade: cargo features enable families, builds DefaultParser
+  tika-serialization/   # tika-serialization (JSON for metadata; config deserialization later)
   tika-cli/             # tika-app  (binary name: tika-rs)
   tika-server/          # tika-server (phase 11)
 ```
