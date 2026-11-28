@@ -8,7 +8,9 @@ mod default_parser;
 mod delegating_parser;
 mod error_parser;
 pub mod hook;
+pub mod inference;
 pub mod multiple;
+pub mod pages;
 mod parse_context;
 mod parse_record;
 #[allow(clippy::module_inception)]

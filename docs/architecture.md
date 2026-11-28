@@ -56,6 +56,7 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | `java.io.Writer` sink | `java::io::Writer` trait (`write_str`, `flush`, `content()` for `StringWriter`'s `toString`) |
 | `java.io.Reader` of text (`ParsingReader`) | `io::Read` giving UTF-8 bytes, plus `read_char() -> io::Result<Option<char>>` for `read()` |
 | a background thread fed through a pipe (`PipedWriter`/`PipedReader`) | `std::thread` and a bounded `sync_channel` of text chunks; state the thread needs `&mut` (metadata, context) moves into it and comes back in the final message, as Java shares it while the thread runs |
+| overlay config bean with nullable fields (`RenderSettings`, `PagesConfig`: `over`, `defaults()`, create-if-unset `render()`) | a `Clone + PartialEq` value type with `Option` fields, `get_x() -> Option<..>`/`set_x(Option<..>)` (setters panic on invalid values), `over(Option<&Self>) -> Self`, and `x_mut() -> &mut X` for the create-if-unset accessor; layers never share state |
 | small closed class hierarchy compared by identity (`sax.xpath.Matcher` and subclasses, `Matcher.FAIL`) | one enum shared as `Arc<Enum>`; singletons are `LazyLock<Arc<_>>` statics; `==` is `Arc::ptr_eq` |
 | `protected` predicate a subclass overrides (`SafeContentHandler.isInvalid(int)`) | a `fn` pointer field set by an extra constructor (`with_validity`); the subclass wraps the parent and passes its own |
 | Java `HashMap`-ordered `Metadata.names()` reaching output | `Metadata::java_names()` (`names()` stays insertion-ordered) |

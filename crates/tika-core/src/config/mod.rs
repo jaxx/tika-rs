@@ -6,6 +6,7 @@ mod embedded_limits;
 mod exception_reporting;
 mod json_config;
 mod output_limits;
+pub mod parse_context_config;
 mod parse_timeout;
 mod temp_limits;
 mod timeout_limits;

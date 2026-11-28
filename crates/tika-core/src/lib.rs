@@ -12,5 +12,6 @@ pub mod java;
 pub mod metadata;
 pub mod mime;
 pub mod parser;
+pub mod renderer;
 pub mod sax;
 pub mod utils;

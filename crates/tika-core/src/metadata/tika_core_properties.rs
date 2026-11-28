@@ -74,6 +74,26 @@ impl fmt::Display for EmbeddedResourceType {
     }
 }
 
+impl EmbeddedResourceType {
+    /// `values()`.
+    pub const ALL: [EmbeddedResourceType; 9] = [
+        Self::Inline,
+        Self::Attachment,
+        Self::Macro,
+        Self::Metadata,
+        Self::Font,
+        Self::Thumbnail,
+        Self::Rendering,
+        Self::Version,
+        Self::AlternateFormatChunk,
+    ];
+
+    /// `valueOf(name)`: the constant with exactly this name.
+    pub fn value_of(name: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|t| t.to_string() == name)
+    }
+}
+
 properties! {
     EMBEDDED_DEPTH = Property::reserved_internal_integer("tk:embedded-depth");
     EMBEDDED_RESOURCE_PATH = Property::reserved_internal_text("tk:embedded-resource-path");
