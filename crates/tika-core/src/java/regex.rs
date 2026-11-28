@@ -1151,11 +1151,11 @@ impl Translator {
             return Ok(n);
         };
         self.pos += 1;
-        if let Some(o) = oct(self.peek()) {
-            if n <= 3 {
-                self.pos += 1;
-                return Ok(n * 64 + m * 8 + o);
-            }
+        if let Some(o) = oct(self.peek())
+            && n <= 3
+        {
+            self.pos += 1;
+            return Ok(n * 64 + m * 8 + o);
         }
         Ok(n * 8 + m)
     }
@@ -1342,10 +1342,8 @@ fn property(name: &str, ci: bool, unicode_classes: bool, domain: Domain) -> Resu
             .or_else(|| script(rest))
             .ok_or_else(unknown);
     }
-    if unicode_classes {
-        if let Some(s) = posix_unicode(name, ci) {
-            return Ok(s);
-        }
+    if unicode_classes && let Some(s) = posix_unicode(name, ci) {
+        return Ok(s);
     }
     java_property(name, ci, domain).ok_or_else(unknown)
 }

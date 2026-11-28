@@ -341,10 +341,10 @@ impl TikaInputSource for CachingSource {
         self.open_file_stream(0)?;
         let weak = Arc::downgrade(&self.file_stream);
         self.tmp.add_resource(move || {
-            if let Some(slot) = weak.upgrade() {
-                if let Some(f) = lock(&slot).as_mut() {
-                    return f.close();
-                }
+            if let Some(slot) = weak.upgrade()
+                && let Some(f) = lock(&slot).as_mut()
+            {
+                return f.close();
             }
             Ok(())
         });
@@ -362,12 +362,11 @@ impl TikaInputSource for CachingSource {
     /// Java measures lazily inside `getLength()`; the result is the same
     /// computed without mutation.
     fn get_length(&self) -> i64 {
-        if !self.length_measured {
-            if let Some(c) = &self.caching_stream {
-                if c.is_source_exhausted() {
-                    return c.cached_size();
-                }
-            }
+        if !self.length_measured
+            && let Some(c) = &self.caching_stream
+            && c.is_source_exhausted()
+        {
+            return c.cached_size();
         }
         self.length
     }

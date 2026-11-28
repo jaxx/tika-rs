@@ -111,14 +111,13 @@ impl State {
     }
 
     fn maybe_release_reserved(&mut self) {
-        if let Some(b) = &self.budget {
-            if self.reserved > 0
-                && self.channel_pins == 0
-                && (self.closed || self.memory_buffer.is_none())
-            {
-                b.release(self.reserved);
-                self.reserved = 0;
-            }
+        if let Some(b) = &self.budget
+            && self.reserved > 0
+            && self.channel_pins == 0
+            && (self.closed || self.memory_buffer.is_none())
+        {
+            b.release(self.reserved);
+            self.reserved = 0;
         }
     }
 
@@ -197,11 +196,11 @@ impl State {
     }
 
     fn flush_spill_stream(&mut self) -> io::Result<()> {
-        if let Some(out) = self.spill_out.as_mut() {
-            if let Err(e) = out.flush() {
-                self.fail(&e);
-                return Err(e);
-            }
+        if let Some(out) = self.spill_out.as_mut()
+            && let Err(e) = out.flush()
+        {
+            self.fail(&e);
+            return Err(e);
         }
         Ok(())
     }
@@ -281,11 +280,11 @@ impl State {
         nb[..keep].copy_from_slice(&buf[..keep]);
         self.memory_buffer = Some(Arc::new(nb));
         let target = (new_len as i64 - self.memory_threshold).max(0);
-        if let Some(b) = &self.budget {
-            if self.reserved > target {
-                b.release(self.reserved - target);
-                self.reserved = target;
-            }
+        if let Some(b) = &self.budget
+            && self.reserved > target
+        {
+            b.release(self.reserved - target);
+            self.reserved = target;
         }
     }
 

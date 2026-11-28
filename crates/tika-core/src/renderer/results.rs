@@ -154,10 +154,10 @@ impl RenderResults {
 
     /// `add(result)`.
     pub fn add(&mut self, result: RenderResult) {
-        if let Some(pages) = &mut self.pages {
-            if let Some(page) = result.get_metadata().get_int(&tika_paged_text::PAGE_NUMBER) {
-                pages.entry(page).or_default().push(self.results.len());
-            }
+        if let Some(pages) = &mut self.pages
+            && let Some(page) = result.get_metadata().get_int(&tika_paged_text::PAGE_NUMBER)
+        {
+            pages.entry(page).or_default().push(self.results.len());
         }
         self.results.push(result);
     }

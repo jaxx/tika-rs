@@ -39,15 +39,16 @@ impl<'a, S: InputStream + ?Sized> LookaheadInputStream<'a, S> {
     }
 
     fn fill(&mut self) -> io::Result<()> {
-        if self.remaining() == 0 && self.buffered < self.buffer.len() {
-            if let Some(s) = self.stream.as_deref_mut() {
-                // buffered < len, so 0 means end of stream (Java -1)
-                let n = s.read(&mut self.buffer[self.buffered..])?;
-                if n > 0 {
-                    self.buffered += n;
-                } else {
-                    self.close()?;
-                }
+        if self.remaining() == 0
+            && self.buffered < self.buffer.len()
+            && let Some(s) = self.stream.as_deref_mut()
+        {
+            // buffered < len, so 0 means end of stream (Java -1)
+            let n = s.read(&mut self.buffer[self.buffered..])?;
+            if n > 0 {
+                self.buffered += n;
+            } else {
+                self.close()?;
             }
         }
         Ok(())

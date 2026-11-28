@@ -159,10 +159,10 @@ impl TemporaryResources {
 
     fn charge(&self, charge: &Charge, n: i64) -> io::Result<()> {
         let budget = lock(&self.inner).temp_budget.clone();
-        if let Some(b) = budget {
-            if !b.try_reserve(n) {
-                return Err(TikaError::temp_limit_reached(b.max_bytes()).into_io_error());
-            }
+        if let Some(b) = budget
+            && !b.try_reserve(n)
+        {
+            return Err(TikaError::temp_limit_reached(b.max_bytes()).into_io_error());
         }
         charge.fetch_add(n, Ordering::SeqCst);
         Ok(())
@@ -170,10 +170,10 @@ impl TemporaryResources {
 
     fn release(&self, path: &Path) {
         let mut g = lock(&self.inner);
-        if let Some(c) = g.charged.remove(path) {
-            if let Some(b) = &g.temp_budget {
-                b.release(c.load(Ordering::SeqCst));
-            }
+        if let Some(c) = g.charged.remove(path)
+            && let Some(b) = &g.temp_budget
+        {
+            b.release(c.load(Ordering::SeqCst));
         }
     }
 

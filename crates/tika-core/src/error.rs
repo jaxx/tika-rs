@@ -573,10 +573,10 @@ pub struct IgnoreZeroByteFile;
 impl From<std::io::Error> for TikaError {
     fn from(e: std::io::Error) -> Self {
         if TikaError::carried_by(&e).is_some() {
-            if let Some(inner) = e.into_inner() {
-                if let Ok(t) = inner.downcast::<TikaError>() {
-                    return *t;
-                }
+            if let Some(inner) = e.into_inner()
+                && let Ok(t) = inner.downcast::<TikaError>()
+            {
+                return *t;
             }
             unreachable!("checked above");
         }

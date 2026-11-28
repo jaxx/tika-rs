@@ -16,6 +16,11 @@ regex-syntax.workspace = true
 quick-xml.workspace = true
 encoding_rs.workspace = true
 sysinfo.workspace = true
+md2.workspace = true
+md-5.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+sha3.workspace = true
 
 [lints]
 workspace = true

@@ -356,10 +356,10 @@ pub fn execute(
         destroy_forcibly_with_descendants(&mut started.child);
         join(&out_done, 1000);
         join(&err_done, 1000);
-        if wait_timeout(&mut started.child, 500)? {
-            if let Some(status) = started.child.try_wait()? {
-                exit = exit_value(status);
-            }
+        if wait_timeout(&mut started.child, 500)?
+            && let Some(status) = started.child.try_wait()?
+        {
+            exit = exit_value(status);
         }
     }
     let out = out_gobbler.snapshot();
@@ -393,10 +393,9 @@ pub fn execute_with_redirect(
     if let Some(parent) = stdout_redirect
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
+        && !parent.is_dir()
     {
-        if !parent.is_dir() {
-            std::fs::create_dir_all(parent)?;
-        }
+        std::fs::create_dir_all(parent)?;
     }
     let (granted_timeout_millis, context) = match context {
         Some(c) => (grant(Some(&mut *c), requested_timeout_millis), Some(&*c)),

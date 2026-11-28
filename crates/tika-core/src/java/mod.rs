@@ -7,6 +7,7 @@ pub mod lang;
 pub mod net;
 pub mod nio;
 pub mod regex;
+pub mod security;
 pub mod time;
 mod unicode_blocks;
 pub mod util;

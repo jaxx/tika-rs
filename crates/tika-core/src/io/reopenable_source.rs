@@ -146,11 +146,11 @@ impl ReopenableSource {
             None => (self.opener)()?,
         };
         let mut input = BufferedInputStream::new(raw);
-        if at > 0 {
-            if let Err(e) = io_utils_skip_fully(&mut input, at) {
-                let _ = input.close();
-                return Err(e);
-            }
+        if at > 0
+            && let Err(e) = io_utils_skip_fully(&mut input, at)
+        {
+            let _ = input.close();
+            return Err(e);
         }
         Ok(Box::new(input))
     }
@@ -244,10 +244,11 @@ impl ReopenableSource {
         })();
         let closed = input.close();
         let result = body.and(closed);
-        if !fits && reserved_here > 0 {
-            if let Some(b) = &budget {
-                b.release(reserved_here);
-            }
+        if !fits
+            && reserved_here > 0
+            && let Some(b) = &budget
+        {
+            b.release(reserved_here);
         }
         result?;
         if !fits {
@@ -271,16 +272,16 @@ impl ReopenableSource {
             r.length = total;
             r.reservation = reserved_here;
         }
-        if let Some(tmp) = &self.tmp {
-            if reserved_here > 0 {
-                let weak = Arc::downgrade(&self.retention);
-                tmp.add_resource(move || {
-                    if let Some(r) = weak.upgrade() {
-                        lock(&r).drop_retained();
-                    }
-                    Ok(())
-                });
-            }
+        if let Some(tmp) = &self.tmp
+            && reserved_here > 0
+        {
+            let weak = Arc::downgrade(&self.retention);
+            tmp.add_resource(move || {
+                if let Some(r) = weak.upgrade() {
+                    lock(&r).drop_retained();
+                }
+                Ok(())
+            });
         }
         self.length = total as i64;
         self.length_measured = true;
@@ -329,11 +330,9 @@ impl InputStream for ReopenableSource {
                 return; // the reset re-opens instead
             }
         }
-        if !retained {
-            if let Some(s) = self.current_stream.as_mut() {
-                s.mark(read_limit.min(MAX_BUFFERED_MARK));
-                self.mark_in_stream = true;
-            }
+        if !retained && let Some(s) = self.current_stream.as_mut() {
+            s.mark(read_limit.min(MAX_BUFFERED_MARK));
+            self.mark_in_stream = true;
         }
     }
 
@@ -341,13 +340,12 @@ impl InputStream for ReopenableSource {
         if self.mark_position < 0 {
             return Err(io::Error::other("Mark not set"));
         }
-        if self.mark_in_stream {
-            if let Some(s) = self.current_stream.as_mut() {
-                if s.reset().is_ok() {
-                    self.position = self.mark_position;
-                    return Ok(());
-                }
-            }
+        if self.mark_in_stream
+            && let Some(s) = self.current_stream.as_mut()
+            && s.reset().is_ok()
+        {
+            self.position = self.mark_position;
+            return Ok(());
         }
         self.seek_to(self.mark_position)
     }

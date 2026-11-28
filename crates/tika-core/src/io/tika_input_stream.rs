@@ -506,10 +506,10 @@ impl TikaInputStream {
     /// `Content-Length`, only if still blank. Rust cannot keep the caller's
     /// `Metadata` borrowed, so whoever holds it calls this.
     pub fn sync_metadata(&mut self, metadata: &mut Metadata) {
-        if let Some(len) = self.source.take_pending_content_length() {
-            if java_is_blank(metadata.get(&http_headers::CONTENT_LENGTH).unwrap_or("")) {
-                metadata.set(&http_headers::CONTENT_LENGTH, len.to_string().as_str());
-            }
+        if let Some(len) = self.source.take_pending_content_length()
+            && java_is_blank(metadata.get(&http_headers::CONTENT_LENGTH).unwrap_or(""))
+        {
+            metadata.set(&http_headers::CONTENT_LENGTH, len.to_string().as_str());
         }
     }
 

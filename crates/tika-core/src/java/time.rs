@@ -124,7 +124,7 @@ impl fmt::Display for ZoneOffset {
         let abs = self.total_seconds.unsigned_abs();
         let sign = if self.total_seconds < 0 { '-' } else { '+' };
         write!(f, "{sign}{:02}:{:02}", abs / 3600, abs / 60 % 60)?;
-        if abs % 60 != 0 {
+        if !abs.is_multiple_of(60) {
             write!(f, ":{:02}", abs % 60)?;
         }
         Ok(())
@@ -408,9 +408,9 @@ impl fmt::Display for Instant {
         )?;
         let n = self.nanos;
         if n > 0 {
-            if n % 1_000_000 == 0 {
+            if n.is_multiple_of(1_000_000) {
                 write!(f, ".{:03}", n / 1_000_000)?;
-            } else if n % 1000 == 0 {
+            } else if n.is_multiple_of(1000) {
                 write!(f, ".{:06}", n / 1000)?;
             } else {
                 write!(f, ".{n:09}")?;
