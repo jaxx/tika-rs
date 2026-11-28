@@ -4,6 +4,8 @@
 
 #![allow(dead_code)]
 
+pub mod mock;
+
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::atomic::{AtomicU64, Ordering};
 

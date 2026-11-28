@@ -167,8 +167,51 @@ pub enum TikaError {
     SecureSax { owner: u64, message: String },
     /// A `RuntimeException`: here, a panic caught where Java catches
     /// `RuntimeException` (`CompositeParser`); the message is the panic's.
+    /// `class_name` is the Java class: `java.lang.RuntimeException` unless
+    /// the panic carried a [`JavaRuntimeException`].
     #[error("{message}")]
-    Runtime { message: String },
+    Runtime {
+        class_name: &'static str,
+        message: String,
+    },
+}
+
+/// A panic payload (`std::panic::panic_any`) standing for a thrown Java
+/// unchecked exception of a given class, such as
+/// `java.lang.NullPointerException`; caught as [`TikaError::Runtime`] with
+/// that class.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct JavaRuntimeException {
+    pub class_name: &'static str,
+    pub message: String,
+}
+
+impl TikaError {
+    /// `new RuntimeException(message)`.
+    pub fn runtime(message: impl Into<String>) -> Self {
+        TikaError::Runtime {
+            class_name: "java.lang.RuntimeException",
+            message: message.into(),
+        }
+    }
+
+    /// The error a caught panic stands for: a [`JavaRuntimeException`]
+    /// payload keeps its class, a string payload is a
+    /// `java.lang.RuntimeException` with that message.
+    pub fn from_panic(payload: &(dyn std::any::Any + Send)) -> Self {
+        if let Some(j) = payload.downcast_ref::<JavaRuntimeException>() {
+            return TikaError::Runtime {
+                class_name: j.class_name,
+                message: j.message.clone(),
+            };
+        }
+        let message = payload
+            .downcast_ref::<&str>()
+            .map(|s| s.to_string())
+            .or_else(|| payload.downcast_ref::<String>().cloned())
+            .unwrap_or_default();
+        TikaError::runtime(message)
+    }
 }
 
 impl TikaError {
@@ -403,7 +446,7 @@ impl TikaError {
             TikaError::SecureSax { .. } => {
                 "org.apache.tika.sax.SecureContentHandler$SecureSAXException"
             }
-            TikaError::Runtime { .. } => "java.lang.RuntimeException",
+            TikaError::Runtime { class_name, .. } => class_name,
         }
     }
 

@@ -373,15 +373,6 @@ impl CompositeParser {
     }
 }
 
-/// The text of a panic payload.
-fn panic_message(payload: &(dyn std::any::Any + Send)) -> String {
-    payload
-        .downcast_ref::<&str>()
-        .map(|s| s.to_string())
-        .or_else(|| payload.downcast_ref::<String>().cloned())
-        .unwrap_or_default()
-}
-
 impl Parser for CompositeParser {
     /// `getSupportedTypes(context)`: every type in the map.
     fn get_supported_types(&self, context: &ParseContext) -> BTreeSet<MediaType> {
@@ -427,9 +418,7 @@ impl Parser for CompositeParser {
             Ok(Ok(())) => TempLimits::throw_if_reached(Some(context)),
             Ok(Err(e)) => Err(Self::map_failure(&*parser, e, tis, tag, context)),
             Err(payload) => {
-                let e = TikaError::Runtime {
-                    message: panic_message(&*payload),
-                };
+                let e = TikaError::from_panic(&*payload);
                 Err(Self::map_failure(&*parser, e, tis, tag, context))
             }
         };

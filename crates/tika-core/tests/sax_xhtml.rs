@@ -3,6 +3,8 @@
 //! Ports of `XHTMLContentHandlerTest`, `SafeContentHandlerTest` and
 //! `BodyContentHandlerTest#testOutputStream`.
 
+mod common;
+
 use std::cell::RefCell;
 use std::rc::Rc;
 
@@ -562,4 +564,44 @@ fn frameset_document_matches_java() {
          <frameset>\t<frame>x</frame></frameset></html>",
         out.as_string()
     );
+}
+
+// Java: BodyContentHandlerTest#testLimit
+#[test]
+fn test_limit() {
+    // TIKA-2668; the limit is 16 to cover the head's metadata (each field
+    // adds a newline)
+    use std::sync::Arc;
+
+    use common::mock::{MockParser, TEST_MIME_TYPES, test_document};
+    use tika_core::detect::DefaultDetector;
+    use tika_core::error::TikaError;
+    use tika_core::io::TikaInputStream;
+    use tika_core::parser::{AutoDetectParser, Parser};
+    use tika_core::sax::WriteOutContentHandler;
+
+    let parser = AutoDetectParser::with_detector_and_parsers(
+        Arc::new(DefaultDetector::with_mime_types(Arc::clone(
+            &TEST_MIME_TYPES,
+        ))),
+        vec![Arc::new(MockParser::new())],
+    );
+    let mut handler = WriteOutContentHandler::with_limit(16);
+    let mut tis = TikaInputStream::from_path(&test_document("example.xml")).unwrap();
+    if let Err(e) = parser.parse(
+        &mut tis,
+        &mut handler,
+        &mut Metadata::new(),
+        &mut ParseContext::new(),
+    ) {
+        // tryToFindIllegalStateException: only that one fails the test
+        let mut cur: Option<&(dyn std::error::Error + 'static)> = Some(&e);
+        while let Some(t) = cur {
+            if let Some(TikaError::Runtime { class_name, .. }) = t.downcast_ref::<TikaError>() {
+                assert_ne!(&"java.lang.IllegalStateException", class_name, "{e:?}");
+            }
+            cur = t.source();
+        }
+    }
+    assert_eq!("hello wo", handler.as_string().trim());
 }
