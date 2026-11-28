@@ -23,6 +23,7 @@ mod content_handler_decorator;
 mod content_handler_decorator_factory;
 mod content_handler_factory;
 mod embedded_content_handler;
+mod link_content_handler;
 mod markdown;
 mod recursive_parser_wrapper_handler;
 mod safe_content_handler;
@@ -51,6 +52,7 @@ pub use content_handler_factory::{
     VALID_HANDLER_TYPE_NAMES,
 };
 pub use embedded_content_handler::{EmbeddedContentHandler, XhtmlBalancingHandler};
+pub use link_content_handler::{Link, LinkContentHandler};
 pub use recursive_parser_wrapper_handler::{
     AbstractRecursiveParserWrapperHandler, RecursiveHandlerBase, RecursiveParserWrapperHandler,
 };
