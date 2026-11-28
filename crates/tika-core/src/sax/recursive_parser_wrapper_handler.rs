@@ -107,6 +107,13 @@ pub trait AbstractRecursiveParserWrapperHandler: fmt::Debug + Send + Sync {
         None
     }
 
+    /// Replaces the kept metadata of that document, Java's writes on the
+    /// object [`get_embedded_metadata`](Self::get_embedded_metadata)
+    /// returns; whether one was kept. Nothing by default.
+    fn replace_embedded_metadata(&self, _id_path: &str, _metadata: Metadata) -> bool {
+        false
+    }
+
     /// `getContentHandlerFactory()`.
     fn get_content_handler_factory(&self) -> &Arc<dyn ContentHandlerFactory> {
         &self.base().factory
@@ -247,6 +254,20 @@ impl AbstractRecursiveParserWrapperHandler for RecursiveParserWrapperHandler {
             .iter()
             .find(|m| m.get(&tika_core_properties::EMBEDDED_ID_PATH) == Some(id_path))
             .cloned()
+    }
+
+    fn replace_embedded_metadata(&self, id_path: &str, metadata: Metadata) -> bool {
+        let mut list = self.list();
+        match list
+            .iter_mut()
+            .find(|m| m.get(&tika_core_properties::EMBEDDED_ID_PATH) == Some(id_path))
+        {
+            Some(kept) => {
+                *kept = metadata;
+                true
+            }
+            None => false,
+        }
     }
 }
 

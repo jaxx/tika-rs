@@ -224,6 +224,17 @@ impl Run {
             .and_then(|f| f.id_path.clone())
     }
 
+    /// The id path of the document the current one is embedded in (the
+    /// frame below the current one); `None` at the top. The parent a hook
+    /// receives is a copy, so it stands in for `idPath(parent)`.
+    pub fn parent_id_path(&self) -> Option<String> {
+        let state = self.state();
+        let n = state.open.len();
+        (n >= 2)
+            .then(|| state.open[n - 2].id_path.clone())
+            .flatten()
+    }
+
     /// Whether a document is open (Java: `current() != null`).
     fn has_current(&self) -> bool {
         !self.state().open.is_empty()

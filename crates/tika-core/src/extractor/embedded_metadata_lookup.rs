@@ -27,6 +27,12 @@ impl EmbeddedMetadataLookup {
     pub fn kept(&self, id_path: Option<&str>) -> Option<Metadata> {
         id_path.and_then(|p| self.handler.get_embedded_metadata(p))
     }
+
+    /// Replaces the metadata kept for that document (Java writes on the
+    /// kept object `kept` returns); whether one was kept.
+    pub fn replace_kept(&self, id_path: &str, metadata: Metadata) -> bool {
+        self.handler.replace_embedded_metadata(id_path, metadata)
+    }
 }
 
 /// `ParentMetadata`: in the context while an embedded document is parsed,
