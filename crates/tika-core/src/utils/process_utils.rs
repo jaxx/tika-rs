@@ -21,6 +21,7 @@ use crate::config::ParseTimeout;
 use crate::parser::ParseContext;
 use crate::utils::file_process_result::FileProcessResult;
 use crate::utils::stream_gobbler::StreamGobbler;
+use crate::utils::system_utils;
 
 /// `HEARTBEAT_INTERVAL_MILLIS`: how often a bounded wait checkpoints the
 /// task's [`ParseTimeout`]; finer than any progress timeout, or a long wait
@@ -191,7 +192,11 @@ fn list_descendants(child: &mut Child) -> Vec<Pid> {
 /// a space that is not already quoted at either end.
 pub fn escape_command_line(arg: Option<&str>) -> Option<String> {
     let arg = arg?;
-    if arg.contains(' ') && cfg!(windows) && !arg.starts_with('"') && !arg.ends_with('"') {
+    if arg.contains(' ')
+        && *system_utils::IS_OS_WINDOWS
+        && !arg.starts_with('"')
+        && !arg.ends_with('"')
+    {
         return Some(format!("\"{arg}\""));
     }
     Some(arg.to_string())
@@ -200,7 +205,11 @@ pub fn escape_command_line(arg: Option<&str>) -> Option<String> {
 /// `unescapeCommandLine(arg)`: on Windows, strips the double quotes
 /// around an argument holding a space.
 pub fn unescape_command_line(arg: &str) -> String {
-    if arg.contains(' ') && cfg!(windows) && arg.starts_with('"') && arg.ends_with('"') {
+    if arg.contains(' ')
+        && *system_utils::IS_OS_WINDOWS
+        && arg.starts_with('"')
+        && arg.ends_with('"')
+    {
         // Java's substring(1, length - 1)
         return arg[1..arg.len() - 1].to_string();
     }
