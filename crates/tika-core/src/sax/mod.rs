@@ -33,6 +33,8 @@ mod recursive_parser_wrapper_handler;
 mod rich_text_content_handler;
 mod safe_content_handler;
 mod secure_content_handler;
+mod standard_organizations;
+mod standards_extracting_content_handler;
 mod strict_xhtml_validator;
 mod tagged_content_handler;
 mod tee_content_handler;
@@ -72,6 +74,11 @@ pub use recursive_parser_wrapper_handler::{
 pub use rich_text_content_handler::RichTextContentHandler;
 pub use safe_content_handler::{SafeContentHandler, is_invalid_xml};
 pub use secure_content_handler::SecureContentHandler;
+pub use standard_organizations::{standard_organizations, standard_organizations_regex};
+pub use standards_extracting_content_handler::{
+    StandardReference, StandardReferenceBuilder, StandardsExtractingContentHandler,
+    extract_standard_references,
+};
 pub use strict_xhtml_validator::StrictXhtmlValidator;
 pub use tagged_content_handler::{TaggedContentHandler, throw_if_tagged_by};
 pub use tee_content_handler::TeeContentHandler;

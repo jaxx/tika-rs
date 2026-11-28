@@ -96,6 +96,13 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 - **Backreferences / lookaround** are not in the `regex` crate. Rewrite as
   a capture plus a post-match check, or a negated class, and prove in a
   comment that the accepted language and captures are unchanged.
+- **Possessive quantifiers** (`X{n,m}+`, `X*+`) are not in the `regex`
+  crate → fancy-regex with the atomic form `(?>X{n,m})` (same language),
+  built with `backtrack_limit(usize::MAX)` (Java has no limit). Java's
+  `\w` is ASCII (`[a-zA-Z0-9_]`), `\W` is its complement, `\p{Blank}` is
+  `[ \t]`, and `(?i:..)` without `UNICODE_CASE` folds ASCII only → spell
+  each letter as `[Aa]`, as fancy-regex folds Unicode (`ſ`, `K`).
+  `matches()` is `\A(?:..)\z` (see `sax::standards_extracting_content_handler`).
 - **Java regex `\cX`** is a control char (`X ^ 0x40`), and inside a class it
   consumes the next char — `[^\c\(...]` excludes U+001C, not a backslash.
   Port the *effective* set and leave a comment.

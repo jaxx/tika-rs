@@ -1,0 +1,14 @@
+doc	ANSI	/	TIA	222-G	0.25	ANSI/TIA 222-G
+doc	TIA	/	ANSI	222-G-1	0.25	TIA/ANSI 222-G-1
+doc	FIPS	null	null	140-2	0.5	FIPS 140-2
+doc	FIPS	null	null	197	0.5	FIPS 197
+sample0	ISO	null	null	9001	0.5	ISO 9001
+sample0	IEEE	null	null	802.11-2016	0.75	IEEE 802.11-2016
+sample1	ANSI	/	TIA	222-G	0.5	ANSI/TIA 222-G
+sample1	FIPS	null	null	140-2	0.5	FIPS 140-2
+sample2	IAUU	null	null	123	0.5	IAUU 123
+sample3	MIL	null	null	STD-461G	0.25	MIL STD-461G
+sample3	ASTM	null	null	D1234-56	0.5	ASTM D1234-56
+sample4	International	null	null	262	0.25	International 262
+sample4	Group	null	null	1234	0.25	Group 1234
+sample5	CEN	/	BBB	1234	0.5	CEN/BBB 1234
