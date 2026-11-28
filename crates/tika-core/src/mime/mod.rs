@@ -3,6 +3,7 @@
 //! Port of `org.apache.tika.mime`.
 
 mod clause;
+pub mod hex_codec;
 mod magic;
 mod media_type;
 mod mime_type;
