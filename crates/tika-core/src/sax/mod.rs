@@ -28,6 +28,7 @@ mod end_document_shielding_content_handler;
 mod expanded_title_content_handler;
 mod link_content_handler;
 mod markdown;
+mod phone_extracting_content_handler;
 mod recursive_parser_wrapper_handler;
 mod rich_text_content_handler;
 mod safe_content_handler;
@@ -62,6 +63,9 @@ pub use embedded_content_handler::{EmbeddedContentHandler, XhtmlBalancingHandler
 pub use end_document_shielding_content_handler::EndDocumentShieldingContentHandler;
 pub use expanded_title_content_handler::ExpandedTitleContentHandler;
 pub use link_content_handler::{Link, LinkContentHandler};
+pub use phone_extracting_content_handler::{
+    PhoneExtractingContentHandler, clean_phone_text, extract_phone_numbers,
+};
 pub use recursive_parser_wrapper_handler::{
     AbstractRecursiveParserWrapperHandler, RecursiveHandlerBase, RecursiveParserWrapperHandler,
 };

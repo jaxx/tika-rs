@@ -1,0 +1,16 @@
+This is a test document with a list of phone numbers:
+	9498888888
+
+	9497777777
+
+	(949) 666 - 6666
+
+	ninefourninefive5fivefive5fivefive
+
+	4-1-9-3-4-0-4-6-4-5
+
+	[9][0][4]  [4][6][8]  [7][0][8][1]
+
+	TwO/6/zERo-FouR/0/NiNe-4/eIgHt/1/One
+
+
