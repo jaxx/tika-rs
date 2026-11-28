@@ -6,9 +6,9 @@
 use std::io;
 use std::sync::Arc;
 
-use crate::detect::compare_class_name;
 use crate::io::TikaInputStream;
 use crate::metadata::Metadata;
+use crate::utils::compare_utils::compare_class_name;
 
 /// `EmbeddedStreamTranslator`: turns an embedded stream that is not the
 /// document itself (an OLE2 wrapper, say) into the document's bytes.

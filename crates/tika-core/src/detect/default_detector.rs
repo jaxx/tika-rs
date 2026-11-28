@@ -2,7 +2,6 @@
 
 //! Port of `org.apache.tika.detect.DefaultDetector`.
 
-use std::cmp::Ordering;
 use std::io;
 use std::ops::Deref;
 use std::sync::Arc;
@@ -10,10 +9,10 @@ use std::sync::Arc;
 use crate::detect::composite_detector::{composite_detect, detect_overrides};
 use crate::detect::{Detector, OverrideDetector};
 use crate::io::TikaInputStream;
-use crate::java::java_compare;
 use crate::metadata::{Metadata, tika_core_properties};
 use crate::mime::{MediaType, MimeTypes, OCTET_STREAM};
 use crate::parser::ParseContext;
+use crate::utils::compare_utils::compare_class_name;
 
 /// The shared default types, or a caller's own.
 #[derive(Debug, Clone)]
@@ -48,20 +47,6 @@ pub struct DefaultDetector {
 impl Default for DefaultDetector {
     fn default() -> Self {
         Self::new()
-    }
-}
-
-/// `CompareUtils.compareClassName`: by name, but a Tika class (here a
-/// type in a `tika_*` crate) after any other.
-pub(crate) fn compare_class_name(a: &str, b: &str) -> Ordering {
-    let tika_a = a.starts_with("tika_");
-    let tika_b = b.starts_with("tika_");
-    if tika_a == tika_b {
-        java_compare(a, b)
-    } else if tika_a {
-        Ordering::Greater
-    } else {
-        Ordering::Less
     }
 }
 

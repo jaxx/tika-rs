@@ -4,7 +4,6 @@
 
 mod composite_detector;
 mod default_detector;
-pub(crate) use default_detector::compare_class_name;
 mod magic_detector;
 mod name_detector;
 mod no_op_detector;

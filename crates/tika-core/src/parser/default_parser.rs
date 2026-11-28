@@ -2,17 +2,16 @@
 
 //! Port of `org.apache.tika.parser.DefaultParser`.
 
-use std::cmp::Ordering;
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
 use crate::error::TikaError;
 use crate::io::TikaInputStream;
-use crate::java::java_compare;
 use crate::metadata::Metadata;
 use crate::mime::{MediaType, MediaTypeRegistry};
 use crate::parser::{CompositeParser, ParseContext, Parser, ParserMap};
 use crate::sax::ContentHandler;
+use crate::utils::compare_utils::compare_class_name;
 
 /// The parsers Java's `ServiceLoader` would find, as a [`CompositeParser`]
 /// that never dispatches to an enricher.
@@ -30,17 +29,6 @@ pub struct DefaultParser {
 impl Default for DefaultParser {
     fn default() -> Self {
         Self::new()
-    }
-}
-
-/// `CompareUtils.compareClassName`: by name, a Tika class (Java
-/// `org.apache.tika.`, or a Rust `tika_` path) after any other.
-fn compare_class_name(a: &str, b: &str) -> Ordering {
-    let tika = |n: &str| n.starts_with("org.apache.tika.") || n.starts_with("tika_");
-    match (tika(a), tika(b)) {
-        (x, y) if x == y => java_compare(a, b),
-        (true, _) => Ordering::Greater,
-        _ => Ordering::Less,
     }
 }
 

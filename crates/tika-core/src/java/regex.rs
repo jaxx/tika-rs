@@ -230,6 +230,22 @@ impl JavaRegex {
         self.run(&self.matches, r"\A(?:", r")\z", text)
     }
 
+    /// `matcher(text).matches()` and then its groups: the match of the
+    /// whole text, if it matches.
+    pub fn matches_captures<'t>(&self, text: &'t str) -> Option<JavaMatch<'t>> {
+        let regex = self.matches.get_or_init(|| {
+            fancy_regex::Regex::new(&format!(r"\A(?:{})\z", self.translated))
+                .expect("compiled once already")
+        });
+        match regex.captures(text) {
+            Ok(captures) => captures.map(|captures| JavaMatch { captures }),
+            Err(e) => {
+                log::warn!("regex {:?} gave up: {e}", self.pattern);
+                None
+            }
+        }
+    }
+
     /// `matcher(text).lookingAt()`: a prefix of the text.
     pub fn looking_at(&self, text: &str) -> bool {
         self.run(&self.looking_at, r"\A(?:", ")", text)
