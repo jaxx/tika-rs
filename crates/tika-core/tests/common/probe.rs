@@ -14,6 +14,7 @@
 //! - `input=<path>`: `InputFileProbe`: print `arg=<path>`, an `entry=<name>`
 //!   line per file in its directory (sorted) and `content=<the file>`;
 //! - `write=<path>`: write `written by the probe` to the file;
+//! - `cat=`: copy stdin to stdout;
 //! - `exit=<code>`: exit with that code (otherwise 0).
 
 use std::io::Write;
@@ -72,6 +73,9 @@ pub fn run() {
                 writeln!(out, "content={content}").unwrap();
             }
             "write" => std::fs::write(value, "written by the probe").unwrap(),
+            "cat" => {
+                std::io::copy(&mut std::io::stdin(), &mut out).unwrap();
+            }
             "exit" => code = value.parse().unwrap(),
             _ => panic!("unknown probe instruction {what}"),
         }

@@ -218,7 +218,7 @@ pub fn unescape_command_line(arg: &str) -> String {
 
 /// Java's `exitValue()`: the code, or on Unix 128 plus the signal that
 /// ended the process.
-fn exit_value(status: ExitStatus) -> i32 {
+pub(crate) fn exit_value(status: ExitStatus) -> i32 {
     if let Some(code) = status.code() {
         return code;
     }

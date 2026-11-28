@@ -5,6 +5,7 @@
 pub mod config;
 pub mod detect;
 pub mod digest;
+pub mod embedder;
 pub mod error;
 pub mod extractor;
 pub mod io;
