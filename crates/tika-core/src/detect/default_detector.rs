@@ -3,33 +3,15 @@
 //! Port of `org.apache.tika.detect.DefaultDetector`.
 
 use std::io;
-use std::ops::Deref;
 use std::sync::Arc;
 
 use crate::detect::composite_detector::{composite_detect, detect_overrides};
 use crate::detect::{Detector, OverrideDetector};
 use crate::io::TikaInputStream;
 use crate::metadata::{Metadata, tika_core_properties};
-use crate::mime::{MediaType, MimeTypes, OCTET_STREAM};
+use crate::mime::{MediaType, MimeTypes, MimeTypesHandle as Types, OCTET_STREAM};
 use crate::parser::ParseContext;
 use crate::utils::compare_utils::compare_class_name;
-
-/// The shared default types, or a caller's own.
-#[derive(Debug, Clone)]
-enum Types {
-    Default(&'static MimeTypes),
-    Own(Arc<MimeTypes>),
-}
-
-impl Deref for Types {
-    type Target = MimeTypes;
-    fn deref(&self) -> &MimeTypes {
-        match self {
-            Types::Default(t) => t,
-            Types::Own(t) => t,
-        }
-    }
-}
 
 /// Magic detection by `MimeTypes`, then the loaded detectors (container
 /// detectors and the like); the more specific answer wins.

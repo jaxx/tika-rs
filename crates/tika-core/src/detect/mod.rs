@@ -4,6 +4,7 @@
 
 mod composite_detector;
 mod default_detector;
+mod default_prob_detector;
 mod magic_detector;
 mod name_detector;
 mod no_op_detector;
@@ -19,6 +20,7 @@ use std::io;
 
 pub use composite_detector::CompositeDetector;
 pub use default_detector::DefaultDetector;
+pub use default_prob_detector::DefaultProbDetector;
 pub use magic_detector::MagicDetector;
 pub use name_detector::NameDetector;
 pub use no_op_detector::NoOpDetector;

@@ -391,7 +391,10 @@ fn looks_binary(data: &[u8]) -> bool {
 
 /// `readMagicHeader(stream, maxBytes)`: up to `max_bytes` bytes, fewer at
 /// the end of the stream.
-fn read_magic_header(stream: &mut TikaInputStream, max_bytes: usize) -> io::Result<Vec<u8>> {
+pub(crate) fn read_magic_header(
+    stream: &mut TikaInputStream,
+    max_bytes: usize,
+) -> io::Result<Vec<u8>> {
     let mut bytes = vec![0u8; max_bytes];
     let mut total = 0;
     while total < max_bytes {
@@ -574,7 +577,7 @@ impl MimeTypes {
 
     /// The last path segment of a resource name, as Java takes it through
     /// `java.net.URI`, and whether the name is an http(s) URL.
-    fn resource_name_hint(resource_name: &str) -> (Option<String>, bool) {
+    pub(crate) fn resource_name_hint(resource_name: &str) -> (Option<String>, bool) {
         // A space guarantees URISyntaxException.
         if resource_name.contains(' ') {
             return (Some(resource_name.to_string()), false);
@@ -662,5 +665,23 @@ impl Detector for MimeTypes {
         _context: &ParseContext,
     ) -> io::Result<MediaType> {
         self.detect_with(tis, metadata)
+    }
+}
+
+/// The shared default types, or a caller's own (Java shares one
+/// `MimeTypes` object either way).
+#[derive(Debug, Clone)]
+pub(crate) enum MimeTypesHandle {
+    Default(&'static MimeTypes),
+    Own(Arc<MimeTypes>),
+}
+
+impl std::ops::Deref for MimeTypesHandle {
+    type Target = MimeTypes;
+    fn deref(&self) -> &MimeTypes {
+        match self {
+            MimeTypesHandle::Default(t) => t,
+            MimeTypesHandle::Own(t) => t,
+        }
     }
 }
