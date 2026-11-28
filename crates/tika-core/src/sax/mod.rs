@@ -26,6 +26,7 @@ mod embedded_content_handler;
 mod link_content_handler;
 mod markdown;
 mod recursive_parser_wrapper_handler;
+mod rich_text_content_handler;
 mod safe_content_handler;
 mod secure_content_handler;
 mod strict_xhtml_validator;
@@ -56,6 +57,7 @@ pub use link_content_handler::{Link, LinkContentHandler};
 pub use recursive_parser_wrapper_handler::{
     AbstractRecursiveParserWrapperHandler, RecursiveHandlerBase, RecursiveParserWrapperHandler,
 };
+pub use rich_text_content_handler::RichTextContentHandler;
 pub use safe_content_handler::{SafeContentHandler, is_invalid_xml};
 pub use secure_content_handler::SecureContentHandler;
 pub use strict_xhtml_validator::StrictXhtmlValidator;
