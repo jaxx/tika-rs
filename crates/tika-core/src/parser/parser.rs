@@ -11,6 +11,7 @@ use crate::io::TikaInputStream;
 use crate::metadata::Metadata;
 use crate::mime::MediaType;
 use crate::parser::ParseContext;
+use crate::parser::enricher::{ContentEnricher, TextRecognizer};
 use crate::sax::{ContentHandler, XhtmlContentHandler};
 
 /// `org.apache.tika.parser.Parser`: turns a document into XHTML SAX events
@@ -60,8 +61,31 @@ pub trait Parser: Send + Sync {
 
     /// `instanceof ContentEnricher`: a parser that only adds to what
     /// another produced (OCR, captioning); it fills only types no other
-    /// parser claims.
+    /// parser claims. By default, whether it is a
+    /// [`ContentEnricher`](crate::parser::enricher::ContentEnricher).
     fn is_content_enricher(&self) -> bool {
+        self.as_content_enricher().is_some()
+    }
+
+    /// `instanceof ContentEnricher`, as the enricher. A
+    /// [text recognizer](Self::as_text_recognizer) is one.
+    fn as_content_enricher(&self) -> Option<&dyn ContentEnricher> {
+        self.as_text_recognizer().map(|r| r as &dyn ContentEnricher)
+    }
+
+    /// `instanceof TextRecognizer`, as the recognizer.
+    fn as_text_recognizer(&self) -> Option<&dyn TextRecognizer> {
+        None
+    }
+
+    /// `instanceof ParserDecorator.MimeFilteringDecorator`.
+    fn as_mime_filtering_decorator(&self) -> Option<&MimeFilteringDecorator> {
+        None
+    }
+
+    /// `instanceof DefaultParser`: a composite of the parsers found on the
+    /// class path (its [`component_parsers`](Self::component_parsers)).
+    fn is_default_parser(&self) -> bool {
         false
     }
 
@@ -309,5 +333,9 @@ impl Parser for MimeFilteringDecorator {
 
     fn decoration_name(&self) -> Option<&str> {
         Some("Mime Filtering")
+    }
+
+    fn as_mime_filtering_decorator(&self) -> Option<&MimeFilteringDecorator> {
+        Some(self)
     }
 }

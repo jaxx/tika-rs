@@ -114,12 +114,13 @@ impl RecursiveParserWrapper {
             unknown_count: AtomicI32::new(0),
             embedded_count: AtomicI32::new(0),
         });
+        let parent = ParentMetadata::new(metadata.clone());
         let decorator = EmbeddedParserDecorator {
             parser: Arc::clone(&self.parser),
             location: "/".to_string(),
             embedded_id_path: "/".to_string(),
             state,
-            parent_metadata: metadata.clone(),
+            parent_metadata: parent.clone(),
             catch_embedded_exceptions: self.catch_embedded_exceptions,
         };
         // as Java, left in the context after the parse
@@ -153,6 +154,8 @@ impl RecursiveParserWrapper {
             context.set(Some(secure_state.clone()));
             self.parser.parse(tis, &mut secure, metadata, context)
         };
+        // what the embedded documents wrote to their (live, in Java) parent
+        parent.apply_writes(metadata);
         let result = match result {
             Ok(()) => Ok(()),
             Err(e) => {
@@ -236,8 +239,9 @@ struct EmbeddedParserDecorator {
     location: String,
     embedded_id_path: String,
     state: Arc<ParserState>,
-    /// the document whose embedded documents this decorator parses
-    parent_metadata: Metadata,
+    /// the document whose embedded documents this decorator parses; its
+    /// owner applies the writes queued on it
+    parent_metadata: ParentMetadata,
     catch_embedded_exceptions: bool,
 }
 
@@ -247,7 +251,7 @@ impl EmbeddedParserDecorator {
         mut location: String,
         embedded_id_path: String,
         state: Arc<ParserState>,
-        parent_metadata: Metadata,
+        parent_metadata: ParentMetadata,
         catch_embedded_exceptions: bool,
     ) -> Self {
         if !location.ends_with('/') {
@@ -342,12 +346,13 @@ impl Parser for EmbeddedParserDecorator {
             .start_embedded_document(&mut *local, metadata)?;
 
         let pre_context_parser = context.get::<Arc<dyn Parser>>().cloned();
+        let parent = ParentMetadata::new(metadata.clone());
         context.set::<Arc<dyn Parser>>(Some(Arc::new(EmbeddedParserDecorator::new(
             Arc::clone(&self.parser),
             object_location,
             id_path,
             Arc::clone(state),
-            metadata.clone(),
+            parent.clone(),
             self.catch_embedded_exceptions,
         ))));
         let started = Instant::now();
@@ -357,7 +362,7 @@ impl Parser for EmbeddedParserDecorator {
             .cloned()
             .expect("an embedded parse outside RecursiveParserWrapper.parse");
         let pre_parse_parent_metadata = context.get::<ParentMetadata>().cloned();
-        context.set(Some(ParentMetadata::new(self.parent_metadata.clone())));
+        context.set(Some(self.parent_metadata.clone()));
 
         tis.set_close_shield();
         let result = {
@@ -370,6 +375,7 @@ impl Parser for EmbeddedParserDecorator {
             context.set(Some(pre_parse_secure.clone()));
             self.parser.parse(tis, &mut secure, metadata, context)
         };
+        parent.apply_writes(metadata);
         let result = match result {
             Ok(()) => Ok(()),
             Err(e) => self.handle_failure(e, &pre_parse_secure, metadata, context),

@@ -3,7 +3,8 @@
 //! Ports of `org.apache.tika.extractor.EmbeddedMetadataLookup` and
 //! `ParentMetadata`.
 
-use std::sync::Arc;
+use std::fmt;
+use std::sync::{Arc, Mutex, MutexGuard};
 
 use crate::metadata::Metadata;
 use crate::sax::AbstractRecursiveParserWrapperHandler;
@@ -33,19 +34,53 @@ impl EmbeddedMetadataLookup {
 ///
 /// Java holds the parent's live object; this is a copy taken when the
 /// parent's own parse began, so it lacks what the parent's parser has set
-/// since.
-#[derive(Debug, Clone)]
+/// since. What Java writes to the live parent mid-parse is
+/// [queued](Self::queue_write); clones share the queue, and the owner of
+/// the parent's metadata [applies](Self::apply_writes) it.
+#[derive(Clone)]
 pub struct ParentMetadata {
     metadata: Metadata,
+    writes: Arc<Mutex<Vec<ParentWrite>>>,
+}
+
+type ParentWrite = Box<dyn FnOnce(&mut Metadata) + Send>;
+
+impl fmt::Debug for ParentMetadata {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("ParentMetadata")
+            .field("metadata", &self.metadata)
+            .field("queued_writes", &self.writes().len())
+            .finish()
+    }
 }
 
 impl ParentMetadata {
     pub fn new(metadata: Metadata) -> Self {
-        ParentMetadata { metadata }
+        ParentMetadata {
+            metadata,
+            writes: Arc::default(),
+        }
     }
 
     /// `getMetadata()`.
     pub fn get_metadata(&self) -> &Metadata {
         &self.metadata
+    }
+
+    fn writes(&self) -> MutexGuard<'_, Vec<ParentWrite>> {
+        self.writes.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// A write Java makes to `getMetadata()`, for the owner to apply.
+    pub fn queue_write(&self, write: impl FnOnce(&mut Metadata) + Send + 'static) {
+        self.writes().push(Box::new(write));
+    }
+
+    /// Applies, in order, and forgets the queued writes.
+    pub fn apply_writes(&self, metadata: &mut Metadata) {
+        let writes = std::mem::take(&mut *self.writes());
+        for write in writes {
+            write(metadata);
+        }
     }
 }

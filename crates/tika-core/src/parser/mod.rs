@@ -6,6 +6,7 @@ mod auto_detect_parser;
 mod composite_parser;
 mod default_parser;
 mod delegating_parser;
+pub mod enricher;
 mod error_parser;
 pub mod hook;
 pub mod inference;
