@@ -1,0 +1,8 @@
+{
+  "Content-Length" : "20",
+  "Content-Type" : "application/octet-stream",
+  "tk:content-type-magic-detected" : "application/octet-stream",
+  "tk:parsed-by" : "org.apache.tika.parser.EmptyParser",
+  "tk:parsed-by-full-set" : "org.apache.tika.parser.EmptyParser",
+  "tk:resource-name" : "blob.bin"
+}

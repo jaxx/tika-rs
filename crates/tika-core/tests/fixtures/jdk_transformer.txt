@@ -1,0 +1,390 @@
+=== xml indent=no
+<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="v&amp;&lt;&gt;&quot;' &#9;|&#10;|&#13;| {c3}{a9} &#128512; {c2}{a0}"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">a&amp;b&lt;c&gt;d"e'f {c3}{a9} &#128512; {09}|&#13;|{n}
+| {e2}{80}{a8} &#127; &#133; {c2}{a0} ]]&gt; {e2}{82}{ac}</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== xml indent=yes
+<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+    {n}
+    <head>{n}
+        {n}
+        <meta name="k" content="v&amp;&lt;&gt;&quot;' &#9;|&#10;|&#13;| {c3}{a9} &#128512; {c2}{a0}"/>{n}
+        {n}
+        <title>T&amp;&lt;&gt;"'</title>{n}
+        {n}
+    </head>{n}
+    {n}
+    <body>{n}
+        <p class="c">a&amp;b&lt;c&gt;d"e'f {c3}{a9} &#128512; {09}|&#13;|{n}
+| {e2}{80}{a8} &#127; &#133; {c2}{a0} ]]&gt; {e2}{82}{ac}</p>{n}
+        {n}
+        <div>{n}
+            <br/>{n}
+            <img src="a b.png" alt=""/>{n}
+            <p/>{n}
+            tail{n}
+            <b>{n}
+                x{n}
+                <i>y</i>{n}
+            </b>{n}
+        </div>{n}
+        {n}
+        <o:q o:z="1">ns</o:q>{n}
+        <plain a="1">np</plain>{n}
+        <script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script>{n}
+        <pre>  a{n}
+  b</pre>{n}
+    </body>{n}
+</html>{n}
+
+=== xml ISO-8859-1
+<?xml version="1.0" encoding="ISO-8859-1"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="v&amp;&lt;&gt;&quot;' &#9;|&#10;|&#13;| {e9} &#128512; {a0}"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">a&amp;b&lt;c&gt;d"e'f {e9} &#128512; {09}|&#13;|{n}
+| &#8232; &#127; &#133; {a0} ]]&gt; &#8364;</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== xml US-ASCII
+<?xml version="1.0" encoding="US-ASCII"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="v&amp;&lt;&gt;&quot;' &#9;|&#10;|&#13;| &#233; &#128512; &#160;"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">a&amp;b&lt;c&gt;d"e'f &#233; &#128512; {09}|&#13;|{n}
+| &#8232; &#127; &#133; &#160; ]]&gt; &#8364;</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== xml UTF-16
+{fe}{ff}{00}<{00}?{00}x{00}m{00}l{00} {00}v{00}e{00}r{00}s{00}i{00}o{00}n{00}={00}"{00}1{00}.{00}0{00}"{00} {00}e{00}n{00}c{00}o{00}d{00}i{00}n{00}g{00}={00}"{00}U{00}T{00}F{00}-{00}1{00}6{00}"{00}?{00}>{00}<{00}h{00}t{00}m{00}l{00} {00}x{00}m{00}l{00}n{00}s{00}={00}"{00}h{00}t{00}t{00}p{00}:{00}/{00}/{00}w{00}w{00}w{00}.{00}w{00}3{00}.{00}o{00}r{00}g{00}/{00}1{00}9{00}9{00}9{00}/{00}x{00}h{00}t{00}m{00}l{00}"{00}>{00}{n}
+{00}<{00}h{00}e{00}a{00}d{00}>{00}{n}
+{00}<{00}m{00}e{00}t{00}a{00} {00}n{00}a{00}m{00}e{00}={00}"{00}k{00}"{00} {00}c{00}o{00}n{00}t{00}e{00}n{00}t{00}={00}"{00}y{00}"{00}/{00}>{00}{n}
+{00}<{00}t{00}i{00}t{00}l{00}e{00}>{00}T{00}&{00}a{00}m{00}p{00};{00}&{00}l{00}t{00};{00}&{00}g{00}t{00};{00}"{00}'{00}<{00}/{00}t{00}i{00}t{00}l{00}e{00}>{00}{n}
+{00}<{00}/{00}h{00}e{00}a{00}d{00}>{00}{n}
+{00}<{00}b{00}o{00}d{00}y{00}>{00}<{00}p{00} {00}c{00}l{00}a{00}s{00}s{00}={00}"{00}c{00}"{00}>{00}x{00}<{00}/{00}p{00}>{00}{n}
+{00}<{00}d{00}i{00}v{00}>{00}<{00}b{00}r{00}/{00}>{00}<{00}i{00}m{00}g{00} {00}s{00}r{00}c{00}={00}"{00}a{00} {00}b{00}.{00}p{00}n{00}g{00}"{00} {00}a{00}l{00}t{00}={00}"{00}"{00}/{00}>{00}<{00}p{00}/{00}>{00}t{00}a{00}i{00}l{00}<{00}b{00}>{00}x{00}<{00}i{00}>{00}y{00}<{00}/{00}i{00}>{00}<{00}/{00}b{00}>{00}<{00}/{00}d{00}i{00}v{00}>{00}{n}
+{00}<{00}o{00}:{00}q{00} {00}x{00}m{00}l{00}n{00}s{00}:{00}o{00}={00}"{00}u{00}r{00}n{00}:{00}o{00}"{00} {00}o{00}:{00}z{00}={00}"{00}1{00}"{00}>{00}n{00}s{00}<{00}/{00}o{00}:{00}q{00}>{00}<{00}p{00}l{00}a{00}i{00}n{00} {00}a{00}={00}"{00}1{00}"{00}>{00}n{00}p{00}<{00}/{00}p{00}l{00}a{00}i{00}n{00}>{00}<{00}s{00}c{00}r{00}i{00}p{00}t{00}>{00}i{00}f{00} {00}({00}a{00} {00}&{00}l{00}t{00};{00} {00}b{00} {00}&{00}a{00}m{00}p{00};{00}&{00}a{00}m{00}p{00};{00} {00}c{00} {00}&{00}g{00}t{00};{00} {00}d{00}){00} {00}{7b}{00}}{00}<{00}/{00}s{00}c{00}r{00}i{00}p{00}t{00}>{00}<{00}p{00}r{00}e{00}>{00} {00} {00}a{00}{n}
+{00} {00} {00}b{00}<{00}/{00}p{00}r{00}e{00}>{00}<{00}/{00}b{00}o{00}d{00}y{00}>{00}<{00}/{00}h{00}t{00}m{00}l{00}>
+=== xml utf-8
+<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="y"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== xml latin1
+<?xml version="1.0" encoding="latin1"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="y"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== xml nul
+ERROR An invalid XML character (Unicode: 0x0) was found in the node's character data content.
+=== xml ctl1
+ERROR An invalid XML character (Unicode: 0x1) was found in the node's character data content.
+=== xml ctl1-attr
+ERROR An invalid XML character (Unicode: 0x1) was found in the node's character data content.
+=== xml del-attr
+<?xml version="1.0" encoding="US-ASCII"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="{7f}&#133;"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== xml notitle
+<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="y"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== xml empty-title
+<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<title/>{n}
+</head>{n}
+<body/></html>
+=== xml empty-title indent=yes
+<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+    {n}
+    <head>{n}
+        {n}
+        <title/>{n}
+        {n}
+    </head>{n}
+    {n}
+    <body/>{n}
+</html>{n}
+
+=== xml empty-title plain
+<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<title/>{n}
+</head>{n}
+<body/></html>
+=== xml empty-title plain indent=yes
+<?xml version="1.0" encoding="UTF-8"?><html xmlns="http://www.w3.org/1999/xhtml">{n}
+    {n}
+    <head>{n}
+        {n}
+        <title/>{n}
+        {n}
+    </head>{n}
+    {n}
+    <body/>{n}
+</html>{n}
+
+=== xml misc
+<?xml version="1.0" encoding="UTF-8"?><?pi top?><root xmlns="http://www.w3.org/1999/xhtml"><?a b ? > c?><?e?><?s lead?>t1<k xml:space="preserve">{n}
+  kept  {n}
+<k2> in </k2></k><u><u:v xmlns:u="urn:u"/></u><raw&>&lt;esc&amp;&gt;</root>after{0d}{c3}{a9}
+=== xml misc indent=yes
+<?xml version="1.0" encoding="UTF-8"?><?pi top?><root xmlns="http://www.w3.org/1999/xhtml">{n}
+    <?a b ? > c?>{n}
+    <?e?>{n}
+    <?s lead?>{n}
+    t1{n}
+    <k xml:space="preserve">{n}
+  kept  {n}
+<k2> in </k2></k>{n}
+    <u>{n}
+        <u:v xmlns:u="urn:u"/>{n}
+    </u>{n}
+    <raw&>{n}
+    &lt;esc&amp;&gt;{n}
+</root>after{0d}{c3}{a9}
+=== html indent=no
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="v&amp;<>&quot;' {09}|{n}
+|{0d}| &eacute; {f0}{9f}{98}{80} &nbsp;"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">a&amp;b&lt;c&gt;d"e'f &eacute; &#128512; {09}|&#13;|{n}
+| {e2}{80}{a8} &#127; &#133; &nbsp; ]]&gt; &euro;</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== html indent=yes
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+{n}
+    <head>{n}
+{n}
+        <meta name="k" content="v&amp;<>&quot;' {09}|{n}
+|{0d}| &eacute; {f0}{9f}{98}{80} &nbsp;"/>{n}
+{n}
+        <title>T&amp;&lt;&gt;"'</title>{n}
+{n}
+    </head>{n}
+{n}
+    <body>{n}
+        <p class="c">a&amp;b&lt;c&gt;d"e'f &eacute; &#128512; {09}|&#13;|{n}
+| {e2}{80}{a8} &#127; &#133; &nbsp; ]]&gt; &euro;</p>{n}
+{n}
+        <div>{n}
+            <br/>{n}
+            <img src="a b.png" alt=""/>{n}
+            <p/>tail{n}
+            <b>x{n}
+                <i>y</i>{n}
+            </b>{n}
+        </div>{n}
+{n}
+        <o:q o:z="1">ns</o:q>{n}
+        <plain a="1">np</plain>{n}
+        <script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script>{n}
+        <pre>  a{n}
+  b</pre>{n}
+    </body>{n}
+</html>{n}
+
+=== html ISO-8859-1
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="v&amp;<>&quot;' {09}|{n}
+|{0d}| &eacute; &#128512; &nbsp;"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">a&amp;b&lt;c&gt;d"e'f &eacute; &#128512; {09}|&#13;|{n}
+| &#8232; &#127; &#133; &nbsp; ]]&gt; &euro;</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== html US-ASCII
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="v&amp;<>&quot;' {09}|{n}
+|{0d}| &eacute; &#128512; &nbsp;"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">a&amp;b&lt;c&gt;d"e'f &eacute; &#128512; {09}|&#13;|{n}
+| &#8232; &#127; &#133; &nbsp; ]]&gt; &euro;</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== html UTF-16
+{fe}{ff}{00}<{00}h{00}t{00}m{00}l{00} {00}x{00}m{00}l{00}n{00}s{00}={00}"{00}h{00}t{00}t{00}p{00}:{00}/{00}/{00}w{00}w{00}w{00}.{00}w{00}3{00}.{00}o{00}r{00}g{00}/{00}1{00}9{00}9{00}9{00}/{00}x{00}h{00}t{00}m{00}l{00}"{00}>{00}{n}
+{00}<{00}h{00}e{00}a{00}d{00}>{00}{n}
+{00}<{00}m{00}e{00}t{00}a{00} {00}n{00}a{00}m{00}e{00}={00}"{00}k{00}"{00} {00}c{00}o{00}n{00}t{00}e{00}n{00}t{00}={00}"{00}y{00}"{00}/{00}>{00}{n}
+{00}<{00}t{00}i{00}t{00}l{00}e{00}>{00}T{00}&{00}a{00}m{00}p{00};{00}&{00}l{00}t{00};{00}&{00}g{00}t{00};{00}"{00}'{00}<{00}/{00}t{00}i{00}t{00}l{00}e{00}>{00}{n}
+{00}<{00}/{00}h{00}e{00}a{00}d{00}>{00}{n}
+{00}<{00}b{00}o{00}d{00}y{00}>{00}<{00}p{00} {00}c{00}l{00}a{00}s{00}s{00}={00}"{00}c{00}"{00}>{00}x{00}<{00}/{00}p{00}>{00}{n}
+{00}<{00}d{00}i{00}v{00}>{00}<{00}b{00}r{00}/{00}>{00}<{00}i{00}m{00}g{00} {00}s{00}r{00}c{00}={00}"{00}a{00} {00}b{00}.{00}p{00}n{00}g{00}"{00} {00}a{00}l{00}t{00}={00}"{00}"{00}/{00}>{00}<{00}p{00}/{00}>{00}t{00}a{00}i{00}l{00}<{00}b{00}>{00}x{00}<{00}i{00}>{00}y{00}<{00}/{00}i{00}>{00}<{00}/{00}b{00}>{00}<{00}/{00}d{00}i{00}v{00}>{00}{n}
+{00}<{00}o{00}:{00}q{00} {00}x{00}m{00}l{00}n{00}s{00}:{00}o{00}={00}"{00}u{00}r{00}n{00}:{00}o{00}"{00} {00}o{00}:{00}z{00}={00}"{00}1{00}"{00}>{00}n{00}s{00}<{00}/{00}o{00}:{00}q{00}>{00}<{00}p{00}l{00}a{00}i{00}n{00} {00}a{00}={00}"{00}1{00}"{00}>{00}n{00}p{00}<{00}/{00}p{00}l{00}a{00}i{00}n{00}>{00}<{00}s{00}c{00}r{00}i{00}p{00}t{00}>{00}i{00}f{00} {00}({00}a{00} {00}&{00}l{00}t{00};{00} {00}b{00} {00}&{00}a{00}m{00}p{00};{00}&{00}a{00}m{00}p{00};{00} {00}c{00} {00}&{00}g{00}t{00};{00} {00}d{00}){00} {00}{7b}{00}}{00}<{00}/{00}s{00}c{00}r{00}i{00}p{00}t{00}>{00}<{00}p{00}r{00}e{00}>{00} {00} {00}a{00}{n}
+{00} {00} {00}b{00}<{00}/{00}p{00}r{00}e{00}>{00}<{00}/{00}b{00}o{00}d{00}y{00}>{00}<{00}/{00}h{00}t{00}m{00}l{00}>
+=== html utf-8
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="y"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== html latin1
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="y"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== html nul
+ERROR An invalid XML character (Unicode: 0x0) was found in the node's character data content.
+=== html ctl1
+ERROR An invalid XML character (Unicode: 0x1) was found in the node's character data content.
+=== html ctl1-attr
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="a&#1;b"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== html del-attr
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="{7f}&#133;"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== html notitle
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<meta name="k" content="y"/>{n}
+<title>T&amp;&lt;&gt;"'</title>{n}
+</head>{n}
+<body><p class="c">x</p>{n}
+<div><br/><img src="a b.png" alt=""/><p/>tail<b>x<i>y</i></b></div>{n}
+<o:q xmlns:o="urn:o" o:z="1">ns</o:q><plain a="1">np</plain><script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script><pre>  a{n}
+  b</pre></body></html>
+=== html empty-title
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<title></title>{n}
+</head>{n}
+<body/></html>
+=== html empty-title indent=yes
+ERROR An invalid XML character (Unicode: 0x0) was found in the node's character data content.
+=== html empty-title plain
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+<head>{n}
+<title/>{n}
+</head>{n}
+<body/></html>
+=== html empty-title plain indent=yes
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+{n}
+    <head>{n}
+{n}
+        <title/>{n}
+{n}
+    </head>{n}
+{n}
+    <body/>{n}
+</html>{n}
+
+=== html misc
+<?pi top>{n}
+<root xmlns="http://www.w3.org/1999/xhtml"><?a b ?> c><?e><?s lead>t1<k xml:space="preserve">{n}
+  kept  {n}
+<k2> in </k2></k><u><u:v xmlns:u="urn:u"/></u><raw&>&lt;esc&amp;&gt;</root>after{0d}&eacute;
+=== html misc indent=yes
+<?pi top>{n}
+<root xmlns="http://www.w3.org/1999/xhtml">{n}
+    <?a b ?> c>{n}
+    <?e>{n}
+    <?s lead>t1{n}
+    <k xml:space="preserve">{n}
+  kept  {n}
+{n}
+        <k2> in </k2>{n}
+    </k>{n}
+    <u>{n}
+        <u:v xmlns:u="urn:u"/>{n}
+    </u><raw&>&lt;esc&amp;&gt;{n}
+</root>after{0d}&eacute;
+=== xml nul indent=yes
+ERROR An invalid XML character (Unicode: 0x0) was found in the node's character data content.
+=== html indent=yes notitle
+<html xmlns="http://www.w3.org/1999/xhtml">{n}
+{n}
+    <head>{n}
+{n}
+        <meta name="k" content="y"/>{n}
+{n}
+        <title>T&amp;&lt;&gt;"'</title>{n}
+{n}
+    </head>{n}
+{n}
+    <body>{n}
+        <p class="c">x</p>{n}
+{n}
+        <div>{n}
+            <br/>{n}
+            <img src="a b.png" alt=""/>{n}
+            <p/>tail{n}
+            <b>x{n}
+                <i>y</i>{n}
+            </b>{n}
+        </div>{n}
+{n}
+        <o:q o:z="1">ns</o:q>{n}
+        <plain a="1">np</plain>{n}
+        <script>if (a &lt; b &amp;&amp; c &gt; d) {7b}}</script>{n}
+        <pre>  a{n}
+  b</pre>{n}
+    </body>{n}
+</html>{n}
+

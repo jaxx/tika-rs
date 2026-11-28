@@ -156,6 +156,15 @@ impl<W: io::Write> OutputStreamWriter<W> {
     pub fn into_inner(self) -> W {
         self.out
     }
+
+    /// `CharsetEncoder.canEncode(c)`.
+    pub fn can_encode(&self, c: char) -> bool {
+        match self.charset {
+            Charset::Ascii => c.is_ascii(),
+            Charset::Latin1 => u32::from(c) <= 0xFF,
+            Charset::Utf8 | Charset::Utf16 | Charset::Utf16Be | Charset::Utf16Le => true,
+        }
+    }
 }
 
 impl<W: io::Write> Writer for OutputStreamWriter<W> {

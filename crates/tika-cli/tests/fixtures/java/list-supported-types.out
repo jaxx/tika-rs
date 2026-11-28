@@ -1,0 +1,3785 @@
+application/activemessage
+  supertype: application/octet-stream
+application/andrew-inset
+  supertype: application/octet-stream
+application/applefile
+  supertype: application/octet-stream
+application/applixware
+  supertype: application/octet-stream
+application/atom+xml
+  supertype: application/xml
+application/atomcat+xml
+  supertype: application/xml
+application/atomicmail
+  supertype: application/octet-stream
+application/atomsvc+xml
+  supertype: application/xml
+application/auth-policy+xml
+  supertype: application/xml
+application/batch-smtp
+  supertype: application/octet-stream
+application/beep+xml
+  supertype: application/xml
+application/bizagi-modeler
+  supertype: application/zip
+application/cals-1840
+  supertype: application/octet-stream
+application/cbor
+  supertype: application/octet-stream
+application/ccxml+xml
+  supertype: application/xml
+application/cea-2018+xml
+  supertype: application/xml
+application/cellml+xml
+  supertype: application/xml
+application/cnrp+xml
+  supertype: application/xml
+application/commonground
+  supertype: application/octet-stream
+application/conference-info+xml
+  supertype: application/xml
+application/coreldraw
+  alias:     application/cdr
+  alias:     application/x-cdr
+  alias:     application/x-coreldraw
+  alias:     image/cdr
+  alias:     image/x-cdr
+  supertype: application/octet-stream
+application/cpl+xml
+  supertype: application/xml
+application/csta+xml
+  supertype: application/xml
+application/cstadata+xml
+  supertype: application/xml
+application/cu-seeme
+  supertype: application/octet-stream
+application/cybercash
+  supertype: application/octet-stream
+application/dash+xml
+  supertype: application/xml
+application/davmount+xml
+  supertype: application/xml
+application/dca-rft
+  supertype: application/octet-stream
+application/dec-dx
+  supertype: application/octet-stream
+application/dialog-info+xml
+  supertype: application/xml
+application/dicom
+  supertype: application/octet-stream
+application/dif+xml
+  supertype: application/xml
+application/dita+xml
+  supertype: application/xml
+application/dita+xml; format=concept
+  supertype: application/dita+xml; format=topic
+application/dita+xml; format=map
+  supertype: application/dita+xml
+application/dita+xml; format=task
+  supertype: application/dita+xml
+application/dita+xml; format=topic
+  supertype: application/dita+xml
+application/dita+xml; format=val
+  supertype: application/dita+xml
+application/dns
+  supertype: application/octet-stream
+application/dvcs
+  supertype: application/octet-stream
+application/ecmascript
+  supertype: application/octet-stream
+application/edi-consent
+  supertype: application/octet-stream
+application/edi-x12
+  supertype: application/octet-stream
+application/edifact
+  supertype: application/octet-stream
+application/emma+xml
+  supertype: application/xml
+application/envi.hdr
+  supertype: application/octet-stream
+application/epp+xml
+  supertype: application/xml
+application/epub+zip
+  supertype: application/zip
+application/eshop
+  supertype: application/octet-stream
+application/example
+  supertype: application/octet-stream
+application/fastinfoset
+  supertype: application/octet-stream
+application/fastsoap
+  supertype: application/octet-stream
+application/fits
+  supertype: application/octet-stream
+application/font-tdpfr
+  supertype: application/octet-stream
+application/gzip
+  alias:     application/gzip-compressed
+  alias:     application/gzipped
+  alias:     application/x-gunzip
+  alias:     application/x-gzip
+  alias:     application/x-gzip-compressed
+  alias:     gzip/document
+  supertype: application/octet-stream
+application/h224
+  supertype: application/octet-stream
+application/http
+  supertype: application/octet-stream
+application/hwp+zip
+  supertype: application/zip
+application/hyperstudio
+  supertype: application/octet-stream
+application/ibe-key-request+xml
+  supertype: application/xml
+application/ibe-pkg-reply+xml
+  supertype: application/xml
+application/ibe-pp-data
+  supertype: application/octet-stream
+application/iges
+  supertype: application/octet-stream
+application/illustrator
+  supertype: application/pdf
+application/illustrator+ps
+  supertype: application/postscript
+application/im-iscomposing+xml
+  supertype: application/xml
+application/index
+  supertype: application/octet-stream
+application/index.cmd
+  supertype: application/octet-stream
+application/index.obj
+  supertype: application/octet-stream
+application/index.response
+  supertype: application/octet-stream
+application/index.vnd
+  supertype: application/octet-stream
+application/inf
+  alias:     application/x-setupscript
+  alias:     application/x-wine-extension-inf
+  supertype: text/plain
+application/iotp
+  supertype: application/octet-stream
+application/ipp
+  supertype: application/octet-stream
+application/isup
+  supertype: application/octet-stream
+application/java-archive
+  supertype: application/zip
+application/java-serialized-object
+  supertype: application/octet-stream
+application/java-vm
+  alias:     application/x-java
+  alias:     application/x-java-vm
+  supertype: application/octet-stream
+application/json
+  supertype: text/javascript
+application/kate
+  supertype: application/ogg
+application/kpml-request+xml
+  supertype: application/xml
+application/kpml-response+xml
+  supertype: application/xml
+application/lost+xml
+  supertype: application/xml
+application/mac-binhex40
+  alias:     application/binhex
+  alias:     application/mac-binhex
+  supertype: application/octet-stream
+application/mac-compactpro
+  supertype: application/octet-stream
+application/macwriteii
+  supertype: application/octet-stream
+application/manifest+json
+  supertype: application/json
+application/marc
+  supertype: application/octet-stream
+application/mathematica
+  supertype: text/plain
+application/mathml+xml
+  supertype: application/xml
+application/mbms-associated-procedure-description+xml
+  supertype: application/xml
+application/mbms-deregister+xml
+  supertype: application/xml
+application/mbms-envelope+xml
+  supertype: application/xml
+application/mbms-msk+xml
+  supertype: application/xml
+application/mbms-msk-response+xml
+  supertype: application/xml
+application/mbms-protection-description+xml
+  supertype: application/xml
+application/mbms-reception-report+xml
+  supertype: application/xml
+application/mbms-register+xml
+  supertype: application/xml
+application/mbms-register-response+xml
+  supertype: application/xml
+application/mbms-user-service-description+xml
+  supertype: application/xml
+application/mbox
+  supertype: text/x-tika-text-based-message
+application/media_control+xml
+  supertype: application/xml
+application/mediaservercontrol+xml
+  supertype: application/xml
+application/mikey
+  supertype: application/octet-stream
+application/moss-keys
+  supertype: application/octet-stream
+application/moss-signature
+  supertype: application/octet-stream
+application/mosskey-data
+  supertype: application/octet-stream
+application/mosskey-request
+  supertype: application/octet-stream
+application/mp4
+  supertype: application/quicktime
+application/mpeg4-generic
+  supertype: application/octet-stream
+application/mpeg4-iod
+  supertype: application/octet-stream
+application/mpeg4-iod-xmt
+  supertype: application/octet-stream
+application/msword
+  alias:     application/vnd.ms-word
+  supertype: application/x-tika-msoffice
+application/msword2
+  supertype: application/octet-stream
+application/msword5
+  supertype: application/octet-stream
+application/mxf
+  supertype: application/octet-stream
+application/nasdata
+  supertype: application/octet-stream
+application/news-checkgroups
+  supertype: application/octet-stream
+application/news-groupinfo
+  supertype: application/octet-stream
+application/news-transmission
+  supertype: application/octet-stream
+application/nss
+  supertype: application/octet-stream
+application/ocsp-request
+  supertype: application/octet-stream
+application/ocsp-response
+  supertype: application/octet-stream
+application/octet-stream
+application/oda
+  supertype: application/octet-stream
+application/oebps-package+xml
+  supertype: application/xml
+application/ogg
+  supertype: application/octet-stream
+application/onenote
+  alias:     application/msonenote
+  supertype: application/octet-stream
+application/onenote; format=one
+  supertype: application/onenote
+application/onenote; format=onetoc2
+  supertype: application/onenote
+application/onenote; format=package
+  supertype: application/vnd.ms-cab-compressed
+application/onix-message+xml
+  supertype: application/xml
+application/onix-message-short+xml
+  supertype: application/xml
+application/parityfec
+  supertype: application/octet-stream
+application/patch-ops-error+xml
+  supertype: application/xml
+application/pdf
+  alias:     application/x-pdf
+  supertype: application/octet-stream
+application/pgp-encrypted
+  alias:     application/pgp
+  supertype: application/octet-stream
+application/pgp-keys
+  supertype: application/octet-stream
+application/pgp-signature
+  supertype: application/octet-stream
+application/pics-rules
+  supertype: application/octet-stream
+application/pidf+xml
+  supertype: application/xml
+application/pidf-diff+xml
+  supertype: application/xml
+application/pkcs10
+  supertype: application/octet-stream
+application/pkcs7-mime
+  supertype: application/octet-stream
+application/pkcs7-signature
+  supertype: application/octet-stream
+application/pkix-cert
+  supertype: application/octet-stream
+application/pkix-crl
+  supertype: application/octet-stream
+application/pkix-pkipath
+  supertype: application/octet-stream
+application/pkixcmp
+  supertype: application/octet-stream
+application/pls+xml
+  supertype: application/xml
+application/poc-settings+xml
+  supertype: application/xml
+application/postscript
+  supertype: application/octet-stream
+application/prs.alvestrand.titrax-sheet
+  supertype: application/octet-stream
+application/prs.cww
+  supertype: application/octet-stream
+application/prs.nprend
+  supertype: application/octet-stream
+application/prs.plucker
+  supertype: application/octet-stream
+application/qsig
+  supertype: application/octet-stream
+application/quicktime
+  supertype: application/octet-stream
+application/rdf+xml
+  supertype: application/xml
+application/reginfo+xml
+  supertype: application/xml
+application/relax-ng-compact-syntax
+  supertype: text/plain
+application/remote-printing
+  supertype: application/octet-stream
+application/resource-lists+xml
+  supertype: application/xml
+application/resource-lists-diff+xml
+  supertype: application/xml
+application/riscos
+  supertype: application/octet-stream
+application/rlmi+xml
+  supertype: application/xml
+application/rls-services+xml
+  supertype: application/xml
+application/rsd+xml
+  supertype: application/xml
+application/rss+xml
+  alias:     text/rss
+  supertype: application/xml
+application/rtf
+  alias:     text/rtf
+  supertype: text/plain
+application/rtx
+  supertype: application/octet-stream
+application/samlassertion+xml
+  supertype: application/xml
+application/samlmetadata+xml
+  supertype: application/xml
+application/sbml+xml
+  supertype: application/xml
+application/scvp-cv-request
+  supertype: application/octet-stream
+application/scvp-cv-response
+  supertype: application/octet-stream
+application/scvp-vp-request
+  supertype: application/octet-stream
+application/scvp-vp-response
+  supertype: application/octet-stream
+application/sdp
+  supertype: application/octet-stream
+application/sereal
+  supertype: application/octet-stream
+application/sereal; version=1
+  supertype: application/sereal
+application/sereal; version=2
+  supertype: application/sereal
+application/sereal; version=3
+  supertype: application/sereal
+application/set-payment
+  supertype: application/octet-stream
+application/set-payment-initiation
+  supertype: application/octet-stream
+application/set-registration
+  supertype: application/octet-stream
+application/set-registration-initiation
+  supertype: application/octet-stream
+application/sgml
+  supertype: application/octet-stream
+application/sgml-open-catalog
+  supertype: application/octet-stream
+application/shf+xml
+  supertype: application/xml
+application/sieve
+  supertype: application/octet-stream
+application/simple-filter+xml
+  supertype: application/xml
+application/simple-message-summary
+  supertype: application/octet-stream
+application/simplesymbolcontainer
+  supertype: application/octet-stream
+application/slate
+  supertype: application/octet-stream
+application/sldworks
+  supertype: application/x-tika-msoffice
+application/smil+xml
+  alias:     application/smil
+  supertype: application/xml
+application/soap+fastinfoset
+  supertype: application/octet-stream
+application/soap+xml
+  supertype: application/xml
+application/sparql-query
+  supertype: application/octet-stream
+application/sparql-results+xml
+  supertype: application/xml
+application/spirits-event+xml
+  supertype: application/xml
+application/srgs
+  supertype: application/octet-stream
+application/srgs+xml
+  supertype: application/xml
+application/ssml+xml
+  supertype: application/xml
+application/timestamp-query
+  supertype: application/octet-stream
+application/timestamp-reply
+  supertype: application/octet-stream
+application/timestamped-data
+  supertype: application/octet-stream
+application/ttml+xml
+  supertype: application/xml
+application/tve-trigger
+  supertype: application/octet-stream
+application/tzif
+  supertype: application/octet-stream
+application/ulpfec
+  supertype: application/octet-stream
+application/vemmi
+  supertype: application/octet-stream
+application/vividence.scriptfile
+  supertype: application/octet-stream
+application/vnd.3gpp.bsf+xml
+  supertype: application/xml
+application/vnd.3gpp.pic-bw-large
+  supertype: application/octet-stream
+application/vnd.3gpp.pic-bw-small
+  supertype: application/octet-stream
+application/vnd.3gpp.pic-bw-var
+  supertype: application/octet-stream
+application/vnd.3gpp.sms
+  supertype: application/octet-stream
+application/vnd.3gpp2.bcmcsinfo+xml
+  supertype: application/xml
+application/vnd.3gpp2.sms
+  supertype: application/octet-stream
+application/vnd.3gpp2.tcap
+  supertype: application/octet-stream
+application/vnd.3m.post-it-notes
+  supertype: application/octet-stream
+application/vnd.accpac.simply.aso
+  supertype: application/octet-stream
+application/vnd.accpac.simply.imp
+  supertype: application/octet-stream
+application/vnd.acucobol
+  supertype: application/octet-stream
+application/vnd.acucorp
+  supertype: application/octet-stream
+application/vnd.adobe.aftereffects.project
+  supertype: application/octet-stream
+application/vnd.adobe.aftereffects.template
+  supertype: application/octet-stream
+application/vnd.adobe.air-application-installer-package+zip
+  supertype: application/zip
+application/vnd.adobe.indesign-idml-package
+  supertype: application/zip
+application/vnd.adobe.xdp+xml
+  supertype: application/xml
+application/vnd.adobe.xfdf
+  supertype: application/xml
+application/vnd.aether.imp
+  supertype: application/octet-stream
+application/vnd.airzip.filesecure.azf
+  supertype: application/octet-stream
+application/vnd.airzip.filesecure.azs
+  supertype: application/octet-stream
+application/vnd.amazon.ebook
+  supertype: application/x-mobipocket-ebook
+application/vnd.amazon.mobi8-ebook
+  supertype: application/x-mobipocket-ebook
+application/vnd.americandynamics.acc
+  supertype: application/octet-stream
+application/vnd.amiga.ami
+  supertype: application/octet-stream
+application/vnd.android.axml
+  supertype: application/octet-stream
+application/vnd.android.package-archive
+  supertype: application/java-archive
+application/vnd.anser-web-certificate-issue-initiation
+  supertype: application/octet-stream
+application/vnd.anser-web-funds-transfer-initiation
+  supertype: application/octet-stream
+application/vnd.antix.game-component
+  supertype: application/octet-stream
+application/vnd.apple.installer+xml
+  supertype: application/xml
+application/vnd.apple.iwork
+  supertype: application/zip
+application/vnd.apple.keynote
+  supertype: application/vnd.apple.iwork
+application/vnd.apple.mpegurl
+  supertype: application/octet-stream
+application/vnd.apple.numbers
+  supertype: application/vnd.apple.iwork
+application/vnd.apple.pages
+  supertype: application/vnd.apple.iwork
+application/vnd.apple.unknown.13
+  supertype: application/zip
+application/vnd.arastra.swi
+  supertype: application/octet-stream
+application/vnd.audiograph
+  supertype: application/octet-stream
+application/vnd.autopackage
+  supertype: application/octet-stream
+application/vnd.avistar+xml
+  supertype: application/xml
+application/vnd.blueice.multipass
+  supertype: application/octet-stream
+application/vnd.bluetooth.ep.oob
+  supertype: application/octet-stream
+application/vnd.bmi
+  supertype: application/octet-stream
+application/vnd.businessobjects
+  supertype: application/octet-stream
+application/vnd.cab-jscript
+  supertype: application/octet-stream
+application/vnd.canon-cpdl
+  supertype: application/octet-stream
+application/vnd.canon-lips
+  supertype: application/octet-stream
+application/vnd.cendio.thinlinc.clientconf
+  supertype: application/octet-stream
+application/vnd.chemdraw+xml
+  supertype: application/xml
+application/vnd.chipnuts.karaoke-mmd
+  supertype: application/octet-stream
+application/vnd.cinderella
+  supertype: application/octet-stream
+application/vnd.cirpack.isdn-ext
+  supertype: application/octet-stream
+application/vnd.claymore
+  supertype: application/octet-stream
+application/vnd.clonk.c4group
+  supertype: application/octet-stream
+application/vnd.comicbook+zip
+  alias:     application/x-cbz
+  supertype: application/zip
+application/vnd.comicbook-rar
+  alias:     application/x-cbr
+  supertype: application/x-rar-compressed
+application/vnd.commerce-battelle
+  supertype: application/octet-stream
+application/vnd.commonspace
+  supertype: application/octet-stream
+application/vnd.contact.cmsg
+  supertype: application/octet-stream
+application/vnd.cosmocaller
+  supertype: application/octet-stream
+application/vnd.crick.clicker
+  supertype: application/octet-stream
+application/vnd.crick.clicker.keyboard
+  supertype: application/octet-stream
+application/vnd.crick.clicker.palette
+  supertype: application/octet-stream
+application/vnd.crick.clicker.template
+  supertype: application/octet-stream
+application/vnd.crick.clicker.wordbank
+  supertype: application/octet-stream
+application/vnd.criticaltools.wbs+xml
+  supertype: application/xml
+application/vnd.ctc-posml
+  supertype: application/octet-stream
+application/vnd.ctct.ws+xml
+  supertype: application/xml
+application/vnd.cups-pdf
+  supertype: application/octet-stream
+application/vnd.cups-postscript
+  supertype: application/octet-stream
+application/vnd.cups-ppd
+  supertype: application/octet-stream
+application/vnd.cups-raster
+  supertype: application/octet-stream
+application/vnd.cups-raw
+  supertype: application/octet-stream
+application/vnd.curl.car
+  supertype: application/octet-stream
+application/vnd.curl.pcurl
+  supertype: application/octet-stream
+application/vnd.cybank
+  supertype: application/octet-stream
+application/vnd.data-vision.rdz
+  supertype: application/octet-stream
+application/vnd.denovo.fcselayout-link
+  supertype: application/octet-stream
+application/vnd.digilite.prolights
+  supertype: application/octet-stream
+application/vnd.dir-bi.plate-dl-nosuffix
+  supertype: application/octet-stream
+application/vnd.dna
+  supertype: application/octet-stream
+application/vnd.dolby.mlp
+  supertype: application/octet-stream
+application/vnd.dolby.mobile.1
+  supertype: application/octet-stream
+application/vnd.dolby.mobile.2
+  supertype: application/octet-stream
+application/vnd.dpgraph
+  supertype: application/octet-stream
+application/vnd.dreamfactory
+  supertype: application/octet-stream
+application/vnd.dvb.esgcontainer
+  supertype: application/octet-stream
+application/vnd.dvb.ipdcdftnotifaccess
+  supertype: application/octet-stream
+application/vnd.dvb.ipdcesgaccess
+  supertype: application/octet-stream
+application/vnd.dvb.ipdcroaming
+  supertype: application/octet-stream
+application/vnd.dvb.iptv.alfec-base
+  supertype: application/octet-stream
+application/vnd.dvb.iptv.alfec-enhancement
+  supertype: application/octet-stream
+application/vnd.dvb.notif-aggregate-root+xml
+  supertype: application/xml
+application/vnd.dvb.notif-container+xml
+  supertype: application/xml
+application/vnd.dvb.notif-generic+xml
+  supertype: application/xml
+application/vnd.dvb.notif-ia-msglist+xml
+  supertype: application/xml
+application/vnd.dvb.notif-ia-registration-request+xml
+  supertype: application/xml
+application/vnd.dvb.notif-ia-registration-response+xml
+  supertype: application/xml
+application/vnd.dvb.notif-init+xml
+  supertype: application/xml
+application/vnd.dxr
+  supertype: application/octet-stream
+application/vnd.dynageo
+  supertype: application/octet-stream
+application/vnd.ecdis-update
+  supertype: application/octet-stream
+application/vnd.ecowin.chart
+  supertype: application/octet-stream
+application/vnd.ecowin.filerequest
+  supertype: application/octet-stream
+application/vnd.ecowin.fileupdate
+  supertype: application/octet-stream
+application/vnd.ecowin.series
+  supertype: application/octet-stream
+application/vnd.ecowin.seriesrequest
+  supertype: application/octet-stream
+application/vnd.ecowin.seriesupdate
+  supertype: application/octet-stream
+application/vnd.emclient.accessrequest+xml
+  supertype: application/xml
+application/vnd.enliven
+  supertype: application/octet-stream
+application/vnd.epson.esf
+  supertype: application/octet-stream
+application/vnd.epson.msf
+  supertype: application/octet-stream
+application/vnd.epson.quickanime
+  supertype: application/octet-stream
+application/vnd.epson.salt
+  supertype: application/octet-stream
+application/vnd.epson.ssf
+  supertype: application/octet-stream
+application/vnd.ericsson.quickcall
+  supertype: application/octet-stream
+application/vnd.eszigno3+xml
+  supertype: application/xml
+application/vnd.etsi.aoc+xml
+  supertype: application/xml
+application/vnd.etsi.asic-e+zip
+  supertype: application/zip
+application/vnd.etsi.asic-s+zip
+  supertype: application/zip
+application/vnd.etsi.cug+xml
+  supertype: application/xml
+application/vnd.etsi.iptvcommand+xml
+  supertype: application/xml
+application/vnd.etsi.iptvdiscovery+xml
+  supertype: application/xml
+application/vnd.etsi.iptvprofile+xml
+  supertype: application/xml
+application/vnd.etsi.iptvsad-bc+xml
+  supertype: application/xml
+application/vnd.etsi.iptvsad-cod+xml
+  supertype: application/xml
+application/vnd.etsi.iptvsad-npvr+xml
+  supertype: application/xml
+application/vnd.etsi.iptvueprofile+xml
+  supertype: application/xml
+application/vnd.etsi.mcid+xml
+  supertype: application/xml
+application/vnd.etsi.sci+xml
+  supertype: application/xml
+application/vnd.etsi.simservs+xml
+  supertype: application/xml
+application/vnd.eudora.data
+  supertype: application/octet-stream
+application/vnd.ezpix-album
+  supertype: application/octet-stream
+application/vnd.ezpix-package
+  supertype: application/octet-stream
+application/vnd.f-secure.mobile
+  supertype: application/octet-stream
+application/vnd.fdf
+  supertype: application/octet-stream
+application/vnd.fdsn.mseed
+  supertype: application/octet-stream
+application/vnd.fdsn.seed
+  supertype: application/octet-stream
+application/vnd.ffsns
+  supertype: application/octet-stream
+application/vnd.fints
+  supertype: application/octet-stream
+application/vnd.flographit
+  supertype: application/octet-stream
+application/vnd.fluxtime.clip
+  supertype: application/octet-stream
+application/vnd.font-fontforge-sfd
+  supertype: application/octet-stream
+application/vnd.framemaker
+  supertype: application/octet-stream
+application/vnd.frogans.fnc
+  supertype: application/octet-stream
+application/vnd.frogans.ltf
+  supertype: application/octet-stream
+application/vnd.fsc.weblaunch
+  supertype: application/octet-stream
+application/vnd.fujitsu.oasys
+  supertype: application/octet-stream
+application/vnd.fujitsu.oasys2
+  supertype: application/octet-stream
+application/vnd.fujitsu.oasys3
+  supertype: application/octet-stream
+application/vnd.fujitsu.oasysgp
+  supertype: application/octet-stream
+application/vnd.fujitsu.oasysprs
+  supertype: application/octet-stream
+application/vnd.fujixerox.art-ex
+  supertype: application/octet-stream
+application/vnd.fujixerox.art4
+  supertype: application/octet-stream
+application/vnd.fujixerox.ddd
+  supertype: application/octet-stream
+application/vnd.fujixerox.docuworks
+  supertype: application/octet-stream
+application/vnd.fujixerox.docuworks.binder
+  supertype: application/octet-stream
+application/vnd.fujixerox.hbpl
+  supertype: application/octet-stream
+application/vnd.fut-misnet
+  supertype: application/octet-stream
+application/vnd.fuzzysheet
+  supertype: application/octet-stream
+application/vnd.genomatix.tuxedo
+  supertype: application/octet-stream
+application/vnd.geogebra.file
+  supertype: application/zip
+application/vnd.geogebra.pinboard
+  supertype: application/json
+application/vnd.geogebra.slides
+  supertype: application/zip
+application/vnd.geogebra.tool
+  supertype: application/zip
+application/vnd.geometry-explorer
+  supertype: application/octet-stream
+application/vnd.gmx
+  supertype: application/octet-stream
+application/vnd.google-earth.kml+xml
+  supertype: application/xml
+application/vnd.google-earth.kmz
+  supertype: application/zip
+application/vnd.grafeq
+  supertype: application/octet-stream
+application/vnd.gridmp
+  supertype: application/octet-stream
+application/vnd.groove-account
+  supertype: application/octet-stream
+application/vnd.groove-help
+  supertype: application/octet-stream
+application/vnd.groove-identity-message
+  supertype: application/octet-stream
+application/vnd.groove-injector
+  supertype: application/octet-stream
+application/vnd.groove-tool-message
+  supertype: application/octet-stream
+application/vnd.groove-tool-template
+  supertype: application/octet-stream
+application/vnd.groove-vcard
+  supertype: application/octet-stream
+application/vnd.handheld-entertainment+xml
+  supertype: application/xml
+application/vnd.hbci
+  supertype: application/octet-stream
+application/vnd.hcl-bireports
+  supertype: application/octet-stream
+application/vnd.hhe.lesson-player
+  supertype: application/octet-stream
+application/vnd.hp-hpgl
+  supertype: application/octet-stream
+application/vnd.hp-hpid
+  supertype: application/octet-stream
+application/vnd.hp-hps
+  supertype: application/octet-stream
+application/vnd.hp-jlyt
+  supertype: application/octet-stream
+application/vnd.hp-pcl
+  supertype: application/octet-stream
+application/vnd.hp-pclxl
+  supertype: application/octet-stream
+application/vnd.httphone
+  supertype: application/octet-stream
+application/vnd.hydrostatix.sof-data
+  supertype: application/octet-stream
+application/vnd.hzn-3d-crossword
+  supertype: application/octet-stream
+application/vnd.ibm.afplinedata
+  supertype: application/octet-stream
+application/vnd.ibm.electronic-media
+  supertype: application/octet-stream
+application/vnd.ibm.minipay
+  supertype: application/octet-stream
+application/vnd.ibm.modcap
+  supertype: application/octet-stream
+application/vnd.ibm.rights-management
+  supertype: application/octet-stream
+application/vnd.ibm.secure-container
+  supertype: application/octet-stream
+application/vnd.iccprofile
+  supertype: application/octet-stream
+application/vnd.igloader
+  supertype: application/octet-stream
+application/vnd.immervision-ivp
+  supertype: application/octet-stream
+application/vnd.immervision-ivu
+  supertype: application/octet-stream
+application/vnd.informedcontrol.rms+xml
+  supertype: application/xml
+application/vnd.informix-visionary
+  supertype: application/octet-stream
+application/vnd.intercon.formnet
+  supertype: application/octet-stream
+application/vnd.intertrust.digibox
+  supertype: application/octet-stream
+application/vnd.intertrust.nncp
+  supertype: application/octet-stream
+application/vnd.intu.qbo
+  supertype: application/octet-stream
+application/vnd.intu.qfx
+  supertype: application/octet-stream
+application/vnd.iptc.g2.catalogitem+xml
+  supertype: application/xml
+application/vnd.iptc.g2.conceptitem+xml
+  supertype: application/xml
+application/vnd.iptc.g2.knowledgeitem+xml
+  supertype: application/xml
+application/vnd.iptc.g2.newsitem+xml
+  supertype: application/xml
+application/vnd.iptc.g2.newsmessage+xml
+  supertype: application/xml
+application/vnd.iptc.g2.packageitem+xml
+  supertype: application/xml
+application/vnd.iptc.g2.planningitem+xml
+  supertype: application/xml
+application/vnd.ipunplugged.rcprofile
+  supertype: application/octet-stream
+application/vnd.irepository.package+xml
+  supertype: application/xml
+application/vnd.is-xpr
+  supertype: application/octet-stream
+application/vnd.isac.fcs
+  supertype: application/octet-stream
+application/vnd.jam
+  supertype: application/octet-stream
+application/vnd.japannet-directory-service
+  supertype: application/octet-stream
+application/vnd.japannet-jpnstore-wakeup
+  supertype: application/octet-stream
+application/vnd.japannet-payment-wakeup
+  supertype: application/octet-stream
+application/vnd.japannet-registration
+  supertype: application/octet-stream
+application/vnd.japannet-registration-wakeup
+  supertype: application/octet-stream
+application/vnd.japannet-setstore-wakeup
+  supertype: application/octet-stream
+application/vnd.japannet-verification
+  supertype: application/octet-stream
+application/vnd.japannet-verification-wakeup
+  supertype: application/octet-stream
+application/vnd.java.hprof
+  supertype: application/octet-stream
+application/vnd.java.hprof.text
+  supertype: text/plain
+application/vnd.jcp.javame.midlet-rms
+  supertype: application/octet-stream
+application/vnd.jisp
+  supertype: application/octet-stream
+application/vnd.joost.joda-archive
+  supertype: application/octet-stream
+application/vnd.kahootz
+  supertype: application/octet-stream
+application/vnd.kde.karbon
+  supertype: application/octet-stream
+application/vnd.kde.kchart
+  alias:     application/x-kchart
+  supertype: application/octet-stream
+application/vnd.kde.kformula
+  supertype: application/octet-stream
+application/vnd.kde.kivio
+  supertype: application/octet-stream
+application/vnd.kde.kontour
+  supertype: application/octet-stream
+application/vnd.kde.kpresenter
+  alias:     application/x-kpresenter
+  supertype: application/octet-stream
+application/vnd.kde.kspread
+  alias:     application/x-kspread
+  supertype: application/octet-stream
+application/vnd.kde.kword
+  alias:     application/x-kword
+  supertype: application/octet-stream
+application/vnd.kenameaapp
+  supertype: application/octet-stream
+application/vnd.kidspiration
+  supertype: application/octet-stream
+application/vnd.kinar
+  supertype: application/octet-stream
+application/vnd.koan
+  alias:     application/x-koan
+  supertype: application/octet-stream
+application/vnd.kodak-descriptor
+  supertype: application/octet-stream
+application/vnd.liberty-request+xml
+  supertype: application/xml
+application/vnd.llamagraphics.life-balance.desktop
+  supertype: application/octet-stream
+application/vnd.llamagraphics.life-balance.exchange+xml
+  supertype: application/xml
+application/vnd.lotus-1-2-3
+  alias:     application/x-123
+  supertype: application/octet-stream
+application/vnd.lotus-1-2-3; version=1
+  supertype: application/vnd.lotus-1-2-3
+application/vnd.lotus-1-2-3; version=2
+  supertype: application/vnd.lotus-1-2-3
+application/vnd.lotus-1-2-3; version=3
+  supertype: application/vnd.lotus-1-2-3
+application/vnd.lotus-1-2-3; version=4
+  supertype: application/vnd.lotus-1-2-3
+application/vnd.lotus-1-2-3; version=97+9.x
+  supertype: application/vnd.lotus-1-2-3
+application/vnd.lotus-approach
+  supertype: application/octet-stream
+application/vnd.lotus-freelance
+  supertype: application/octet-stream
+application/vnd.lotus-notes
+  supertype: application/octet-stream
+application/vnd.lotus-organizer
+  supertype: application/octet-stream
+application/vnd.lotus-screencam
+  supertype: application/octet-stream
+application/vnd.lotus-wordpro
+  supertype: application/octet-stream
+application/vnd.macports.portpkg
+  supertype: application/octet-stream
+application/vnd.marlin.drm.actiontoken+xml
+  supertype: application/xml
+application/vnd.marlin.drm.conftoken+xml
+  supertype: application/xml
+application/vnd.marlin.drm.license+xml
+  supertype: application/xml
+application/vnd.marlin.drm.mdcf
+  supertype: application/octet-stream
+application/vnd.mcd
+  supertype: application/octet-stream
+application/vnd.medcalcdata
+  supertype: application/octet-stream
+application/vnd.mediastation.cdkey
+  supertype: application/octet-stream
+application/vnd.meridian-slingshot
+  supertype: application/octet-stream
+application/vnd.mfer
+  supertype: application/octet-stream
+application/vnd.mfmp
+  supertype: application/octet-stream
+application/vnd.micrografx.flo
+  supertype: application/octet-stream
+application/vnd.micrografx.igx
+  supertype: application/octet-stream
+application/vnd.mif
+  alias:     application/x-frame
+  alias:     application/x-mif
+  supertype: text/plain
+application/vnd.mindjet.mindmanager
+  supertype: application/zip
+application/vnd.minisoft-hp3000-save
+  supertype: application/octet-stream
+application/vnd.mitsubishi.misty-guard.trustweb
+  supertype: application/octet-stream
+application/vnd.mobius.daf
+  supertype: application/octet-stream
+application/vnd.mobius.dis
+  supertype: application/octet-stream
+application/vnd.mobius.mbk
+  supertype: application/octet-stream
+application/vnd.mobius.mqy
+  supertype: application/octet-stream
+application/vnd.mobius.msl
+  supertype: application/octet-stream
+application/vnd.mobius.plc
+  supertype: application/octet-stream
+application/vnd.mobius.txf
+  supertype: application/octet-stream
+application/vnd.mophun.application
+  supertype: application/octet-stream
+application/vnd.mophun.certificate
+  supertype: application/octet-stream
+application/vnd.motorola.flexsuite
+  supertype: application/octet-stream
+application/vnd.motorola.flexsuite.adsi
+  supertype: application/octet-stream
+application/vnd.motorola.flexsuite.fis
+  supertype: application/octet-stream
+application/vnd.motorola.flexsuite.gotap
+  supertype: application/octet-stream
+application/vnd.motorola.flexsuite.kmr
+  supertype: application/octet-stream
+application/vnd.motorola.flexsuite.ttc
+  supertype: application/octet-stream
+application/vnd.motorola.flexsuite.wem
+  supertype: application/octet-stream
+application/vnd.motorola.iprm
+  supertype: application/octet-stream
+application/vnd.mozilla.xul+xml
+  supertype: application/xml
+application/vnd.ms-artgalry
+  supertype: application/octet-stream
+application/vnd.ms-asf
+  supertype: application/octet-stream
+application/vnd.ms-cab-compressed
+  supertype: application/octet-stream
+application/vnd.ms-excel
+  alias:     application/msexcel
+  supertype: application/x-tika-msoffice
+application/vnd.ms-excel.addin.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-excel.sheet.2
+  supertype: application/x-tika-old-excel
+application/vnd.ms-excel.sheet.3
+  supertype: application/x-tika-old-excel
+application/vnd.ms-excel.sheet.4
+  supertype: application/x-tika-old-excel
+application/vnd.ms-excel.sheet.binary.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-excel.sheet.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-excel.template.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-excel.workspace.3
+  supertype: application/x-tika-old-excel
+application/vnd.ms-excel.workspace.4
+  supertype: application/x-tika-old-excel
+application/vnd.ms-fontobject
+  supertype: application/octet-stream
+application/vnd.ms-htmlhelp
+  supertype: application/octet-stream
+application/vnd.ms-ims
+  supertype: application/octet-stream
+application/vnd.ms-lrm
+  supertype: application/octet-stream
+application/vnd.ms-outlook
+  supertype: application/x-tika-msoffice
+application/vnd.ms-outlook-pst
+  supertype: application/octet-stream
+application/vnd.ms-pki.seccat
+  supertype: application/octet-stream
+application/vnd.ms-pki.stl
+  supertype: application/octet-stream
+application/vnd.ms-playready.initiator+xml
+  supertype: application/xml
+application/vnd.ms-powerpoint
+  alias:     application/mspowerpoint
+  supertype: application/x-tika-msoffice
+application/vnd.ms-powerpoint.addin.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-powerpoint.presentation.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-powerpoint.slide.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-powerpoint.slideshow.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-powerpoint.template.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-project
+  supertype: application/x-tika-msoffice
+application/vnd.ms-spreadsheetml
+  supertype: application/xml
+application/vnd.ms-tnef
+  alias:     application/ms-tnef
+  supertype: application/octet-stream
+application/vnd.ms-visio.drawing
+  supertype: application/x-tika-visio-ooxml
+application/vnd.ms-visio.drawing.macroenabled.12
+  supertype: application/x-tika-visio-ooxml
+application/vnd.ms-visio.stencil
+  supertype: application/x-tika-visio-ooxml
+application/vnd.ms-visio.stencil.macroenabled.12
+  supertype: application/x-tika-visio-ooxml
+application/vnd.ms-visio.template
+  supertype: application/x-tika-visio-ooxml
+application/vnd.ms-visio.template.macroenabled.12
+  supertype: application/x-tika-visio-ooxml
+application/vnd.ms-wmdrm.lic-chlg-req
+  supertype: application/octet-stream
+application/vnd.ms-wmdrm.lic-resp
+  supertype: application/octet-stream
+application/vnd.ms-wmdrm.meter-chlg-req
+  supertype: application/octet-stream
+application/vnd.ms-wmdrm.meter-resp
+  supertype: application/octet-stream
+application/vnd.ms-word.document.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-word.template.macroenabled.12
+  supertype: application/x-tika-ooxml
+application/vnd.ms-word2006ml
+  supertype: application/xml
+application/vnd.ms-wordml
+  supertype: application/xml
+application/vnd.ms-works
+  supertype: application/x-tika-msoffice
+application/vnd.ms-wpl
+  supertype: application/octet-stream
+application/vnd.ms-xpsdocument
+  alias:     application/oxps
+  supertype: application/x-tika-ooxml
+application/vnd.msa-disk-image
+  supertype: application/octet-stream
+application/vnd.mseq
+  supertype: application/octet-stream
+application/vnd.msign
+  supertype: application/octet-stream
+application/vnd.multiad.creator
+  supertype: application/octet-stream
+application/vnd.multiad.creator.cif
+  supertype: application/octet-stream
+application/vnd.music-niff
+  supertype: application/octet-stream
+application/vnd.musician
+  supertype: application/octet-stream
+application/vnd.muvee.style
+  supertype: application/octet-stream
+application/vnd.ncd.control
+  supertype: application/octet-stream
+application/vnd.ncd.reference
+  supertype: application/octet-stream
+application/vnd.nervana
+  supertype: application/octet-stream
+application/vnd.netfpx
+  supertype: application/octet-stream
+application/vnd.neurolanguage.nlu
+  supertype: application/octet-stream
+application/vnd.noblenet-directory
+  supertype: application/octet-stream
+application/vnd.noblenet-sealer
+  supertype: application/octet-stream
+application/vnd.noblenet-web
+  supertype: application/octet-stream
+application/vnd.nokia.catalogs
+  supertype: application/octet-stream
+application/vnd.nokia.conml+wbxml
+  supertype: application/octet-stream
+application/vnd.nokia.conml+xml
+  supertype: application/xml
+application/vnd.nokia.iptv.config+xml
+  supertype: application/xml
+application/vnd.nokia.isds-radio-presets
+  supertype: application/octet-stream
+application/vnd.nokia.landmark+wbxml
+  supertype: application/octet-stream
+application/vnd.nokia.landmark+xml
+  supertype: application/xml
+application/vnd.nokia.landmarkcollection+xml
+  supertype: application/xml
+application/vnd.nokia.n-gage.ac+xml
+  supertype: application/xml
+application/vnd.nokia.n-gage.data
+  supertype: application/octet-stream
+application/vnd.nokia.n-gage.symbian.install
+  supertype: application/octet-stream
+application/vnd.nokia.ncd
+  supertype: application/octet-stream
+application/vnd.nokia.pcd+wbxml
+  supertype: application/octet-stream
+application/vnd.nokia.pcd+xml
+  supertype: application/xml
+application/vnd.nokia.radio-preset
+  supertype: application/octet-stream
+application/vnd.nokia.radio-presets
+  supertype: application/octet-stream
+application/vnd.novadigm.edm
+  supertype: application/octet-stream
+application/vnd.novadigm.edx
+  supertype: application/octet-stream
+application/vnd.novadigm.ext
+  supertype: application/octet-stream
+application/vnd.oasis.opendocument.base
+  alias:     application/vnd.oasis.opendocument.database
+  supertype: application/octet-stream
+application/vnd.oasis.opendocument.chart
+  alias:     application/x-vnd.oasis.opendocument.chart
+  supertype: application/zip
+application/vnd.oasis.opendocument.chart-template
+  alias:     application/x-vnd.oasis.opendocument.chart-template
+  supertype: application/zip
+application/vnd.oasis.opendocument.flat.presentation
+  supertype: application/vnd.oasis.opendocument.tika.flat.document
+application/vnd.oasis.opendocument.flat.spreadsheet
+  supertype: application/vnd.oasis.opendocument.tika.flat.document
+application/vnd.oasis.opendocument.flat.text
+  supertype: application/vnd.oasis.opendocument.tika.flat.document
+application/vnd.oasis.opendocument.formula
+  alias:     application/x-vnd.oasis.opendocument.formula
+  supertype: application/zip
+application/vnd.oasis.opendocument.formula-template
+  alias:     application/x-vnd.oasis.opendocument.formula-template
+  supertype: application/zip
+application/vnd.oasis.opendocument.graphics
+  alias:     application/x-vnd.oasis.opendocument.graphics
+  supertype: application/zip
+application/vnd.oasis.opendocument.graphics-template
+  alias:     application/x-vnd.oasis.opendocument.graphics-template
+  supertype: application/zip
+application/vnd.oasis.opendocument.image
+  alias:     application/x-vnd.oasis.opendocument.image
+  supertype: application/zip
+application/vnd.oasis.opendocument.image-template
+  alias:     application/x-vnd.oasis.opendocument.image-template
+  supertype: application/zip
+application/vnd.oasis.opendocument.presentation
+  alias:     application/x-vnd.oasis.opendocument.presentation
+  supertype: application/zip
+application/vnd.oasis.opendocument.presentation-template
+  alias:     application/x-vnd.oasis.opendocument.presentation-template
+  supertype: application/zip
+application/vnd.oasis.opendocument.spreadsheet
+  alias:     application/x-vnd.oasis.opendocument.spreadsheet
+  supertype: application/zip
+application/vnd.oasis.opendocument.spreadsheet-template
+  alias:     application/x-vnd.oasis.opendocument.spreadsheet-template
+  supertype: application/zip
+application/vnd.oasis.opendocument.text
+  alias:     application/x-vnd.oasis.opendocument.text
+  supertype: application/zip
+application/vnd.oasis.opendocument.text-master
+  alias:     application/x-vnd.oasis.opendocument.text-master
+  supertype: application/zip
+application/vnd.oasis.opendocument.text-template
+  alias:     application/x-vnd.oasis.opendocument.text-template
+  supertype: application/zip
+application/vnd.oasis.opendocument.text-web
+  alias:     application/x-vnd.oasis.opendocument.text-web
+  supertype: application/zip
+application/vnd.oasis.opendocument.tika.flat.document
+  supertype: application/xml
+application/vnd.obn
+  supertype: application/octet-stream
+application/vnd.olpc-sugar
+  supertype: application/octet-stream
+application/vnd.oma-scws-config
+  supertype: application/octet-stream
+application/vnd.oma-scws-http-request
+  supertype: application/octet-stream
+application/vnd.oma-scws-http-response
+  supertype: application/octet-stream
+application/vnd.oma.bcast.associated-procedure-parameter+xml
+  supertype: application/xml
+application/vnd.oma.bcast.drm-trigger+xml
+  supertype: application/xml
+application/vnd.oma.bcast.imd+xml
+  supertype: application/xml
+application/vnd.oma.bcast.ltkm
+  supertype: application/octet-stream
+application/vnd.oma.bcast.notification+xml
+  supertype: application/xml
+application/vnd.oma.bcast.provisioningtrigger
+  supertype: application/octet-stream
+application/vnd.oma.bcast.sgboot
+  supertype: application/octet-stream
+application/vnd.oma.bcast.sgdd+xml
+  supertype: application/xml
+application/vnd.oma.bcast.sgdu
+  supertype: application/octet-stream
+application/vnd.oma.bcast.simple-symbol-container
+  supertype: application/octet-stream
+application/vnd.oma.bcast.smartcard-trigger+xml
+  supertype: application/xml
+application/vnd.oma.bcast.sprov+xml
+  supertype: application/xml
+application/vnd.oma.bcast.stkm
+  supertype: application/octet-stream
+application/vnd.oma.dcd
+  supertype: application/octet-stream
+application/vnd.oma.dcdc
+  supertype: application/octet-stream
+application/vnd.oma.dd2+xml
+  supertype: application/xml
+application/vnd.oma.drm.risd+xml
+  supertype: application/xml
+application/vnd.oma.group-usage-list+xml
+  supertype: application/xml
+application/vnd.oma.poc.detailed-progress-report+xml
+  supertype: application/xml
+application/vnd.oma.poc.final-report+xml
+  supertype: application/xml
+application/vnd.oma.poc.groups+xml
+  supertype: application/xml
+application/vnd.oma.poc.invocation-descriptor+xml
+  supertype: application/xml
+application/vnd.oma.poc.optimized-progress-report+xml
+  supertype: application/xml
+application/vnd.oma.xcap-directory+xml
+  supertype: application/xml
+application/vnd.omads-email+xml
+  supertype: application/xml
+application/vnd.omads-file+xml
+  supertype: application/xml
+application/vnd.omads-folder+xml
+  supertype: application/xml
+application/vnd.omaloc-supl-init
+  supertype: application/octet-stream
+application/vnd.openofficeorg.autotext
+  supertype: application/zip
+application/vnd.openofficeorg.extension
+  supertype: application/zip
+application/vnd.openxmlformats-officedocument.presentationml.presentation
+  supertype: application/x-tika-ooxml
+application/vnd.openxmlformats-officedocument.presentationml.slide
+  supertype: application/x-tika-ooxml
+application/vnd.openxmlformats-officedocument.presentationml.slideshow
+  supertype: application/x-tika-ooxml
+application/vnd.openxmlformats-officedocument.presentationml.template
+  supertype: application/x-tika-ooxml
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  supertype: application/x-tika-ooxml
+application/vnd.openxmlformats-officedocument.spreadsheetml.template
+  supertype: application/x-tika-ooxml
+application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  supertype: application/x-tika-ooxml
+application/vnd.openxmlformats-officedocument.wordprocessingml.template
+  supertype: application/x-tika-ooxml
+application/vnd.osa.netdeploy
+  supertype: application/octet-stream
+application/vnd.osgi.bundle
+  supertype: application/octet-stream
+application/vnd.osgi.dp
+  supertype: application/octet-stream
+application/vnd.otps.ct-kip+xml
+  supertype: application/xml
+application/vnd.palm
+  supertype: application/octet-stream
+application/vnd.paos.xml
+  supertype: application/octet-stream
+application/vnd.pg.format
+  supertype: application/octet-stream
+application/vnd.pg.osasli
+  supertype: application/octet-stream
+application/vnd.piaccess.application-licence
+  supertype: application/octet-stream
+application/vnd.picsel
+  supertype: application/octet-stream
+application/vnd.poc.group-advertisement+xml
+  supertype: application/xml
+application/vnd.pocketlearn
+  supertype: application/octet-stream
+application/vnd.powerbuilder6
+  supertype: application/octet-stream
+application/vnd.powerbuilder6-s
+  supertype: application/octet-stream
+application/vnd.powerbuilder7
+  supertype: application/octet-stream
+application/vnd.powerbuilder7-s
+  supertype: application/octet-stream
+application/vnd.powerbuilder75
+  supertype: application/octet-stream
+application/vnd.powerbuilder75-s
+  supertype: application/octet-stream
+application/vnd.preminet
+  supertype: application/octet-stream
+application/vnd.previewsystems.box
+  supertype: application/octet-stream
+application/vnd.proteus.magazine
+  supertype: application/octet-stream
+application/vnd.publishare-delta-tree
+  supertype: application/octet-stream
+application/vnd.pvi.ptid1
+  supertype: application/octet-stream
+application/vnd.pwg-multiplexed
+  supertype: application/octet-stream
+application/vnd.pwg-xhtml-print+xml
+  supertype: application/xml
+application/vnd.qualcomm.brew-app-res
+  supertype: application/octet-stream
+application/vnd.quark.quarkxpress
+  supertype: application/octet-stream
+application/vnd.rapid
+  supertype: application/octet-stream
+application/vnd.recordare.musicxml
+  supertype: application/zip
+application/vnd.recordare.musicxml+xml
+  supertype: application/xml
+application/vnd.renlearn.rlprint
+  supertype: application/octet-stream
+application/vnd.rim.cod
+  supertype: application/octet-stream
+application/vnd.rn-realmedia
+  supertype: application/octet-stream
+application/vnd.route66.link66+xml
+  supertype: application/xml
+application/vnd.ruckus.download
+  supertype: application/octet-stream
+application/vnd.s3sms
+  supertype: application/octet-stream
+application/vnd.sbm.cid
+  supertype: application/octet-stream
+application/vnd.sbm.mid2
+  supertype: application/octet-stream
+application/vnd.scribus
+  supertype: application/octet-stream
+application/vnd.sealed.3df
+  supertype: application/octet-stream
+application/vnd.sealed.csf
+  supertype: application/octet-stream
+application/vnd.sealed.doc
+  supertype: application/octet-stream
+application/vnd.sealed.eml
+  supertype: application/octet-stream
+application/vnd.sealed.mht
+  supertype: application/octet-stream
+application/vnd.sealed.net
+  supertype: application/octet-stream
+application/vnd.sealed.ppt
+  supertype: application/octet-stream
+application/vnd.sealed.tiff
+  supertype: application/octet-stream
+application/vnd.sealed.xls
+  supertype: application/octet-stream
+application/vnd.sealedmedia.softseal.html
+  supertype: application/octet-stream
+application/vnd.sealedmedia.softseal.pdf
+  supertype: application/octet-stream
+application/vnd.seemail
+  supertype: application/octet-stream
+application/vnd.sema
+  supertype: application/octet-stream
+application/vnd.semd
+  supertype: application/octet-stream
+application/vnd.semf
+  supertype: application/octet-stream
+application/vnd.shana.informed.formdata
+  supertype: application/octet-stream
+application/vnd.shana.informed.formtemplate
+  supertype: application/octet-stream
+application/vnd.shana.informed.interchange
+  supertype: application/octet-stream
+application/vnd.shana.informed.package
+  supertype: application/octet-stream
+application/vnd.simtech-mindmapper
+  supertype: application/octet-stream
+application/vnd.sketchup.skp
+  supertype: application/octet-stream
+application/vnd.smaf
+  supertype: application/octet-stream
+application/vnd.smart.teacher
+  supertype: application/octet-stream
+application/vnd.software602.filler.form+xml
+  supertype: application/xml
+application/vnd.software602.filler.form-xml-zip
+  supertype: application/octet-stream
+application/vnd.solent.sdkm+xml
+  supertype: application/xml
+application/vnd.spotfire.dxp
+  supertype: application/octet-stream
+application/vnd.spotfire.sfs
+  supertype: application/octet-stream
+application/vnd.squashfs
+  alias:     application/x-squashfs
+  supertype: application/octet-stream
+application/vnd.sss-cod
+  supertype: application/octet-stream
+application/vnd.sss-dtf
+  supertype: application/octet-stream
+application/vnd.sss-ntf
+  supertype: application/octet-stream
+application/vnd.stardivision.calc
+  supertype: application/x-tika-staroffice
+application/vnd.stardivision.draw
+  supertype: application/x-tika-staroffice
+application/vnd.stardivision.impress
+  supertype: application/x-tika-staroffice
+application/vnd.stardivision.math
+  supertype: application/octet-stream
+application/vnd.stardivision.writer
+  supertype: application/x-tika-staroffice
+application/vnd.stardivision.writer-global
+  supertype: application/octet-stream
+application/vnd.street-stream
+  supertype: application/octet-stream
+application/vnd.sun.wadl+xml
+  supertype: application/xml
+application/vnd.sun.xml.calc
+  supertype: application/zip
+application/vnd.sun.xml.calc.template
+  supertype: application/octet-stream
+application/vnd.sun.xml.draw
+  supertype: application/zip
+application/vnd.sun.xml.draw.template
+  supertype: application/octet-stream
+application/vnd.sun.xml.impress
+  supertype: application/zip
+application/vnd.sun.xml.impress.template
+  supertype: application/octet-stream
+application/vnd.sun.xml.math
+  supertype: application/octet-stream
+application/vnd.sun.xml.writer
+  alias:     application/x-vnd.sun.xml.writer
+  supertype: application/zip
+application/vnd.sun.xml.writer.global
+  supertype: application/octet-stream
+application/vnd.sun.xml.writer.template
+  supertype: application/vnd.sun.xml.writer
+application/vnd.sus-calendar
+  supertype: application/octet-stream
+application/vnd.svd
+  supertype: application/octet-stream
+application/vnd.swiftview-ics
+  supertype: application/octet-stream
+application/vnd.symbian.install
+  supertype: application/octet-stream
+application/vnd.syncml+xml
+  supertype: application/xml
+application/vnd.syncml.dm+wbxml
+  supertype: application/octet-stream
+application/vnd.syncml.dm+xml
+  supertype: application/xml
+application/vnd.syncml.dm.notification
+  supertype: application/octet-stream
+application/vnd.syncml.ds.notification
+  supertype: application/octet-stream
+application/vnd.tao.intent-module-archive
+  supertype: application/octet-stream
+application/vnd.tcpdump.pcap
+  supertype: application/octet-stream
+application/vnd.tcpdump.pcapng
+  supertype: application/octet-stream
+application/vnd.tmobile-livetv
+  supertype: application/octet-stream
+application/vnd.trid.tpt
+  supertype: application/octet-stream
+application/vnd.triscape.mxs
+  supertype: application/octet-stream
+application/vnd.trueapp
+  supertype: application/octet-stream
+application/vnd.truedoc
+  supertype: application/octet-stream
+application/vnd.ufdl
+  supertype: application/octet-stream
+application/vnd.uiq.theme
+  supertype: application/octet-stream
+application/vnd.umajin
+  supertype: application/octet-stream
+application/vnd.unity
+  supertype: application/octet-stream
+application/vnd.uoml+xml
+  supertype: application/xml
+application/vnd.uplanet.alert
+  supertype: application/octet-stream
+application/vnd.uplanet.alert-wbxml
+  supertype: application/octet-stream
+application/vnd.uplanet.bearer-choice
+  supertype: application/octet-stream
+application/vnd.uplanet.bearer-choice-wbxml
+  supertype: application/octet-stream
+application/vnd.uplanet.cacheop
+  supertype: application/octet-stream
+application/vnd.uplanet.cacheop-wbxml
+  supertype: application/octet-stream
+application/vnd.uplanet.channel
+  supertype: application/octet-stream
+application/vnd.uplanet.channel-wbxml
+  supertype: application/octet-stream
+application/vnd.uplanet.list
+  supertype: application/octet-stream
+application/vnd.uplanet.list-wbxml
+  supertype: application/octet-stream
+application/vnd.uplanet.listcmd
+  supertype: application/octet-stream
+application/vnd.uplanet.listcmd-wbxml
+  supertype: application/octet-stream
+application/vnd.uplanet.signal
+  supertype: application/octet-stream
+application/vnd.vcx
+  supertype: application/octet-stream
+application/vnd.vd-study
+  supertype: application/octet-stream
+application/vnd.vectorworks
+  supertype: application/octet-stream
+application/vnd.vidsoft.vidconference
+  supertype: application/octet-stream
+application/vnd.visio
+  alias:     application/vnd.ms-visio
+  supertype: application/x-tika-msoffice
+application/vnd.visionary
+  supertype: application/octet-stream
+application/vnd.vividence.scriptfile
+  supertype: application/octet-stream
+application/vnd.vsf
+  supertype: application/octet-stream
+application/vnd.wap.sic
+  supertype: application/octet-stream
+application/vnd.wap.slc
+  supertype: application/octet-stream
+application/vnd.wap.wbxml
+  supertype: application/octet-stream
+application/vnd.wap.wmlc
+  supertype: application/octet-stream
+application/vnd.wap.wmlscriptc
+  supertype: application/octet-stream
+application/vnd.webturbo
+  supertype: application/octet-stream
+application/vnd.wfa.wsc
+  supertype: application/octet-stream
+application/vnd.wmc
+  supertype: application/octet-stream
+application/vnd.wmf.bootstrap
+  supertype: application/octet-stream
+application/vnd.wolfram.wl
+  supertype: application/mathematica
+application/vnd.wordperfect
+  supertype: application/octet-stream
+application/vnd.wordperfect; version=4.2
+  supertype: application/vnd.wordperfect
+application/vnd.wordperfect; version=5.0
+  supertype: application/vnd.wordperfect
+application/vnd.wordperfect; version=5.1
+  supertype: application/vnd.wordperfect
+application/vnd.wordperfect; version=6.x
+  supertype: application/vnd.wordperfect
+application/vnd.wqd
+  supertype: application/octet-stream
+application/vnd.wrq-hp3000-labelled
+  supertype: application/octet-stream
+application/vnd.wt.stf
+  supertype: application/octet-stream
+application/vnd.wv.csp+wbxml
+  supertype: application/octet-stream
+application/vnd.wv.csp+xml
+  supertype: application/xml
+application/vnd.wv.ssp+xml
+  supertype: application/xml
+application/vnd.xara
+  supertype: application/octet-stream
+application/vnd.xfdl
+  supertype: application/octet-stream
+application/vnd.xfdl.webform
+  supertype: application/octet-stream
+application/vnd.xmi+xml
+  supertype: application/xml
+application/vnd.xmpie.cpkg
+  supertype: application/octet-stream
+application/vnd.xmpie.dpkg
+  supertype: application/octet-stream
+application/vnd.xmpie.plan
+  supertype: application/octet-stream
+application/vnd.xmpie.ppkg
+  supertype: application/octet-stream
+application/vnd.xmpie.xlim
+  supertype: application/octet-stream
+application/vnd.yamaha.hv-dic
+  supertype: application/octet-stream
+application/vnd.yamaha.hv-script
+  supertype: application/octet-stream
+application/vnd.yamaha.hv-voice
+  supertype: application/octet-stream
+application/vnd.yamaha.openscoreformat
+  supertype: application/octet-stream
+application/vnd.yamaha.openscoreformat.osfpvg+xml
+  supertype: application/xml
+application/vnd.yamaha.smaf-audio
+  supertype: application/octet-stream
+application/vnd.yamaha.smaf-phrase
+  supertype: application/octet-stream
+application/vnd.yellowriver-custom-menu
+  supertype: application/octet-stream
+application/vnd.zul
+  supertype: application/octet-stream
+application/vnd.zzazz.deck+xml
+  supertype: application/xml
+application/voicexml+xml
+  supertype: application/xml
+application/warc
+  supertype: application/octet-stream
+application/warc+gz
+  supertype: application/octet-stream
+application/wasm
+  supertype: application/octet-stream
+application/watcherinfo+xml
+  supertype: application/xml
+application/whoispp-query
+  supertype: application/octet-stream
+application/whoispp-response
+  supertype: application/octet-stream
+application/winhlp
+  supertype: application/octet-stream
+application/wita
+  supertype: application/octet-stream
+application/wordperfect5.1
+  supertype: application/octet-stream
+application/wsdl+xml
+  supertype: application/xml
+application/wspolicy+xml
+  supertype: application/xml
+application/x-3ds-max
+  supertype: application/x-tika-msoffice
+application/x-7z-compressed
+  supertype: application/octet-stream
+application/x-abiword
+  supertype: application/octet-stream
+application/x-ace-compressed
+  supertype: application/octet-stream
+application/x-activemime
+  supertype: application/octet-stream
+application/x-adobe-indesign
+  supertype: application/octet-stream
+application/x-adobe-indesign-interchange
+  supertype: application/xml
+application/x-adobe-swatch-exchange
+  supertype: application/octet-stream
+application/x-amf
+  supertype: application/xml
+application/x-amiga-disk-format
+  supertype: application/octet-stream
+application/x-amiga-executable
+  supertype: application/octet-stream
+application/x-anki-package
+  supertype: application/zip
+application/x-aportisdoc
+  alias:     application/x-palmdoc
+  supertype: application/vnd.palm
+application/x-appinventor-project
+  supertype: application/zip
+application/x-apple-diskimage
+  supertype: application/octet-stream
+application/x-appleworks
+  supertype: application/octet-stream
+application/x-archive
+  alias:     application/x-unix-archive
+  supertype: application/octet-stream
+application/x-arj
+  alias:     application/x-arj-compressed
+  supertype: application/octet-stream
+application/x-asprs
+  supertype: application/octet-stream
+application/x-atari-floppy-disk-image
+  supertype: application/octet-stream
+application/x-authorware-bin
+  supertype: application/octet-stream
+application/x-authorware-map
+  supertype: application/octet-stream
+application/x-authorware-seg
+  supertype: application/octet-stream
+application/x-autodesk-revit
+  supertype: application/x-tika-msoffice
+application/x-axcrypt
+  supertype: application/octet-stream
+application/x-bam
+  supertype: application/octet-stream
+application/x-bam-index
+  supertype: application/octet-stream
+application/x-bat
+  alias:     application/bat
+  supertype: text/plain
+application/x-bcpio
+  supertype: application/octet-stream
+application/x-bentley-besqlite
+  supertype: application/x-sqlite3
+application/x-bentley-localization
+  supertype: application/x-sqlite3
+application/x-berkeley-db
+  alias:     application/x-dbm
+  supertype: application/octet-stream
+application/x-berkeley-db; format=btree
+  supertype: application/x-berkeley-db
+application/x-berkeley-db; format=btree; version=2
+  supertype: application/x-berkeley-db; format=btree
+application/x-berkeley-db; format=btree; version=3
+  supertype: application/x-berkeley-db; format=btree
+application/x-berkeley-db; format=btree; version=4
+  supertype: application/x-berkeley-db; format=btree
+application/x-berkeley-db; format=hash
+  supertype: application/x-berkeley-db
+application/x-berkeley-db; format=hash; version=2
+  supertype: application/x-berkeley-db; format=hash
+application/x-berkeley-db; format=hash; version=3
+  supertype: application/x-berkeley-db; format=hash
+application/x-berkeley-db; format=hash; version=4
+  supertype: application/x-berkeley-db; format=hash
+application/x-berkeley-db; format=hash; version=5
+  supertype: application/x-berkeley-db; format=hash
+application/x-berkeley-db; format=log
+  supertype: application/x-berkeley-db
+application/x-berkeley-db; format=queue
+  supertype: application/x-berkeley-db
+application/x-bibtex-text-file
+  supertype: text/plain
+application/x-bigbed
+  supertype: application/octet-stream
+application/x-bigwig
+  supertype: application/octet-stream
+application/x-bittorrent
+  supertype: application/octet-stream
+application/x-blender
+  supertype: application/octet-stream
+application/x-bplist
+  supertype: application/octet-stream
+application/x-brotli
+  supertype: application/octet-stream
+application/x-bzip
+  supertype: application/octet-stream
+application/x-bzip2
+  supertype: application/x-bzip
+application/x-casio-fxi
+  supertype: application/octet-stream
+application/x-casio-g1m
+  supertype: application/octet-stream
+application/x-cb7
+  supertype: application/x-7z-compressed
+application/x-cbt
+  supertype: application/x-tar
+application/x-cdf
+  supertype: application/octet-stream
+application/x-cdlink
+  supertype: application/octet-stream
+application/x-chat
+  supertype: application/octet-stream
+application/x-chess-pgn
+  supertype: application/octet-stream
+application/x-chrome-package
+  supertype: application/octet-stream
+application/x-clamav-database
+  alias:     application/x-clamav
+  supertype: application/octet-stream
+application/x-clamav-diff
+  supertype: application/octet-stream
+application/x-commodore-tape
+  supertype: application/octet-stream
+application/x-compress
+  supertype: application/octet-stream
+application/x-coredump
+  supertype: application/x-elf
+application/x-corelpresentations
+  supertype: application/x-tika-msoffice
+application/x-cpio
+  supertype: application/octet-stream
+application/x-crossword
+  supertype: application/octet-stream
+application/x-csh
+  supertype: application/octet-stream
+application/x-dbf
+  supertype: application/octet-stream
+application/x-debian-package
+  alias:     application/vnd.debian.binary-package
+  supertype: application/x-archive
+application/x-device-tree-blob
+  supertype: application/octet-stream
+application/x-dex
+  supertype: application/octet-stream
+application/x-director
+  supertype: application/octet-stream
+application/x-dmp
+  supertype: application/octet-stream
+application/x-doom
+  supertype: application/octet-stream
+application/x-dosexec
+  supertype: application/x-msdownload
+application/x-dtbncx+xml
+  supertype: application/xml
+application/x-dtbook+xml
+  supertype: application/xml
+application/x-dtbresource+xml
+  supertype: application/xml
+application/x-dvd-ifo
+  supertype: application/octet-stream
+application/x-dvi
+  supertype: application/octet-stream
+application/x-ebu-stl
+  supertype: application/octet-stream
+application/x-elasto-mania-level
+  supertype: application/octet-stream
+application/x-elc
+  supertype: application/octet-stream
+application/x-elf
+  supertype: application/octet-stream
+application/x-endnote-refer
+  supertype: application/octet-stream
+application/x-endnote-style
+  supertype: application/octet-stream
+application/x-erdas-hfa
+  supertype: application/octet-stream
+application/x-esri-layer
+  supertype: application/x-tika-msoffice
+application/x-esri-spatially-enabled-db
+  supertype: application/x-sqlite3
+application/x-executable
+  supertype: application/x-elf
+application/x-extension-fcstd
+  supertype: application/zip
+application/x-fastcad
+  supertype: application/octet-stream
+application/x-fat-diskimage
+  supertype: application/octet-stream
+application/x-fbx
+  supertype: application/octet-stream
+application/x-fec
+  supertype: text/plain
+application/x-fictionbook+xml
+  supertype: application/xml
+application/x-fictionbook3
+  supertype: application/zip
+application/x-filemaker
+  supertype: application/octet-stream
+application/x-finale
+  supertype: application/octet-stream
+application/x-font-adobe-metric
+  supertype: application/octet-stream
+application/x-font-bdf
+  supertype: application/octet-stream
+application/x-font-dos
+  supertype: application/octet-stream
+application/x-font-framemaker
+  supertype: application/octet-stream
+application/x-font-ghostscript
+  supertype: application/octet-stream
+application/x-font-libgrx
+  supertype: application/octet-stream
+application/x-font-linux-psf
+  supertype: application/octet-stream
+application/x-font-otf
+  alias:     application/vnd.ms-opentype
+  supertype: application/octet-stream
+application/x-font-pcf
+  supertype: application/octet-stream
+application/x-font-printer-metric
+  supertype: application/octet-stream
+application/x-font-snf
+  supertype: application/octet-stream
+application/x-font-speedo
+  supertype: application/octet-stream
+application/x-font-sunos-news
+  supertype: application/octet-stream
+application/x-font-ttf
+  supertype: application/octet-stream
+application/x-font-type1
+  supertype: application/octet-stream
+application/x-font-vfont
+  supertype: application/octet-stream
+application/x-fossil-checkout
+  supertype: application/x-sqlite3
+application/x-fossil-global-conf
+  supertype: application/x-sqlite3
+application/x-fossil-repository
+  supertype: application/x-sqlite3
+application/x-foxmail
+  supertype: application/octet-stream
+application/x-fritzing-bundle
+  supertype: application/zip
+application/x-futuresplash
+  supertype: application/octet-stream
+application/x-garmin-gdb
+  supertype: application/octet-stream
+application/x-gbx
+  supertype: application/octet-stream
+application/x-gcov-data
+  supertype: application/octet-stream
+application/x-gcov-notes
+  supertype: application/octet-stream
+application/x-geopackage
+  supertype: application/x-sqlite3
+application/x-geopackage; version=1.1Or1.0
+  supertype: application/x-sqlite3
+application/x-gettext-translation
+  supertype: application/octet-stream
+application/x-git-pack
+  alias:     application/x-git
+  supertype: application/octet-stream
+application/x-glulx
+  supertype: application/octet-stream
+application/x-gnucash
+  supertype: application/octet-stream
+application/x-gnumeric
+  alias:     application/x-gnumeric-spreadsheet
+  supertype: application/octet-stream
+application/x-grib
+  supertype: application/octet-stream
+application/x-gtar
+  supertype: application/x-tar
+application/x-guitar-pro
+  supertype: application/octet-stream
+application/x-haihaisoft-drm
+  supertype: application/octet-stream
+application/x-hdf
+  supertype: application/octet-stream
+application/x-httpresponse
+  supertype: text/x-tika-text-based-message
+application/x-hwp
+  supertype: application/octet-stream
+application/x-hwp-v5
+  supertype: application/x-tika-msoffice
+application/x-ibooks+zip
+  supertype: application/epub+zip
+application/x-ichitaro
+  supertype: application/x-tika-msoffice
+application/x-idl-save-file
+  supertype: application/octet-stream
+application/x-imagedisk
+  supertype: application/octet-stream
+application/x-intel-aml
+  alias:     application/x-acpi-table
+  supertype: application/octet-stream
+application/x-internet-archive
+  supertype: application/octet-stream
+application/x-ipynb+json
+  supertype: application/json
+application/x-isatab
+  supertype: application/octet-stream
+application/x-isatab-assay
+  supertype: application/octet-stream
+application/x-isatab-investigation
+  supertype: application/octet-stream
+application/x-iso9660-image
+  supertype: application/octet-stream
+application/x-itunes-bplist
+  supertype: application/x-bplist
+application/x-itunes-ipa
+  supertype: application/zip
+application/x-java-jnilib
+  supertype: application/x-mach-o-universal
+application/x-java-jnlp-file
+  supertype: application/octet-stream
+application/x-java-keystore
+  supertype: application/octet-stream
+application/x-java-pack200
+  supertype: application/octet-stream
+application/x-jeol-jdf
+  supertype: application/octet-stream
+application/x-jigdo
+  supertype: application/octet-stream
+application/x-jw-cad
+  supertype: application/octet-stream
+application/x-kdelnk
+  supertype: application/octet-stream
+application/x-killustrator
+  supertype: application/octet-stream
+application/x-krita
+  supertype: application/zip
+application/x-latex
+  supertype: application/x-tex
+application/x-lego-lxf
+  supertype: application/zip
+application/x-lha
+  supertype: application/octet-stream
+application/x-lharc
+  supertype: application/octet-stream
+application/x-libreoffice-pack
+  supertype: application/octet-stream
+application/x-ligo-frame
+  supertype: application/octet-stream
+application/x-lrzip
+  supertype: application/octet-stream
+application/x-lua-bytecode
+  supertype: application/octet-stream
+application/x-lucene-index
+  supertype: application/octet-stream
+application/x-lz4
+  supertype: application/octet-stream
+application/x-lzip
+  supertype: application/octet-stream
+application/x-lzma
+  supertype: application/octet-stream
+application/x-lzx
+  supertype: application/octet-stream
+application/x-mach-o
+  supertype: application/octet-stream
+application/x-mach-o-bundle
+  supertype: application/octet-stream
+application/x-mach-o-core
+  supertype: application/octet-stream
+application/x-mach-o-dsym
+  supertype: application/octet-stream
+application/x-mach-o-dylib
+  supertype: application/octet-stream
+application/x-mach-o-dylib-stub
+  supertype: application/octet-stream
+application/x-mach-o-dylinker
+  supertype: application/octet-stream
+application/x-mach-o-executable
+  supertype: application/octet-stream
+application/x-mach-o-fvmlib
+  supertype: application/octet-stream
+application/x-mach-o-kext-bundle
+  supertype: application/octet-stream
+application/x-mach-o-object
+  supertype: application/octet-stream
+application/x-mach-o-preload
+  supertype: application/octet-stream
+application/x-mach-o-universal
+  supertype: application/octet-stream
+application/x-mame-chd
+  supertype: application/octet-stream
+application/x-matlab-data
+  alias:     application/matlab-mat
+  supertype: application/octet-stream
+application/x-matroska
+  supertype: application/octet-stream
+application/x-mbtiles
+  supertype: application/x-sqlite3
+application/x-memgraph
+  supertype: application/x-bplist
+application/x-mikrotik-npk
+  supertype: application/octet-stream
+application/x-mmm-digisonde
+  supertype: application/octet-stream
+application/x-mobipocket-ebook
+  supertype: application/octet-stream
+application/x-monotone-source-repo
+  supertype: application/x-sqlite3
+application/x-mozlz4
+  alias:     application/x-lz4+json
+  supertype: application/octet-stream
+application/x-mpq
+  supertype: application/octet-stream
+application/x-ms-application
+  supertype: application/octet-stream
+application/x-ms-asx
+  supertype: application/xml
+application/x-ms-compress-szdd
+  supertype: application/octet-stream
+application/x-ms-hlk-package
+  supertype: application/zip
+application/x-ms-installer
+  alias:     application/x-msi
+  alias:     application/x-windows-installer
+  supertype: application/x-tika-msoffice
+application/x-ms-nls
+  supertype: application/octet-stream
+application/x-ms-owner
+  supertype: application/octet-stream
+application/x-ms-reader
+  supertype: application/octet-stream
+application/x-ms-thumbs-db
+  supertype: application/x-tika-msoffice
+application/x-ms-wmd
+  supertype: application/octet-stream
+application/x-ms-wmz
+  supertype: application/gzip
+application/x-ms-xbap
+  supertype: application/octet-stream
+application/x-msaccess
+  supertype: application/octet-stream
+application/x-msbinder
+  supertype: application/octet-stream
+application/x-mscardfile
+  supertype: application/octet-stream
+application/x-msclip
+  supertype: application/octet-stream
+application/x-msdownload
+  supertype: application/octet-stream
+application/x-msdownload; format=pe
+  supertype: application/x-msdownload
+application/x-msdownload; format=pe-arm7
+  supertype: application/x-msdownload; format=pe
+application/x-msdownload; format=pe-armLE
+  supertype: application/x-msdownload; format=pe
+application/x-msdownload; format=pe-itanium
+  supertype: application/x-msdownload; format=pe
+application/x-msdownload; format=pe32
+  supertype: application/x-msdownload; format=pe
+application/x-msdownload; format=pe64
+  supertype: application/x-msdownload; format=pe
+application/x-msmediaview
+  supertype: application/octet-stream
+application/x-msmoney
+  supertype: application/octet-stream
+application/x-mspublisher
+  supertype: application/x-tika-msoffice
+application/x-msschedule
+  supertype: application/octet-stream
+application/x-msterminal
+  supertype: application/octet-stream
+application/x-mswrite
+  supertype: application/octet-stream
+application/x-musescore
+  supertype: application/zip
+application/x-mysql-db
+  supertype: application/octet-stream
+application/x-mysql-misam-compressed-index
+  supertype: application/x-mysql-db
+application/x-mysql-misam-data
+  supertype: application/x-mysql-db
+application/x-mysql-misam-index
+  supertype: application/x-mysql-db
+application/x-mysql-table-definition
+  supertype: application/x-mysql-db
+application/x-navi-animation
+  supertype: application/octet-stream
+application/x-navitel-map
+  supertype: application/octet-stream
+application/x-nesrom
+  supertype: application/octet-stream
+application/x-netcdf
+  supertype: application/octet-stream
+application/x-nexrad-level3
+  supertype: application/octet-stream
+application/x-nufx
+  supertype: application/octet-stream
+application/x-nupkg
+  supertype: application/zip
+application/x-nwc
+  supertype: application/octet-stream
+application/x-object
+  supertype: application/x-elf
+application/x-openoffice-registry-cache
+  supertype: application/octet-stream
+application/x-openscad
+  supertype: text/plain
+application/x-osm-pbf
+  supertype: application/octet-stream
+application/x-parquet
+  supertype: application/octet-stream
+application/x-pcp-archive
+  supertype: application/octet-stream
+application/x-pdfjs-bcmap
+  supertype: application/octet-stream
+application/x-pds
+  supertype: application/octet-stream
+application/x-pkcs12
+  supertype: application/octet-stream
+application/x-pkcs7-certificates
+  supertype: application/octet-stream
+application/x-pkcs7-certreqresp
+  supertype: application/octet-stream
+application/x-plist
+  supertype: application/xml
+application/x-powerbi
+  supertype: application/zip
+application/x-procreate
+  supertype: application/zip
+application/x-project
+  supertype: text/plain
+application/x-promethean-flipchart
+  supertype: application/octet-stream
+application/x-prt
+  supertype: application/octet-stream
+application/x-ps3-package
+  supertype: application/octet-stream
+application/x-ps3-theme
+  supertype: application/octet-stream
+application/x-python-bytecode
+  supertype: application/octet-stream
+application/x-python-pickle
+  supertype: application/octet-stream
+application/x-qemu-disk
+  supertype: application/octet-stream
+application/x-qt-translation
+  supertype: application/octet-stream
+application/x-quattro-pro
+  supertype: application/x-tika-msoffice
+application/x-quattro-pro; version=1+5
+  supertype: application/x-quattro-pro
+application/x-quattro-pro; version=1-4
+  supertype: application/x-quattro-pro
+application/x-quattro-pro; version=5
+  supertype: application/x-quattro-pro
+application/x-quattro-pro; version=6
+  supertype: application/x-quattro-pro
+application/x-rar-compressed
+  alias:     application/x-rar
+  supertype: application/octet-stream
+application/x-rar-compressed; version=4
+  supertype: application/x-rar-compressed
+application/x-rar-compressed; version=5
+  supertype: application/x-rar-compressed
+application/x-roxio-toast
+  supertype: application/x-iso9660-image
+application/x-rpm
+  supertype: application/octet-stream
+application/x-rpm-header
+  supertype: application/octet-stream
+application/x-sas
+  supertype: text/plain
+application/x-sas-access
+  supertype: application/octet-stream
+application/x-sas-audit
+  supertype: application/octet-stream
+application/x-sas-backup
+  supertype: application/octet-stream
+application/x-sas-catalog
+  supertype: application/octet-stream
+application/x-sas-data
+  supertype: application/octet-stream
+application/x-sas-data-index
+  supertype: application/octet-stream
+application/x-sas-data-v6
+  supertype: application/octet-stream
+application/x-sas-dmdb
+  supertype: application/octet-stream
+application/x-sas-fdb
+  supertype: application/octet-stream
+application/x-sas-itemstor
+  supertype: application/octet-stream
+application/x-sas-mddb
+  supertype: application/octet-stream
+application/x-sas-program-data
+  supertype: application/octet-stream
+application/x-sas-putility
+  supertype: application/octet-stream
+application/x-sas-transport
+  supertype: application/octet-stream
+application/x-sas-utility
+  supertype: application/octet-stream
+application/x-sas-view
+  supertype: application/octet-stream
+application/x-sas-xport
+  supertype: application/octet-stream
+application/x-sc
+  supertype: application/octet-stream
+application/x-scratch-project
+  supertype: application/zip
+application/x-selinux-policy-package
+  supertype: application/octet-stream
+application/x-sfdu
+  supertype: text/plain
+application/x-sh
+  supertype: text/plain
+application/x-shapefile
+  supertype: application/octet-stream
+application/x-shar
+  supertype: application/octet-stream
+application/x-sharedlib
+  supertype: application/x-elf
+application/x-shockwave-flash
+  supertype: application/octet-stream
+application/x-sibelius
+  supertype: application/octet-stream
+application/x-silverlight-app
+  supertype: application/octet-stream
+application/x-sketch
+  supertype: application/zip
+application/x-smarttech-notebook
+  supertype: application/zip
+application/x-snappy-framed
+  supertype: application/octet-stream
+application/x-source-bsp
+  supertype: application/octet-stream
+application/x-spectrum-rzx
+  supertype: application/octet-stream
+application/x-spectrum-tzx
+  supertype: application/octet-stream
+application/x-spss-sav
+  supertype: application/octet-stream
+application/x-sqlite3
+  supertype: application/octet-stream
+application/x-staroffice-template
+  supertype: application/x-tika-staroffice
+application/x-stata-do
+  supertype: application/octet-stream
+application/x-stata-dta
+  supertype: application/octet-stream
+application/x-stata-dta; version=10
+  supertype: application/x-stata-dta
+application/x-stata-dta; version=12
+  supertype: application/x-stata-dta
+application/x-stata-dta; version=13
+  supertype: application/x-stata-dta
+application/x-stata-dta; version=14
+  supertype: application/x-stata-dta
+application/x-stata-dta; version=8
+  supertype: application/x-stata-dta
+application/x-stuffit
+  supertype: application/octet-stream
+application/x-stuffitx
+  supertype: application/octet-stream
+application/x-subrip
+  supertype: text/plain
+application/x-sv4cpio
+  supertype: application/octet-stream
+application/x-sv4crc
+  supertype: application/octet-stream
+application/x-tar
+  supertype: application/octet-stream
+application/x-tex
+  alias:     text/x-tex
+  supertype: text/plain
+application/x-tex-tfm
+  supertype: application/octet-stream
+application/x-tex-virtual-font
+  supertype: application/octet-stream
+application/x-texinfo
+  alias:     text/x-texinfo
+  supertype: text/plain
+application/x-texnicard
+  supertype: application/x-sqlite3
+application/x-tika-iworks-protected
+  supertype: application/vnd.apple.iwork
+application/x-tika-java-enterprise-archive
+  supertype: application/java-archive
+application/x-tika-java-web-archive
+  supertype: application/java-archive
+application/x-tika-msoffice
+  supertype: application/octet-stream
+application/x-tika-msoffice-embedded
+  supertype: application/x-tika-msoffice
+application/x-tika-msoffice-embedded; format=comp_obj
+  supertype: application/x-tika-msoffice-embedded
+application/x-tika-msoffice-embedded; format=ole10_native
+  supertype: application/x-tika-msoffice-embedded
+application/x-tika-msworks-spreadsheet
+  supertype: application/vnd.ms-excel
+application/x-tika-old-excel
+  supertype: application/octet-stream
+application/x-tika-ooxml
+  supertype: application/zip
+application/x-tika-ooxml-protected
+  supertype: application/x-tika-msoffice
+application/x-tika-staroffice
+  supertype: application/x-tika-msoffice
+application/x-tika-unix-dump
+  supertype: application/octet-stream
+application/x-tika-visio-ooxml
+  supertype: application/x-tika-ooxml
+application/x-tmx
+  supertype: application/xml
+application/x-touhou
+  supertype: application/octet-stream
+application/x-trainz-cdp
+  supertype: application/octet-stream
+application/x-ubi-image
+  supertype: application/octet-stream
+application/x-uboot-image
+  supertype: application/octet-stream
+application/x-uc2-compressed
+  supertype: application/octet-stream
+application/x-ucsc-2bit
+  supertype: application/octet-stream
+application/x-unreal-uz
+  supertype: application/octet-stream
+application/x-ustar
+  supertype: application/octet-stream
+application/x-vcdiff
+  supertype: application/octet-stream
+application/x-vhd
+  supertype: application/octet-stream
+application/x-vmdk
+  supertype: application/octet-stream
+application/x-vnd.corel.draw.document+zip
+  supertype: application/zip
+application/x-vnd.datapackage+gz
+  supertype: application/gzip
+application/x-vnd.datapackage+json
+  supertype: application/json
+application/x-vnd.datapackage+zip
+  supertype: application/zip
+application/x-vst-preset
+  supertype: application/octet-stream
+application/x-wacz
+  supertype: application/x-vnd.datapackage+zip
+application/x-wais-source
+  supertype: application/octet-stream
+application/x-warcraft3-map
+  supertype: application/x-mpq
+application/x-warcraft3-replay
+  supertype: application/octet-stream
+application/x-webarchive
+  supertype: application/x-bplist
+application/x-wfdb-annotation
+  supertype: application/octet-stream
+application/x-windows-kernel-dump
+  alias:     application/x-ms-dmp
+  supertype: application/octet-stream
+application/x-x509-cert
+  alias:     application/x-x509-ca-cert
+  alias:     application/x-x509-user-cert
+  supertype: application/octet-stream
+application/x-x509-cert; format=der
+  supertype: application/x-x509-cert
+application/x-x509-cert; format=pem
+  supertype: application/x-x509-cert
+application/x-x509-dsa-parameters
+  supertype: application/octet-stream
+application/x-x509-ec-parameters
+  supertype: application/octet-stream
+application/x-x509-key
+  supertype: application/octet-stream
+application/x-x509-key; format=der
+  supertype: application/x-x509-key
+application/x-x509-key; format=pem
+  supertype: application/x-x509-key
+application/x-xdelta
+  supertype: application/octet-stream
+application/x-xfig
+  supertype: application/octet-stream
+application/x-xliff+xml
+  supertype: application/xml
+application/x-xliff+zip
+  supertype: application/zip
+application/x-xmind
+  supertype: application/zip
+application/x-xpinstall
+  supertype: application/zip
+application/x-xz
+  supertype: application/octet-stream
+application/x-zim
+  supertype: application/octet-stream
+application/x-zoo
+  supertype: application/octet-stream
+application/x-zsync
+  supertype: application/octet-stream
+application/x400-bp
+  supertype: application/octet-stream
+application/xcap-att+xml
+  supertype: application/xml
+application/xcap-caps+xml
+  supertype: application/xml
+application/xcap-el+xml
+  supertype: application/xml
+application/xcap-error+xml
+  supertype: application/xml
+application/xcap-ns+xml
+  supertype: application/xml
+application/xcon-conference-info+xml
+  supertype: application/xml
+application/xcon-conference-info-diff+xml
+  supertype: application/xml
+application/xenc+xml
+  supertype: application/xml
+application/xhtml+xml
+  supertype: application/xml
+application/xhtml-voice+xml
+  supertype: application/xml
+application/xml
+  alias:     application/x-xml
+  alias:     text/xml
+  supertype: text/plain
+application/xml-dtd
+  alias:     text/x-dtd
+  supertype: text/plain
+application/xml-external-parsed-entity
+  alias:     text/xml-external-parsed-entity
+  supertype: application/octet-stream
+application/xmpp+xml
+  supertype: application/xml
+application/xop+xml
+  supertype: application/xml
+application/xquery
+  supertype: text/plain
+application/xslfo+xml
+  supertype: application/xml
+application/xslt+xml
+  alias:     text/xsl
+  supertype: application/xml
+application/xspf+xml
+  supertype: application/xml
+application/xv+xml
+  supertype: application/xml
+application/zip
+  alias:     application/x-zip-compressed
+  supertype: application/octet-stream
+application/zlib
+  alias:     application/x-deflate
+  supertype: application/octet-stream
+application/zstd
+  supertype: application/octet-stream
+audio/32kadpcm
+  supertype: application/octet-stream
+audio/3gpp
+  supertype: application/octet-stream
+audio/3gpp2
+  supertype: application/octet-stream
+audio/ac3
+  supertype: application/octet-stream
+audio/adpcm
+  supertype: application/octet-stream
+audio/amr
+  supertype: application/octet-stream
+audio/amr-wb
+  supertype: audio/amr
+audio/amr-wb+
+  supertype: audio/amr
+audio/asc
+  supertype: application/octet-stream
+audio/basic
+  supertype: application/octet-stream
+audio/bv16
+  supertype: application/octet-stream
+audio/bv32
+  supertype: application/octet-stream
+audio/clearmode
+  supertype: application/octet-stream
+audio/cn
+  supertype: application/octet-stream
+audio/dat12
+  supertype: application/octet-stream
+audio/dls
+  supertype: application/octet-stream
+audio/dsr-es201108
+  supertype: application/octet-stream
+audio/dsr-es202050
+  supertype: application/octet-stream
+audio/dsr-es202211
+  supertype: application/octet-stream
+audio/dsr-es202212
+  supertype: application/octet-stream
+audio/dvi4
+  supertype: application/octet-stream
+audio/eac3
+  supertype: audio/ac3
+audio/evrc
+  supertype: application/octet-stream
+audio/evrc-qcp
+  supertype: application/octet-stream
+audio/evrc0
+  supertype: application/octet-stream
+audio/evrc1
+  supertype: application/octet-stream
+audio/evrcb
+  supertype: application/octet-stream
+audio/evrcb0
+  supertype: application/octet-stream
+audio/evrcb1
+  supertype: application/octet-stream
+audio/evrcwb
+  supertype: application/octet-stream
+audio/evrcwb0
+  supertype: application/octet-stream
+audio/evrcwb1
+  supertype: application/octet-stream
+audio/example
+  supertype: application/octet-stream
+audio/g719
+  supertype: application/octet-stream
+audio/g722
+  supertype: application/octet-stream
+audio/g7221
+  supertype: application/octet-stream
+audio/g723
+  supertype: application/octet-stream
+audio/g726-16
+  supertype: application/octet-stream
+audio/g726-24
+  supertype: application/octet-stream
+audio/g726-32
+  supertype: application/octet-stream
+audio/g726-40
+  supertype: application/octet-stream
+audio/g728
+  supertype: application/octet-stream
+audio/g729
+  supertype: application/octet-stream
+audio/g7291
+  supertype: application/octet-stream
+audio/g729d
+  supertype: application/octet-stream
+audio/g729e
+  supertype: application/octet-stream
+audio/gsm
+  supertype: application/octet-stream
+audio/gsm-efr
+  supertype: application/octet-stream
+audio/ilbc
+  supertype: application/octet-stream
+audio/l16
+  supertype: application/octet-stream
+audio/l20
+  supertype: application/octet-stream
+audio/l24
+  supertype: application/octet-stream
+audio/l8
+  supertype: application/octet-stream
+audio/lpc
+  supertype: application/octet-stream
+audio/midi
+  supertype: application/octet-stream
+audio/mobile-xmf
+  supertype: application/octet-stream
+audio/mp4
+  alias:     audio/x-m4a
+  alias:     audio/x-mp4a
+  supertype: video/mp4
+audio/mp4a-latm
+  supertype: application/octet-stream
+audio/mpa
+  supertype: application/octet-stream
+audio/mpa-robust
+  supertype: application/octet-stream
+audio/mpeg
+  alias:     audio/x-mpeg
+  supertype: application/octet-stream
+audio/mpeg4-generic
+  supertype: application/octet-stream
+audio/ogg
+  supertype: application/ogg
+audio/opus
+  supertype: audio/ogg
+audio/parityfec
+  supertype: application/octet-stream
+audio/pcma
+  supertype: application/octet-stream
+audio/pcma-wb
+  supertype: application/octet-stream
+audio/pcmu
+  supertype: application/octet-stream
+audio/pcmu-wb
+  supertype: application/octet-stream
+audio/prs.sid
+  supertype: application/octet-stream
+audio/qcelp
+  supertype: application/octet-stream
+audio/red
+  supertype: application/octet-stream
+audio/rtp-enc-aescm128
+  supertype: application/octet-stream
+audio/rtp-midi
+  supertype: application/octet-stream
+audio/rtx
+  supertype: application/octet-stream
+audio/smv
+  supertype: application/octet-stream
+audio/smv-qcp
+  supertype: application/octet-stream
+audio/smv0
+  supertype: application/octet-stream
+audio/sp-midi
+  supertype: application/octet-stream
+audio/speex
+  alias:     application/x-speex
+  supertype: audio/ogg
+audio/t140c
+  supertype: application/octet-stream
+audio/t38
+  supertype: application/octet-stream
+audio/telephone-event
+  supertype: application/octet-stream
+audio/tone
+  supertype: application/octet-stream
+audio/ulpfec
+  supertype: application/octet-stream
+audio/vdvi
+  supertype: application/octet-stream
+audio/vmr-wb
+  supertype: application/octet-stream
+audio/vnd.3gpp.iufp
+  supertype: application/octet-stream
+audio/vnd.4sb
+  supertype: application/octet-stream
+audio/vnd.adobe.soundbooth
+  supertype: application/octet-stream
+audio/vnd.audiokoz
+  supertype: application/octet-stream
+audio/vnd.celp
+  supertype: application/octet-stream
+audio/vnd.cisco.nse
+  supertype: application/octet-stream
+audio/vnd.cmles.radio-events
+  supertype: application/octet-stream
+audio/vnd.cns.anp1
+  supertype: application/octet-stream
+audio/vnd.cns.inf1
+  supertype: application/octet-stream
+audio/vnd.digital-winds
+  supertype: application/octet-stream
+audio/vnd.dlna.adts
+  supertype: application/octet-stream
+audio/vnd.dolby.heaac.1
+  supertype: application/octet-stream
+audio/vnd.dolby.heaac.2
+  supertype: application/octet-stream
+audio/vnd.dolby.mlp
+  supertype: application/octet-stream
+audio/vnd.dolby.mps
+  supertype: application/octet-stream
+audio/vnd.dolby.pl2
+  supertype: application/octet-stream
+audio/vnd.dolby.pl2x
+  supertype: application/octet-stream
+audio/vnd.dolby.pl2z
+  supertype: application/octet-stream
+audio/vnd.dts
+  supertype: application/octet-stream
+audio/vnd.dts.hd
+  supertype: application/octet-stream
+audio/vnd.everad.plj
+  supertype: application/octet-stream
+audio/vnd.hns.audio
+  supertype: application/octet-stream
+audio/vnd.lucent.voice
+  supertype: application/octet-stream
+audio/vnd.ms-playready.media.pya
+  supertype: application/octet-stream
+audio/vnd.nokia.mobile-xmf
+  supertype: application/octet-stream
+audio/vnd.nortel.vbk
+  supertype: application/octet-stream
+audio/vnd.nuera.ecelp4800
+  supertype: application/octet-stream
+audio/vnd.nuera.ecelp7470
+  supertype: application/octet-stream
+audio/vnd.nuera.ecelp9600
+  supertype: application/octet-stream
+audio/vnd.octel.sbc
+  supertype: application/octet-stream
+audio/vnd.qcelp
+  supertype: application/octet-stream
+audio/vnd.rhetorex.32kadpcm
+  supertype: application/octet-stream
+audio/vnd.sealedmedia.softseal.mpeg
+  supertype: application/octet-stream
+audio/vnd.vmx.cvsd
+  supertype: application/octet-stream
+audio/vnd.wave
+  alias:     audio/wav
+  alias:     audio/wave
+  alias:     audio/x-wav
+  supertype: application/octet-stream
+audio/vorbis
+  alias:     application/x-ogg
+  supertype: audio/ogg
+audio/vorbis-config
+  supertype: application/octet-stream
+audio/x-aac
+  alias:     audio/aac
+  supertype: application/octet-stream
+audio/x-adpcm
+  supertype: application/octet-stream
+audio/x-aiff
+  alias:     audio/aiff
+  supertype: application/octet-stream
+audio/x-ape
+  supertype: application/octet-stream
+audio/x-caf
+  supertype: application/octet-stream
+audio/x-dec-adpcm
+  supertype: application/octet-stream
+audio/x-dec-basic
+  supertype: application/octet-stream
+audio/x-flac
+  alias:     audio/flac
+  supertype: application/octet-stream
+audio/x-matroska
+  supertype: application/x-matroska
+audio/x-mfi
+  supertype: application/octet-stream
+audio/x-mod
+  supertype: application/octet-stream
+audio/x-mpegurl
+  supertype: application/octet-stream
+audio/x-ms-wax
+  supertype: application/octet-stream
+audio/x-ms-wma
+  supertype: video/x-ms-asf
+audio/x-oggflac
+  alias:     audio/x-ogg-flac
+  supertype: audio/ogg
+audio/x-oggpcm
+  alias:     audio/x-ogg-pcm
+  supertype: audio/ogg
+audio/x-pn-realaudio
+  alias:     audio/x-realaudio
+  supertype: application/octet-stream
+audio/x-pn-realaudio-plugin
+  supertype: application/octet-stream
+audio/x-psf
+  supertype: application/octet-stream
+audio/x-rex2
+  supertype: application/octet-stream
+audio/x-s3m
+  supertype: application/octet-stream
+audio/x-sap
+  supertype: application/octet-stream
+audio/x-soundfont
+  alias:     audio/x-sfbk
+  supertype: application/octet-stream
+audio/x-ym
+  supertype: application/octet-stream
+chemical/x-cdx
+  supertype: application/octet-stream
+chemical/x-cif
+  supertype: application/octet-stream
+chemical/x-cmdf
+  supertype: application/octet-stream
+chemical/x-cml
+  supertype: application/octet-stream
+chemical/x-csml
+  supertype: application/octet-stream
+chemical/x-pdb
+  supertype: application/octet-stream
+chemical/x-xyz
+  supertype: application/octet-stream
+font/woff
+  alias:     application/font-woff
+  alias:     application/x-font-woff
+  supertype: application/octet-stream
+font/woff2
+  alias:     application/font-woff2
+  supertype: application/octet-stream
+image/aces
+  supertype: application/octet-stream
+image/avif
+  supertype: application/octet-stream
+image/bmp
+  alias:     image/x-bmp
+  alias:     image/x-ms-bmp
+  supertype: application/octet-stream
+image/bmp; format=compressed
+  supertype: image/bmp
+image/cgm
+  supertype: application/octet-stream
+image/emf
+  alias:     application/x-emf
+  alias:     image/x-emf
+  supertype: application/octet-stream
+image/example
+  supertype: application/octet-stream
+image/fits
+  supertype: application/fits
+image/g3fax
+  supertype: application/octet-stream
+image/gif
+  supertype: application/octet-stream
+image/heic
+  alias:     image/hevc
+  supertype: image/heif
+image/heic-sequence
+  alias:     image/hevc-sequence
+  supertype: image/heif-sequence
+image/heif
+  supertype: video/quicktime
+image/heif-sequence
+  supertype: video/quicktime
+image/icns
+  supertype: application/octet-stream
+image/ief
+  supertype: application/octet-stream
+image/jp2
+  supertype: image/x-jp2-container
+image/jpeg
+  supertype: application/octet-stream
+image/jpm
+  alias:     video/jpm
+  supertype: image/x-jp2-container
+image/jpx
+  supertype: image/x-jp2-container
+image/jxl
+  supertype: application/octet-stream
+image/jxr
+  supertype: application/octet-stream
+image/naplps
+  supertype: application/octet-stream
+image/nitf
+  alias:     image/ntf
+  supertype: application/octet-stream
+image/openraster
+  supertype: application/zip
+image/png
+  supertype: application/octet-stream
+image/prs.btif
+  supertype: application/octet-stream
+image/prs.pti
+  supertype: application/octet-stream
+image/svg+xml
+  supertype: application/xml
+image/t38
+  supertype: application/octet-stream
+image/tiff
+  supertype: application/octet-stream
+image/tiff-fx
+  supertype: application/octet-stream
+image/vnd.adobe.photoshop
+  alias:     application/photoshop
+  alias:     image/x-psd
+  supertype: application/octet-stream
+image/vnd.adobe.premiere
+  supertype: application/xml
+image/vnd.cns.inf2
+  supertype: application/octet-stream
+image/vnd.dgn
+  supertype: application/octet-stream
+image/vnd.dgn; version=7
+  supertype: image/vnd.dgn
+image/vnd.dgn; version=8
+  alias:     image/vnd.dgn; ver=8
+  supertype: application/x-tika-msoffice
+image/vnd.djvu
+  supertype: application/octet-stream
+image/vnd.dwg
+  alias:     application/acad
+  alias:     application/autocad_dwg
+  alias:     application/dwg
+  alias:     application/x-acad
+  alias:     application/x-autocad
+  alias:     application/x-dwg
+  alias:     drawing/dwg
+  alias:     image/x-dwg
+  supertype: application/octet-stream
+image/vnd.dxb
+  supertype: application/octet-stream
+image/vnd.dxf
+  supertype: application/octet-stream
+image/vnd.dxf; format=ascii
+  supertype: image/vnd.dxf
+image/vnd.dxf; format=binary
+  supertype: image/vnd.dxf
+image/vnd.fastbidsheet
+  supertype: application/octet-stream
+image/vnd.fpx
+  supertype: application/octet-stream
+image/vnd.fst
+  supertype: application/octet-stream
+image/vnd.fujixerox.edmics-mmr
+  supertype: application/octet-stream
+image/vnd.fujixerox.edmics-rlc
+  supertype: application/octet-stream
+image/vnd.globalgraphics.pgb
+  supertype: application/octet-stream
+image/vnd.microsoft.icon
+  alias:     image/x-icon
+  supertype: application/octet-stream
+image/vnd.mix
+  supertype: application/octet-stream
+image/vnd.ms-dds
+  alias:     image/x-dds
+  supertype: application/octet-stream
+image/vnd.ms-modi
+  supertype: application/octet-stream
+image/vnd.net-fpx
+  supertype: application/octet-stream
+image/vnd.radiance
+  supertype: application/octet-stream
+image/vnd.sealed.png
+  supertype: application/octet-stream
+image/vnd.sealedmedia.softseal.gif
+  supertype: application/octet-stream
+image/vnd.sealedmedia.softseal.jpg
+  supertype: application/octet-stream
+image/vnd.svf
+  supertype: application/octet-stream
+image/vnd.wap.wbmp
+  supertype: application/octet-stream
+image/vnd.xiff
+  supertype: application/octet-stream
+image/vnd.zbrush.dcx
+  alias:     image/x-dcx
+  supertype: application/octet-stream
+image/vnd.zbrush.pcx
+  alias:     image/x-pc-paintbrush
+  alias:     image/x-pcx
+  supertype: application/octet-stream
+image/webp
+  supertype: application/octet-stream
+image/wmf
+  alias:     application/x-msmetafile
+  alias:     image/x-wmf
+  supertype: application/octet-stream
+image/x-3ds
+  supertype: application/octet-stream
+image/x-bpg
+  supertype: application/octet-stream
+image/x-canon-cr2
+  supertype: image/tiff
+image/x-canon-cr3
+  supertype: video/quicktime
+image/x-cmu-raster
+  supertype: application/octet-stream
+image/x-cmx
+  supertype: application/octet-stream
+image/x-dpx
+  supertype: application/octet-stream
+image/x-emf-compressed
+  alias:     application/x-ms-emz
+  supertype: application/gzip
+image/x-freehand
+  supertype: application/octet-stream
+image/x-jbig2
+  alias:     image/x-jb2
+  supertype: application/octet-stream
+image/x-jp2-codestream
+  supertype: application/octet-stream
+image/x-jp2-container
+  supertype: application/octet-stream
+image/x-niff
+  supertype: application/octet-stream
+image/x-os2-graphics; charset=binary
+  supertype: image/x-os2-graphics
+image/x-paintshoppro
+  supertype: application/octet-stream
+image/x-pict
+  supertype: application/octet-stream
+image/x-portable-anymap
+  supertype: application/octet-stream
+image/x-portable-arbitrarymap
+  supertype: image/x-portable-anymap
+image/x-portable-bitmap
+  supertype: image/x-portable-anymap
+image/x-portable-graymap
+  supertype: image/x-portable-anymap
+image/x-portable-pixmap
+  supertype: image/x-portable-anymap
+image/x-quake-sprite
+  supertype: application/octet-stream
+image/x-raw-adobe
+  supertype: image/tiff
+image/x-raw-canon
+  supertype: application/octet-stream
+image/x-raw-casio
+  supertype: application/octet-stream
+image/x-raw-epson
+  supertype: image/tiff
+image/x-raw-fuji
+  supertype: application/octet-stream
+image/x-raw-hasselblad
+  supertype: application/octet-stream
+image/x-raw-imacon
+  supertype: application/octet-stream
+image/x-raw-kodak
+  supertype: image/tiff
+image/x-raw-leaf
+  supertype: image/tiff
+image/x-raw-logitech
+  supertype: application/octet-stream
+image/x-raw-mamiya
+  supertype: application/octet-stream
+image/x-raw-minolta
+  supertype: application/octet-stream
+image/x-raw-nikon
+  supertype: image/tiff
+image/x-raw-olympus
+  supertype: application/octet-stream
+image/x-raw-panasonic
+  supertype: application/octet-stream
+image/x-raw-pentax
+  supertype: image/tiff
+image/x-raw-phaseone
+  supertype: application/octet-stream
+image/x-raw-rawzor
+  supertype: application/octet-stream
+image/x-raw-red
+  supertype: application/octet-stream
+image/x-raw-samsung
+  supertype: image/tiff
+image/x-raw-sigma
+  supertype: application/octet-stream
+image/x-raw-sony
+  supertype: image/tiff
+image/x-rgb
+  supertype: application/octet-stream
+image/x-svm
+  supertype: application/octet-stream
+image/x-tga
+  alias:     image/x-targa
+  supertype: application/octet-stream
+image/x-win-bitmap
+  supertype: application/octet-stream
+image/x-xbitmap
+  supertype: text/x-c
+image/x-xcf
+  alias:     image/xcf
+  supertype: application/octet-stream
+image/x-xpixmap
+  supertype: application/octet-stream
+image/x-xwindowdump
+  supertype: application/octet-stream
+message/cpim
+  supertype: application/octet-stream
+message/delivery-status
+  supertype: application/octet-stream
+message/disposition-notification
+  supertype: application/octet-stream
+message/example
+  supertype: application/octet-stream
+message/external-body
+  supertype: application/octet-stream
+message/global
+  supertype: application/octet-stream
+message/global-delivery-status
+  supertype: application/octet-stream
+message/global-disposition-notification
+  supertype: application/octet-stream
+message/global-headers
+  supertype: application/octet-stream
+message/http
+  supertype: application/octet-stream
+message/imdn+xml
+  supertype: application/xml
+message/news
+  supertype: text/x-tika-text-based-message
+message/partial
+  supertype: application/octet-stream
+message/rfc822
+  supertype: text/x-tika-text-based-message
+message/s-http
+  supertype: application/octet-stream
+message/sip
+  supertype: application/octet-stream
+message/sipfrag
+  supertype: application/octet-stream
+message/tracking-status
+  supertype: application/octet-stream
+message/vnd.si.simp
+  supertype: application/octet-stream
+message/x-emlx
+  supertype: text/x-tika-text-based-message
+model/3mf
+  alias:     application/vnd.ms-package.3dmanufacturing-3dmodel+xml
+  supertype: application/zip
+model/e57
+  supertype: application/octet-stream
+model/example
+  supertype: application/octet-stream
+model/gltf-binary
+  supertype: application/octet-stream
+model/iges
+  supertype: application/octet-stream
+model/mesh
+  supertype: application/octet-stream
+model/vnd.dwf
+  alias:     drawing/x-dwf
+  supertype: application/octet-stream
+model/vnd.dwf; version=2
+  supertype: model/vnd.dwf
+model/vnd.dwf; version=5
+  supertype: model/vnd.dwf
+model/vnd.dwf; version=6
+  supertype: model/vnd.dwf
+model/vnd.dwfx+xps
+  supertype: application/x-tika-ooxml
+model/vnd.flatland.3dml
+  supertype: application/octet-stream
+model/vnd.gdl
+  supertype: application/octet-stream
+model/vnd.gs-gdl
+  supertype: application/octet-stream
+model/vnd.gs.gdl
+  supertype: application/octet-stream
+model/vnd.gtw
+  supertype: application/octet-stream
+model/vnd.moml+xml
+  supertype: application/xml
+model/vnd.mts
+  supertype: application/octet-stream
+model/vnd.parasolid.transmit.binary
+  supertype: application/octet-stream
+model/vnd.parasolid.transmit.text
+  supertype: application/octet-stream
+model/vnd.usdz+zip
+  supertype: application/zip
+model/vnd.vtu
+  supertype: application/octet-stream
+model/vrml
+  supertype: application/octet-stream
+model/x.stl-ascii
+  supertype: application/octet-stream
+model/x.stl-binary
+  supertype: application/octet-stream
+multipart/alternative
+  supertype: application/octet-stream
+multipart/appledouble
+  supertype: application/octet-stream
+multipart/byteranges
+  supertype: application/octet-stream
+multipart/digest
+  supertype: application/octet-stream
+multipart/encrypted
+  supertype: application/octet-stream
+multipart/example
+  supertype: application/octet-stream
+multipart/form-data
+  supertype: application/octet-stream
+multipart/header-set
+  supertype: application/octet-stream
+multipart/mixed
+  supertype: application/octet-stream
+multipart/parallel
+  supertype: application/octet-stream
+multipart/related
+  alias:     application/x-mimearchive
+  alias:     message/rfc2557
+  supertype: message/rfc822
+multipart/report
+  supertype: application/octet-stream
+multipart/signed
+  supertype: application/octet-stream
+multipart/voice-message
+  supertype: application/octet-stream
+text/asp
+  supertype: text/plain
+text/aspdotnet
+  supertype: text/plain
+text/calendar
+  supertype: text/plain
+text/css
+  supertype: text/plain
+text/csv
+  supertype: text/plain
+text/directory
+  supertype: text/plain
+text/dns
+  supertype: text/plain
+text/ecmascript
+  supertype: text/plain
+text/enriched
+  supertype: text/plain
+text/example
+  supertype: text/plain
+text/html
+  supertype: text/plain
+text/iso19139+xml
+  supertype: application/xml
+text/javascript
+  alias:     application/javascript
+  alias:     application/x-javascript
+  supertype: text/plain
+text/markdown
+  alias:     text/x-markdown
+  alias:     text/x-web-markdown
+  supertype: text/plain
+text/parityfec
+  supertype: text/plain
+text/plain
+  supertype: application/octet-stream
+text/prs.fallenstein.rst
+  supertype: text/plain
+text/prs.lines.tag
+  supertype: text/plain
+text/red
+  supertype: text/plain
+text/rfc822-headers
+  supertype: text/plain
+text/richtext
+  supertype: text/plain
+text/rtp-enc-aescm128
+  supertype: text/plain
+text/rtx
+  supertype: text/plain
+text/sgml
+  supertype: text/plain
+text/t140
+  supertype: text/plain
+text/tab-separated-values
+  supertype: text/plain
+text/troff
+  alias:     application/x-troff
+  alias:     application/x-troff-man
+  alias:     application/x-troff-me
+  alias:     application/x-troff-ms
+  supertype: text/plain
+text/ulpfec
+  supertype: text/plain
+text/uri-list
+  supertype: text/plain
+text/vnd.abc
+  supertype: text/plain
+text/vnd.curl
+  supertype: text/plain
+text/vnd.curl.dcurl
+  supertype: text/plain
+text/vnd.curl.mcurl
+  supertype: text/plain
+text/vnd.curl.scurl
+  supertype: text/plain
+text/vnd.dmclientscript
+  supertype: text/plain
+text/vnd.esmertec.theme-descriptor
+  supertype: text/plain
+text/vnd.fly
+  supertype: text/plain
+text/vnd.fmi.flexstor
+  supertype: text/plain
+text/vnd.graphviz
+  supertype: text/plain
+text/vnd.in3d.3dml
+  supertype: text/plain
+text/vnd.in3d.spot
+  supertype: text/plain
+text/vnd.iptc.anpa
+  supertype: text/plain
+text/vnd.iptc.newsml
+  supertype: text/plain
+text/vnd.iptc.nitf
+  supertype: text/plain
+text/vnd.latex-z
+  supertype: text/plain
+text/vnd.motorola.reflex
+  supertype: text/plain
+text/vnd.ms-mediapackage
+  supertype: text/plain
+text/vnd.net2phone.commcenter.command
+  supertype: text/plain
+text/vnd.si.uricatalogue
+  supertype: text/plain
+text/vnd.sun.j2me.app-descriptor
+  supertype: text/plain
+text/vnd.trolltech.linguist
+  supertype: text/plain
+text/vnd.wap.si
+  supertype: text/plain
+text/vnd.wap.sl
+  supertype: text/plain
+text/vnd.wap.wml
+  supertype: text/plain
+text/vnd.wap.wmlscript
+  supertype: text/plain
+text/vtt
+  supertype: text/plain
+text/x-actionscript
+  supertype: text/plain
+text/x-ada
+  supertype: text/plain
+text/x-applescript
+  supertype: text/plain
+text/x-asciidoc
+  supertype: text/plain
+text/x-aspectj
+  supertype: text/plain
+text/x-assembly
+  alias:     text/x-asm
+  supertype: text/plain
+text/x-awk
+  supertype: text/plain
+text/x-basic
+  supertype: text/plain
+text/x-c++hdr
+  supertype: text/plain
+text/x-c++src
+  supertype: text/plain
+text/x-cgi
+  supertype: text/plain
+text/x-chdr
+  supertype: text/plain
+text/x-clojure
+  supertype: text/plain
+text/x-cobol
+  supertype: text/plain
+text/x-coffeescript
+  supertype: text/plain
+text/x-coldfusion
+  supertype: text/plain
+text/x-common-lisp
+  supertype: text/plain
+text/x-config
+  supertype: text/plain
+text/x-csharp
+  supertype: text/plain
+text/x-csrc
+  alias:     text/x-c
+  supertype: text/plain
+text/x-d
+  supertype: text/plain
+text/x-diff
+  supertype: text/plain
+text/x-eiffel
+  supertype: text/plain
+text/x-emacs-lisp
+  supertype: text/plain
+text/x-erlang
+  supertype: text/plain
+text/x-expect
+  supertype: text/plain
+text/x-forth
+  supertype: text/plain
+text/x-fortran
+  supertype: text/plain
+text/x-go
+  supertype: text/plain
+text/x-groovy
+  supertype: text/plain
+text/x-haml
+  supertype: text/plain
+text/x-haskell
+  supertype: text/plain
+text/x-haxe
+  supertype: text/plain
+text/x-idl
+  supertype: text/plain
+text/x-ini
+  supertype: text/plain
+text/x-java-properties
+  alias:     text/properties
+  alias:     text/x-properties
+  supertype: text/plain
+text/x-java-source
+  alias:     text/x-java
+  supertype: text/plain
+text/x-jsp
+  alias:     application/x-httpd-jsp
+  supertype: text/plain
+text/x-less
+  supertype: text/plain
+text/x-lex
+  supertype: text/plain
+text/x-log
+  supertype: text/plain
+text/x-lua
+  supertype: text/plain
+text/x-makefile
+  supertype: text/plain
+text/x-matlab
+  supertype: text/plain
+text/x-ml
+  supertype: text/plain
+text/x-modula
+  supertype: text/plain
+text/x-objcsrc
+  supertype: text/plain
+text/x-ocaml
+  supertype: text/plain
+text/x-pascal
+  supertype: text/plain
+text/x-perl
+  supertype: text/plain
+text/x-php
+  supertype: text/plain
+text/x-prolog
+  supertype: text/plain
+text/x-python
+  supertype: text/plain
+text/x-rexx
+  supertype: text/plain
+text/x-robots
+  supertype: text/plain
+text/x-rsrc
+  supertype: text/plain
+text/x-rst
+  supertype: text/plain
+text/x-ruby
+  supertype: text/plain
+text/x-rust
+  supertype: text/plain
+text/x-scala
+  supertype: text/plain
+text/x-scheme
+  supertype: text/plain
+text/x-sed
+  supertype: text/plain
+text/x-setext
+  supertype: text/plain
+text/x-sql
+  supertype: text/plain
+text/x-stsrc
+  supertype: text/plain
+text/x-tcl
+  alias:     application/x-tcl
+  supertype: text/plain
+text/x-tika-text-based-message
+  supertype: text/plain
+text/x-uuencode
+  supertype: text/plain
+text/x-vbasic
+  supertype: text/x-basic
+text/x-vbdotnet
+  supertype: text/x-vbasic
+text/x-vbscript
+  supertype: text/x-vbasic
+text/x-vcalendar
+  supertype: text/plain
+text/x-vcard
+  supertype: text/plain
+text/x-verilog
+  supertype: text/plain
+text/x-vhdl
+  supertype: text/plain
+text/x-yacc
+  supertype: text/plain
+text/x-yaml
+  alias:     application/x-yaml
+  alias:     application/x-yml
+  alias:     application/yaml
+  alias:     text/vnd.yaml
+  alias:     text/x-yml
+  alias:     text/yaml
+  supertype: text/plain
+video/3gpp
+  supertype: application/octet-stream
+video/3gpp-tt
+  supertype: application/octet-stream
+video/3gpp2
+  supertype: application/octet-stream
+video/bmpeg
+  supertype: application/octet-stream
+video/bt656
+  supertype: application/octet-stream
+video/celb
+  supertype: application/octet-stream
+video/daala
+  alias:     video/x-daala
+  supertype: video/ogg
+video/dv
+  supertype: application/octet-stream
+video/example
+  supertype: application/octet-stream
+video/h261
+  supertype: application/octet-stream
+video/h263
+  supertype: application/octet-stream
+video/h263-1998
+  supertype: application/octet-stream
+video/h263-2000
+  supertype: application/octet-stream
+video/h264
+  supertype: application/octet-stream
+video/iso.segment
+  supertype: video/quicktime
+video/jpeg
+  supertype: application/octet-stream
+video/jpeg2000
+  supertype: application/octet-stream
+video/mj2
+  supertype: image/x-jp2-container
+video/mp1s
+  supertype: application/octet-stream
+video/mp2p
+  supertype: application/octet-stream
+video/mp2t
+  supertype: application/octet-stream
+video/mp4
+  supertype: video/quicktime
+video/mp4v-es
+  supertype: application/octet-stream
+video/mpeg
+  supertype: application/octet-stream
+video/mpeg4-generic
+  supertype: application/octet-stream
+video/mpv
+  supertype: application/octet-stream
+video/nv
+  supertype: application/octet-stream
+video/ogg
+  supertype: application/ogg
+video/parityfec
+  supertype: application/octet-stream
+video/pointer
+  supertype: application/octet-stream
+video/quicktime
+  supertype: application/quicktime
+video/raw
+  supertype: application/octet-stream
+video/rtp-enc-aescm128
+  supertype: application/octet-stream
+video/rtx
+  supertype: application/octet-stream
+video/smpte292m
+  supertype: application/octet-stream
+video/theora
+  alias:     video/x-theora
+  supertype: video/ogg
+video/ulpfec
+  supertype: application/octet-stream
+video/vc1
+  supertype: application/octet-stream
+video/vnd.cctv
+  supertype: application/octet-stream
+video/vnd.dlna.mpeg-tts
+  supertype: application/octet-stream
+video/vnd.fvt
+  supertype: application/octet-stream
+video/vnd.hns.video
+  supertype: application/octet-stream
+video/vnd.iptvforum.1dparityfec-1010
+  supertype: application/octet-stream
+video/vnd.iptvforum.1dparityfec-2005
+  supertype: application/octet-stream
+video/vnd.iptvforum.2dparityfec-1010
+  supertype: application/octet-stream
+video/vnd.iptvforum.2dparityfec-2005
+  supertype: application/octet-stream
+video/vnd.iptvforum.ttsavc
+  supertype: application/octet-stream
+video/vnd.iptvforum.ttsmpeg2
+  supertype: application/octet-stream
+video/vnd.motorola.video
+  supertype: application/octet-stream
+video/vnd.motorola.videop
+  supertype: application/octet-stream
+video/vnd.mpegurl
+  supertype: application/octet-stream
+video/vnd.ms-playready.media.pyv
+  supertype: application/octet-stream
+video/vnd.nokia.interleaved-multimedia
+  supertype: application/octet-stream
+video/vnd.nokia.videovoip
+  supertype: application/octet-stream
+video/vnd.objectvideo
+  supertype: application/octet-stream
+video/vnd.sealed.mpeg1
+  supertype: application/octet-stream
+video/vnd.sealed.mpeg4
+  supertype: application/octet-stream
+video/vnd.sealed.swf
+  supertype: application/octet-stream
+video/vnd.sealedmedia.softseal.mov
+  supertype: application/octet-stream
+video/vnd.vivo
+  supertype: application/octet-stream
+video/webm
+  supertype: application/x-matroska
+video/x-dirac
+  supertype: video/ogg
+video/x-f4v
+  supertype: application/octet-stream
+video/x-flc
+  supertype: application/octet-stream
+video/x-fli
+  supertype: application/octet-stream
+video/x-flv
+  supertype: application/octet-stream
+video/x-jng
+  supertype: application/octet-stream
+video/x-m4v
+  supertype: video/mp4
+video/x-matroska
+  supertype: application/x-matroska
+video/x-mng
+  supertype: application/octet-stream
+video/x-ms-asf
+  supertype: application/octet-stream
+video/x-ms-wm
+  supertype: application/octet-stream
+video/x-ms-wmv
+  supertype: video/x-ms-asf
+video/x-ms-wmx
+  supertype: application/octet-stream
+video/x-ms-wvx
+  supertype: application/octet-stream
+video/x-msvideo
+  alias:     video/avi
+  alias:     video/msvideo
+  supertype: application/octet-stream
+video/x-oggrgb
+  alias:     video/x-ogg-rgb
+  supertype: video/ogg
+video/x-ogguvs
+  alias:     video/x-ogg-uvs
+  supertype: video/ogg
+video/x-oggyuv
+  alias:     video/x-ogg-yuv
+  supertype: video/ogg
+video/x-ogm
+  supertype: video/ogg
+video/x-sgi-movie
+  supertype: application/octet-stream
+x-conference/x-cooltalk
+  supertype: application/octet-stream

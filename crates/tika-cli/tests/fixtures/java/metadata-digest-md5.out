@@ -1,0 +1,7 @@
+Content-Length: 20
+Content-Type: application/octet-stream
+tk:content-type-magic-detected: application/octet-stream
+tk:digest:MD5: 9c61bcfd23421d97c6fe38ca585ee1d1
+tk:parsed-by: org.apache.tika.parser.EmptyParser
+tk:parsed-by-full-set: org.apache.tika.parser.EmptyParser
+tk:resource-name: blob.bin

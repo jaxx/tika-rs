@@ -419,6 +419,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "tika-cli"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "tika-core",
+ "tika-golden",
+ "tika-parser-digest-commons",
+ "tika-serialization",
+]
+
+[[package]]
 name = "tika-core"
 version = "0.1.0"
 dependencies = [
@@ -446,6 +457,13 @@ name = "tika-golden"
 version = "0.1.0"
 dependencies = [
  "serde_json",
+]
+
+[[package]]
+name = "tika-parser-digest-commons"
+version = "0.1.0"
+dependencies = [
+ "tika-core",
 ]
 
 [[package]]

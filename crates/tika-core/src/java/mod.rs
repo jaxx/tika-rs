@@ -12,6 +12,7 @@ pub mod security;
 pub mod time;
 mod unicode_blocks;
 pub mod util;
+pub mod xml;
 
 /// Java `String.trim()`: strips every leading/trailing char `<= U+0020`
 /// (ASCII control chars included), not Unicode whitespace.

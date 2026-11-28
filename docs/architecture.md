@@ -11,6 +11,7 @@ crates/
   tika-parser-<family>/ # one crate per Java parser module (text, html, pkg, microsoft, pdf, ...)
   tika-parsers-standard/# facade: cargo features enable families, builds DefaultParser
   tika-serialization/   # tika-serialization (JSON for metadata; config deserialization later)
+  tika-parser-digest-commons/ # tika-parser-digest-commons (CommonsDigester for --digest)
   tika-cli/             # tika-app  (binary name: tika-rs)
   tika-server/          # tika-server (phase 11)
 ```
@@ -76,6 +77,7 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | Java object that stays mutable after it is shared (`MimeTypes.forName` adding a type) | the mutable part behind an `RwLock`; getters return `Arc<T>` or a read-guard view (`RegistryRef`); building uses `&mut self` and `RwLock::get_mut` |
 | SAX `DefaultHandler` over a trusted XML resource | quick-xml event loop that reproduces SAX's observable rules (raw qNames, attribute-value and line-end normalization, predefined and character references, CDATA as `characters`) |
 | class meant to be subclassed (protected hooks such as `MimeTypesReader.handleGlobError`) | a `...Hooks` trait with default methods; protected state is passed in as a `&mut` view. An abstract class whose subclasses only fill in hooks (`AbstractMultipleParser`) is a generic `Abstract…<H: …Hooks>` with each subclass a hooks type and a type alias (`FallbackParser = AbstractMultipleParser<Fallback>`) |
+| a JAXP identity `TransformerHandler` writing SAX events as XML/HTML (`SAXTransformerFactory.newTransformerHandler`, `OutputKeys.METHOD`/`INDENT`/`ENCODING`) | `java::xml::TransformerHandler`: the JDK 21 xalan serializer's output (lazy start tags, indentation rules, escaping tables), checked by `tests/java_xml_serializer.rs` against `tools/xml/TransformerProbe.java` output |
 | `java.net.URI` used only to test or take apart a string (`new URI(name).getPath()`) | `java::net::JavaUri::parse`: Java's acceptance rules, `Err(UriSyntaxError)` where Java throws; add accessors as needed |
 | JDK XML parser run on untrusted bytes only to sniff a prolog (`XmlRootExtractor`) | a hand-written scanner that reproduces the JDK Xerces verdicts (what is fatal before the root); each rule it does not enforce is a deviation |
 | Java system property read by library code (`tika.custom-mimetypes`) | environment variable, upper-cased, `.`/`-` → `_` (`TIKA_CUSTOM_MIMETYPES`); the Java name is kept as a constant |

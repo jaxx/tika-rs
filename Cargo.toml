@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/tika-core", "crates/tika-golden", "crates/tika-serialization"]
+members = ["crates/tika-core", "crates/tika-golden", "crates/tika-serialization", "crates/tika-parser-digest-commons", "crates/tika-cli"]
 
 [workspace.package]
 version = "0.1.0"
