@@ -14,6 +14,7 @@ pub mod language;
 pub mod metadata;
 pub mod mime;
 pub mod parser;
+pub mod quality;
 pub mod renderer;
 pub mod sax;
 pub mod utils;

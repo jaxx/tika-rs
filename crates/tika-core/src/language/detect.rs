@@ -10,6 +10,7 @@ use std::io;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use crate::java::io::Writer;
+use crate::java::java_format_fixed;
 use crate::java::locale::{Locale, LocaleBuilder};
 use crate::parser::ParseContext;
 use crate::sax::{ContentHandler, WriteOutContentHandler};
@@ -156,14 +157,7 @@ impl fmt::Display for LanguageResult {
     /// `toString()`: `language: CONFIDENCE (rawScore)`, the score with six
     /// decimals (Java `%f`, `Locale.US`).
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let score = f64::from(self.raw_score);
-        let score = if score.is_nan() {
-            "NaN".to_string()
-        } else if score.is_infinite() {
-            if score > 0.0 { "Infinity" } else { "-Infinity" }.to_string()
-        } else {
-            format!("{score:.6}")
-        };
+        let score = java_format_fixed(f64::from(self.raw_score), 6);
         write!(f, "{}: {} ({score})", self.language, self.confidence)
     }
 }

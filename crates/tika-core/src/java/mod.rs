@@ -69,6 +69,85 @@ pub fn java_compare(a: &str, b: &str) -> std::cmp::Ordering {
     a.encode_utf16().cmp(b.encode_utf16())
 }
 
+/// Java `String.format(Locale.ROOT, "%.<precision>f", v)` (also
+/// `Locale.US`): the shortest decimal digits of `v`, rounded half-up to
+/// `precision` fraction digits (Rust's `{:.N}` rounds the exact binary
+/// value half-to-even, so `0.0625` would print `0.062`, not Java's
+/// `0.063`). `NaN` and `Infinity` as Java; the sign of a negative value
+/// that rounds to zero is kept (`-0.000`).
+pub fn java_format_fixed(v: f64, precision: usize) -> String {
+    if v.is_nan() {
+        return "NaN".into();
+    }
+    if v.is_infinite() {
+        return if v > 0.0 { "Infinity" } else { "-Infinity" }.into();
+    }
+    let sign = if v.is_sign_negative() { "-" } else { "" };
+    // the shortest digits d1 d2 ... with v = 0.d1d2... * 10^point
+    let (mut digits, point): (Vec<u8>, i32) = if v == 0.0 {
+        (vec![0], 1)
+    } else {
+        let sci = format!("{:e}", v.abs());
+        let (mantissa, exp) = sci.split_once('e').expect("{:e} has an exponent");
+        let exp: i32 = exp.parse().expect("integer exponent");
+        let digits = mantissa
+            .bytes()
+            .filter(u8::is_ascii_digit)
+            .map(|b| b - b'0')
+            .collect();
+        (digits, exp + 1)
+    };
+    // as integer and fraction digits, the fraction padded to `precision + 1`
+    let mut int_digits: Vec<u8> = Vec::new();
+    let mut frac_digits: Vec<u8> = Vec::new();
+    if point > 0 {
+        let point = point as usize;
+        if digits.len() < point {
+            digits.resize(point, 0);
+        }
+        int_digits.extend_from_slice(&digits[..point]);
+        frac_digits.extend_from_slice(&digits[point..]);
+    } else {
+        frac_digits.extend(std::iter::repeat_n(0, (-point) as usize));
+        frac_digits.extend_from_slice(&digits);
+    }
+    if int_digits.is_empty() {
+        int_digits.push(0);
+    }
+    let round_up = frac_digits.get(precision).is_some_and(|&d| d >= 5);
+    frac_digits.resize(precision, 0);
+    if round_up {
+        // carry through the fraction, then the integer part
+        let mut carry = true;
+        for d in frac_digits
+            .iter_mut()
+            .rev()
+            .chain(int_digits.iter_mut().rev())
+        {
+            if !carry {
+                break;
+            }
+            if *d == 9 {
+                *d = 0;
+            } else {
+                *d += 1;
+                carry = false;
+            }
+        }
+        if carry {
+            int_digits.insert(0, 1);
+        }
+    }
+    let int: String = int_digits.iter().map(|d| char::from(b'0' + d)).collect();
+    let int = int.trim_start_matches('0');
+    let int = if int.is_empty() { "0" } else { int };
+    if precision == 0 {
+        return format!("{sign}{int}");
+    }
+    let frac: String = frac_digits.iter().map(|d| char::from(b'0' + d)).collect();
+    format!("{sign}{int}.{frac}")
+}
+
 /// Java `Double.toString(double)` (JDK 19+ shortest-repr algorithm).
 ///
 /// Decimal notation for `1e-3 <= |v| < 1e7`, otherwise computerized
