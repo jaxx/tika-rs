@@ -54,6 +54,8 @@ Rust module paths mirror Java packages: `org.apache.tika.mime.MediaType` →
 | Java subclass of a concrete handler (`ToHTMLContentHandler extends ToXMLContentHandler`) | wrap the parent and return it from `delegate()`; reach into its fields (same module) for what the override touches |
 | output that depends on `HashMap` iteration order | `java::util::JavaHashMap` (Java's bucket order) |
 | `java.io.Writer` sink | `java::io::Writer` trait (`write_str`, `flush`, `content()` for `StringWriter`'s `toString`) |
+| `java.io.Reader` of text (`ParsingReader`) | `io::Read` giving UTF-8 bytes, plus `read_char() -> io::Result<Option<char>>` for `read()` |
+| a background thread fed through a pipe (`PipedWriter`/`PipedReader`) | `std::thread` and a bounded `sync_channel` of text chunks; state the thread needs `&mut` (metadata, context) moves into it and comes back in the final message, as Java shares it while the thread runs |
 | small closed class hierarchy compared by identity (`sax.xpath.Matcher` and subclasses, `Matcher.FAIL`) | one enum shared as `Arc<Enum>`; singletons are `LazyLock<Arc<_>>` statics; `==` is `Arc::ptr_eq` |
 | `protected` predicate a subclass overrides (`SafeContentHandler.isInvalid(int)`) | a `fn` pointer field set by an extra constructor (`with_validity`); the subclass wraps the parent and passes its own |
 | Java `HashMap`-ordered `Metadata.names()` reaching output | `Metadata::java_names()` (`names()` stays insertion-ordered) |
