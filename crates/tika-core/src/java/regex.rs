@@ -1,29 +1,37 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! `java.util.regex` semantics for patterns run over ISO-8859-1 text (what
-//! `MagicDetector` does: bytes decoded as Latin-1, then `Matcher.region` +
-//! `lookingAt`).
+//! `java.util.regex` semantics on fancy-regex, for patterns that are data
+//! (Tika's mime types, configuration, users), in two domains:
+//!
+//! - [`Latin1Regex`] over ISO-8859-1 text (what `MagicDetector` does: bytes
+//!   decoded as Latin-1, then `Matcher.region` + `lookingAt`);
+//! - [`JavaRegex`] over Unicode `str` text (`Pattern.matcher(text)` with
+//!   `find`, `matches`, `lookingAt`).
 //!
 //! fancy-regex supplies the structure Java has and the `regex` crate lacks
 //! (backreferences, lookaround, atomic groups, possessive quantifiers). Its
 //! Unicode-aware classes, case folding and line terminators differ from
 //! Java's, so they are never used directly:
 //!
-//! - the text maps bytes `0x80..=0xFF` to private-use code points
-//!   (`MAP_BASE + b`), which have no case and belong to no Unicode class;
 //! - every Java class, class escape, `.`, and literal (with Java's
-//!   case-insensitive rules) is resolved here to an explicit set over the
-//!   256 Latin-1 characters and emitted as a class of mapped code points;
+//!   case-insensitive rules) is resolved here to an explicit set of code
+//!   points within the domain, and emitted as a class;
+//! - for Latin-1 the text maps bytes `0x80..=0xFF` to private-use code
+//!   points (`MAP_BASE + b`), which have no case and belong to no Unicode
+//!   class, and sets are emitted in mapped code points;
 //! - `^`, `$`, `\Z`, `\b`, `\B`, `\R` become lookaround constructions with
 //!   Java's line-terminator and word rules.
 //!
-//! The match runs on the region's slice, which gives Java's default opaque,
-//! anchoring region bounds.
+//! Unicode properties come from `regex-syntax`'s tables, blocks from the
+//! JDK's (`unicode_blocks`), case mappings from `java::lang`; where the
+//! Unicode versions differ, so may the sets.
 
+use std::collections::HashMap;
 use std::fmt;
-use std::sync::OnceLock;
+use std::sync::{LazyLock, Mutex, OnceLock, PoisonError};
 
 use crate::java::lang;
+use crate::java::unicode_blocks;
 
 /// `Pattern.UNIX_LINES`.
 pub const UNIX_LINES: u32 = 0x01;
@@ -40,7 +48,7 @@ pub const UNICODE_CASE: u32 = 0x40;
 /// `Pattern.UNICODE_CHARACTER_CLASS`.
 pub const UNICODE_CHARACTER_CLASS: u32 = 0x100;
 
-/// Where bytes `0x80..=0xFF` live in the matched text.
+/// Where bytes `0x80..=0xFF` live in the matched Latin-1 text.
 const MAP_BASE: u32 = 0xF_0000;
 
 /// `PatternSyntaxException` (unchecked in Java): the description and the
@@ -94,6 +102,13 @@ fn map_char(c: u32) -> char {
     char::from_u32(mapped).expect("mapped Latin-1")
 }
 
+fn compile_error(pattern: &str) -> impl Fn(String) -> PatternSyntaxError + '_ {
+    move |description| PatternSyntaxError {
+        description,
+        pattern: pattern.to_string(),
+    }
+}
+
 /// A compiled Java pattern for Latin-1 text.
 pub struct Latin1Regex {
     pattern: String,
@@ -109,12 +124,12 @@ impl fmt::Debug for Latin1Regex {
 impl Latin1Regex {
     /// `Pattern.compile(pattern, flags)`.
     pub fn compile(pattern: &str, flags: u32) -> Result<Self, PatternSyntaxError> {
-        let err = |description: String| PatternSyntaxError {
-            description,
-            pattern: pattern.to_string(),
-        };
-        let translated = Translator::new(pattern, flags).translate().map_err(err)?;
-        let regex = fancy_regex::Regex::new(&translated).map_err(|e| err(e.to_string()))?;
+        let err = compile_error(pattern);
+        let translated = Translator::new(pattern, flags, Domain::Latin1)
+            .translate()
+            .map_err(&err)?;
+        let regex = fancy_regex::Regex::new(&format!(r"\A(?:{translated})"))
+            .map_err(|e| err(e.to_string()))?;
         Ok(Latin1Regex {
             pattern: pattern.to_string(),
             regex,
@@ -134,6 +149,8 @@ impl Latin1Regex {
             "region [{from},{to}) of {}",
             text.len()
         );
+        // the match runs on the region's slice, which gives Java's default
+        // opaque, anchoring region bounds
         let slice = &text.text[text.offsets[from]..text.offsets[to]];
         match self.regex.is_match(slice) {
             Ok(m) => m,
@@ -145,49 +162,365 @@ impl Latin1Regex {
     }
 }
 
-/// Membership of the 256 Latin-1 characters.
-type Set = [bool; 256];
+/// A compiled Java pattern for Unicode text: `Pattern.compile(pattern,
+/// flags)`. Offsets are byte offsets into the `str` (Java's are UTF-16
+/// indices). A match that exceeds fancy-regex's backtracking limit counts
+/// as no match (Java has no limit) and is logged.
+pub struct JavaRegex {
+    pattern: String,
+    translated: String,
+    find: fancy_regex::Regex,
+    matches: OnceLock<fancy_regex::Regex>,
+    looking_at: OnceLock<fancy_regex::Regex>,
+}
 
-const EMPTY: Set = [false; 256];
-
-fn set_of(pred: impl Fn(u32) -> bool) -> Set {
-    let mut s = EMPTY;
-    for (c, slot) in s.iter_mut().enumerate() {
-        *slot = pred(c as u32);
+impl fmt::Debug for JavaRegex {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_tuple("JavaRegex").field(&self.pattern).finish()
     }
-    s
 }
 
-fn union(a: &Set, b: &Set) -> Set {
-    set_of(|c| a[c as usize] || b[c as usize])
+impl JavaRegex {
+    /// `Pattern.compile(pattern, flags)`.
+    pub fn compile(pattern: &str, flags: u32) -> Result<Self, PatternSyntaxError> {
+        let err = compile_error(pattern);
+        let translated = Translator::new(pattern, flags, Domain::Unicode)
+            .translate()
+            .map_err(&err)?;
+        let find = fancy_regex::Regex::new(&format!("(?:{translated})"))
+            .map_err(|e| err(e.to_string()))?;
+        Ok(JavaRegex {
+            pattern: pattern.to_string(),
+            translated,
+            find,
+            matches: OnceLock::new(),
+            looking_at: OnceLock::new(),
+        })
+    }
+
+    /// `Pattern.compile(pattern)`.
+    pub fn new(pattern: &str) -> Result<Self, PatternSyntaxError> {
+        Self::compile(pattern, 0)
+    }
+
+    pub fn pattern(&self) -> &str {
+        &self.pattern
+    }
+
+    /// `matcher(text).find()`: the first match.
+    pub fn find<'t>(&self, text: &'t str) -> Option<JavaMatch<'t>> {
+        self.find_at(text, 0)
+    }
+
+    /// `matcher(text).find(start)`: the first match at or after byte
+    /// `start`, which must be a char boundary (lookbehind still sees the
+    /// text before it, as in Java).
+    pub fn find_at<'t>(&self, text: &'t str, start: usize) -> Option<JavaMatch<'t>> {
+        match self.find.captures_from_pos(text, start) {
+            Ok(captures) => captures.map(|captures| JavaMatch { captures }),
+            Err(e) => {
+                log::warn!("regex {:?} gave up: {e}", self.pattern);
+                None
+            }
+        }
+    }
+
+    /// `matcher(text).matches()`: the whole text.
+    pub fn matches(&self, text: &str) -> bool {
+        self.run(&self.matches, r"\A(?:", r")\z", text)
+    }
+
+    /// `matcher(text).lookingAt()`: a prefix of the text.
+    pub fn looking_at(&self, text: &str) -> bool {
+        self.run(&self.looking_at, r"\A(?:", ")", text)
+    }
+
+    fn run(
+        &self,
+        cell: &OnceLock<fancy_regex::Regex>,
+        open: &str,
+        close: &str,
+        text: &str,
+    ) -> bool {
+        let regex = cell.get_or_init(|| {
+            fancy_regex::Regex::new(&format!("{open}{}{close}", self.translated))
+                .expect("compiled once already")
+        });
+        match regex.is_match(text) {
+            Ok(m) => m,
+            Err(e) => {
+                log::warn!("regex {:?} gave up: {e}", self.pattern);
+                false
+            }
+        }
+    }
 }
 
-fn intersect(a: &Set, b: &Set) -> Set {
-    set_of(|c| a[c as usize] && b[c as usize])
+/// A [`JavaRegex`] match and its groups.
+#[derive(Debug)]
+pub struct JavaMatch<'t> {
+    captures: fancy_regex::Captures<'t, str>,
 }
 
-fn complement(a: &Set) -> Set {
-    set_of(|c| !a[c as usize])
+impl<'t> JavaMatch<'t> {
+    /// `group()`.
+    pub fn as_str(&self) -> &'t str {
+        self.group(0).expect("group 0")
+    }
+
+    /// `start()`, a byte offset.
+    pub fn start(&self) -> usize {
+        self.captures.get(0).expect("group 0").start()
+    }
+
+    /// `end()`, a byte offset.
+    pub fn end(&self) -> usize {
+        self.captures.get(0).expect("group 0").end()
+    }
+
+    /// `group(i)`: `None` for a group that did not take part (Java `null`).
+    /// Panics on a group number the pattern does not have (Java's
+    /// `IndexOutOfBoundsException`).
+    pub fn group(&self, i: usize) -> Option<&'t str> {
+        assert!(i < self.captures.len(), "No group {i}");
+        self.captures.get(i).map(|m| m.as_str())
+    }
+
+    /// `group(name)`. Panics on a name the pattern does not have (Java's
+    /// `IllegalArgumentException`).
+    pub fn name(&self, name: &str) -> Option<&'t str> {
+        self.captures.name(name).map(|m| m.as_str())
+    }
+
+    /// `groupCount()`.
+    pub fn group_count(&self) -> usize {
+        self.captures.len() - 1
+    }
 }
 
-fn of_chars(chars: &[u32]) -> Set {
-    set_of(|c| chars.contains(&c))
+// ---- code point sets ----
+
+/// A set of code points: sorted, disjoint, non-adjacent inclusive ranges.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+struct Set(Vec<(u32, u32)>);
+
+impl Set {
+    fn empty() -> Self {
+        Set(Vec::new())
+    }
+
+    fn range(lo: u32, hi: u32) -> Self {
+        Set(vec![(lo, hi)])
+    }
+
+    fn of(chars: &[u32]) -> Self {
+        Self::from_ranges(chars.iter().map(|&c| (c, c)))
+    }
+
+    fn ascii(ranges: &[(u8, u8)]) -> Self {
+        Self::from_ranges(
+            ranges
+                .iter()
+                .map(|&(lo, hi)| (u32::from(lo), u32::from(hi))),
+        )
+    }
+
+    fn from_ranges(ranges: impl IntoIterator<Item = (u32, u32)>) -> Self {
+        let mut v: Vec<(u32, u32)> = ranges.into_iter().filter(|(lo, hi)| lo <= hi).collect();
+        v.sort_unstable();
+        let mut out: Vec<(u32, u32)> = Vec::with_capacity(v.len());
+        for (lo, hi) in v {
+            match out.last_mut() {
+                Some(last) if lo <= last.1.saturating_add(1) => last.1 = last.1.max(hi),
+                _ => out.push((lo, hi)),
+            }
+        }
+        Set(out)
+    }
+
+    fn union(&self, other: &Set) -> Set {
+        Self::from_ranges(self.0.iter().chain(&other.0).copied())
+    }
+
+    fn intersect(&self, other: &Set) -> Set {
+        let mut out = Vec::new();
+        let (mut i, mut j) = (0, 0);
+        while i < self.0.len() && j < other.0.len() {
+            let (a, b) = (self.0[i], other.0[j]);
+            let lo = a.0.max(b.0);
+            let hi = a.1.min(b.1);
+            if lo <= hi {
+                out.push((lo, hi));
+            }
+            if a.1 < b.1 {
+                i += 1;
+            } else {
+                j += 1;
+            }
+        }
+        Set(out)
+    }
+
+    /// The code points of `universe` not in `self`.
+    fn minus_from(&self, universe: &Set) -> Set {
+        let mut gaps = Vec::new();
+        let mut next = 0u32;
+        for &(lo, hi) in &self.0 {
+            if lo > next {
+                gaps.push((next, lo - 1));
+            }
+            next = hi.saturating_add(1);
+        }
+        if next <= 0x10FFFF {
+            gaps.push((next, 0x10FFFF));
+        }
+        Set(gaps).intersect(universe)
+    }
+
+    fn contains(&self, c: u32) -> bool {
+        self.0
+            .binary_search_by(|&(lo, hi)| {
+                if hi < c {
+                    std::cmp::Ordering::Less
+                } else if lo > c {
+                    std::cmp::Ordering::Greater
+                } else {
+                    std::cmp::Ordering::Equal
+                }
+            })
+            .is_ok()
+    }
 }
 
-/// Latin-1 members of the Unicode property `\p{prop}` (regex-crate syntax).
+/// Which text the pattern runs over.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Domain {
+    /// Bytes as ISO-8859-1, `0x80..=0xFF` mapped to `MAP_BASE + b`.
+    Latin1,
+    /// Unicode scalar values (a `str` holds no surrogates).
+    Unicode,
+}
+
+static LATIN1_UNIVERSE: LazyLock<Set> = LazyLock::new(|| Set::range(0, 0xFF));
+static UNICODE_UNIVERSE: LazyLock<Set> =
+    LazyLock::new(|| Set(vec![(0, 0xD7FF), (0xE000, 0x10FFFF)]));
+
+impl Domain {
+    fn universe(self) -> &'static Set {
+        match self {
+            Domain::Latin1 => &LATIN1_UNIVERSE,
+            Domain::Unicode => &UNICODE_UNIVERSE,
+        }
+    }
+
+    /// The text's code point for `c`.
+    fn emitted(self, c: u32) -> u32 {
+        match self {
+            Domain::Latin1 => u32::from(map_char(c)),
+            Domain::Unicode => c,
+        }
+    }
+
+    /// The regex text for `set` (clipped to the domain).
+    fn emit(self, set: &Set) -> String {
+        let set = set.intersect(self.universe());
+        let esc = |c: u32| format!(r"\x{{{:X}}}", self.emitted(c));
+        if set.0.is_empty() {
+            return r"[^\x{0}-\x{10FFFF}]".to_string();
+        }
+        if set.0.len() == 1 && set.0[0].0 == set.0[0].1 {
+            return esc(set.0[0].0);
+        }
+        let mut out = String::from("[");
+        for &(lo, hi) in &set.0 {
+            // the Latin-1 mapping is contiguous on each side of 0x80
+            let pieces: &[(u32, u32)] = if self == Domain::Latin1 && lo < 0x80 && hi >= 0x80 {
+                &[(lo, 0x7F), (0x80, hi)]
+            } else {
+                &[(lo, hi)]
+            };
+            for &(a, b) in pieces {
+                out.push_str(&esc(a));
+                if b > a {
+                    out.push('-');
+                    out.push_str(&esc(b));
+                }
+            }
+        }
+        out.push(']');
+        out
+    }
+}
+
+/// The members of the Unicode property `\p{prop}` (regex-syntax names).
 fn unicode(prop: &str) -> Option<Set> {
-    let re = regex::Regex::new(&format!(r"\A\p{{{prop}}}\z")).ok()?;
-    Some(set_of(|c| {
-        let ch = char::from_u32(c).expect("Latin-1");
-        let mut buf = [0u8; 4];
-        re.is_match(ch.encode_utf8(&mut buf))
-    }))
+    static CACHE: LazyLock<Mutex<HashMap<String, Option<Set>>>> =
+        LazyLock::new(|| Mutex::new(HashMap::new()));
+    let mut cache = CACHE.lock().unwrap_or_else(PoisonError::into_inner);
+    cache
+        .entry(prop.to_string())
+        .or_insert_with(|| {
+            use regex_syntax::hir::{Class, HirKind};
+            let hir = regex_syntax::Parser::new()
+                .parse(&format!(r"\p{{{prop}}}"))
+                .ok()?;
+            match hir.kind() {
+                HirKind::Class(Class::Unicode(class)) => Some(Set::from_ranges(
+                    class
+                        .ranges()
+                        .iter()
+                        .map(|r| (u32::from(r.start()), u32::from(r.end()))),
+                )),
+                // regex-syntax simplifies: an empty class (`Cs`, whose
+                // surrogates no `str` holds) is an empty byte class, a
+                // one-char class (`Zl`) a literal
+                HirKind::Class(Class::Bytes(class)) if class.ranges().is_empty() => {
+                    Some(Set::empty())
+                }
+                HirKind::Literal(lit) => {
+                    let s = std::str::from_utf8(&lit.0).ok()?;
+                    let mut chars = s.chars();
+                    match (chars.next(), chars.next()) {
+                        (Some(c), None) => Some(Set::of(&[u32::from(c)])),
+                        _ => None,
+                    }
+                }
+                _ => None,
+            }
+        })
+        .clone()
 }
 
 fn unicode_all(props: &[&str]) -> Set {
-    props.iter().fold(EMPTY, |acc, p| {
-        union(&acc, &unicode(p).expect("known property"))
+    props.iter().fold(Set::empty(), |acc, p| {
+        acc.union(&unicode(p).expect("known property"))
     })
+}
+
+/// A code point whose Java case mapping is not the identity:
+/// `toUpperCase(c)` and the fold `toLowerCase(toUpperCase(c))`.
+struct CaseEntry {
+    c: u32,
+    upper: u32,
+    fold: u32,
+}
+
+static CASES: LazyLock<Vec<CaseEntry>> = LazyLock::new(|| {
+    (0..=0x10FFFFu32)
+        .filter(|c| !(0xD800..=0xDFFF).contains(c))
+        .filter_map(|c| {
+            let upper = lang::to_upper_case(c);
+            let fold = lang::to_lower_case(upper);
+            (upper != c || fold != c).then_some(CaseEntry { c, upper, fold })
+        })
+        .collect()
+});
+
+/// `{x : x == key || fold(x) == key}`.
+fn fold_class(key: u32) -> Set {
+    let mut chars = vec![key];
+    chars.extend(CASES.iter().filter(|e| e.fold == key).map(|e| e.c));
+    Set::of(&chars)
 }
 
 fn ascii_lower(c: u32) -> u32 {
@@ -210,16 +543,8 @@ fn is_ascii_alpha(c: u32) -> bool {
     (0x41..=0x5A).contains(&c) || (0x61..=0x7A).contains(&c)
 }
 
-fn ascii_range(ranges: &[(u8, u8)]) -> Set {
-    set_of(|c| {
-        ranges
-            .iter()
-            .any(|&(lo, hi)| (u32::from(lo)..=u32::from(hi)).contains(&c))
-    })
-}
-
 fn ascii_word() -> Set {
-    ascii_range(&[(b'a', b'z'), (b'A', b'Z'), (b'0', b'9'), (b'_', b'_')])
+    Set::ascii(&[(b'a', b'z'), (b'A', b'Z'), (b'0', b'9'), (b'_', b'_')])
 }
 
 fn unicode_word() -> Set {
@@ -230,42 +555,16 @@ fn cased() -> Set {
     unicode_all(&["Lowercase", "Uppercase", "Lt"])
 }
 
-/// The regex text for a set of Latin-1 characters, in mapped code points.
-fn emit_set(set: &Set) -> String {
-    let count = set.iter().filter(|&&b| b).count();
-    if count == 0 {
-        return r"[^\x{0}-\x{10FFFF}]".to_string();
+/// Java's line terminators (`\n` alone under `UNIX_LINES`).
+fn line_terminators(unix: bool) -> Set {
+    if unix {
+        Set::of(&[0x0A])
+    } else {
+        Set::of(&[0x0A, 0x0D, 0x85, 0x2028, 0x2029])
     }
-    let esc = |c: usize| format!(r"\x{{{:X}}}", u32::from(map_char(c as u32)));
-    if count == 1 {
-        return esc(set.iter().position(|&b| b).expect("one"));
-    }
-    let mut out = String::from("[");
-    for (lo_bound, hi_bound) in [(0usize, 0x80usize), (0x80, 0x100)] {
-        let mut c = lo_bound;
-        while c < hi_bound {
-            if !set[c] {
-                c += 1;
-                continue;
-            }
-            let start = c;
-            while c + 1 < hi_bound && set[c + 1] {
-                c += 1;
-            }
-            out.push_str(&esc(start));
-            if c > start {
-                out.push('-');
-                out.push_str(&esc(c));
-            }
-            c += 1;
-        }
-    }
-    out.push(']');
-    out
 }
 
-/// What a backslash escape stands for (transient; boxing the set buys nothing).
-#[allow(clippy::large_enum_variant)]
+/// What a backslash escape stands for.
 enum Escape {
     Char(u32),
     Class(Set),
@@ -279,6 +578,7 @@ struct Translator {
     chars: Vec<u32>,
     pos: usize,
     flags: u32,
+    domain: Domain,
     groups_opened: usize,
     /// Backreferences by number, resolved once the group count is known.
     backrefs: Vec<(usize, bool)>,
@@ -291,7 +591,7 @@ fn backref_placeholder(i: usize) -> String {
 }
 
 impl Translator {
-    fn new(pattern: &str, flags: u32) -> Self {
+    fn new(pattern: &str, flags: u32, domain: Domain) -> Self {
         Translator {
             chars: pattern.chars().map(u32::from).collect(),
             pos: 0,
@@ -301,6 +601,7 @@ impl Translator {
             } else {
                 flags
             },
+            domain,
             groups_opened: 0,
             backrefs: Vec::new(),
         }
@@ -308,6 +609,14 @@ impl Translator {
 
     fn has(&self, flag: u32) -> bool {
         self.flags & flag != 0
+    }
+
+    fn emit(&self, set: &Set) -> String {
+        self.domain.emit(set)
+    }
+
+    fn complement(&self, set: &Set) -> Set {
+        set.minus_from(self.domain.universe())
     }
 
     fn peek(&self) -> Option<u32> {
@@ -356,13 +665,10 @@ impl Translator {
     }
 
     fn is_line_terminator(&self, c: u32) -> bool {
-        if self.has(UNIX_LINES) {
-            c == 0x0A
-        } else {
-            matches!(c, 0x0A | 0x0D | 0x85 | 0x2028 | 0x2029)
-        }
+        line_terminators(self.has(UNIX_LINES)).contains(c)
     }
 
+    /// The translated pattern, unanchored.
     fn translate(mut self) -> Result<String, String> {
         let mut out = String::new();
         // flags saved at each open group
@@ -380,17 +686,20 @@ impl Translator {
                     out.push(')');
                 }
                 '|' => out.push('|'),
-                '[' => out.push_str(&emit_set(&self.class_open()?)),
-                '.' => out.push_str(&emit_set(&self.dot())),
+                '[' => {
+                    let set = self.class_open()?;
+                    out.push_str(&self.emit(&set));
+                }
+                '.' => out.push_str(&self.emit(&self.dot())),
                 '^' => out.push_str(&self.caret()),
                 '$' => out.push_str(&self.dollar(self.has(MULTILINE))),
                 '\\' => match self.escape(false)? {
-                    Escape::Char(c) => out.push_str(&emit_set(&self.literal(c))),
-                    Escape::Class(s) => out.push_str(&emit_set(&s)),
+                    Escape::Char(c) => out.push_str(&self.emit(&self.literal(c))),
+                    Escape::Class(s) => out.push_str(&self.emit(&s)),
                     Escape::Raw(r) => out.push_str(&r),
                     Escape::Quote(cs) => {
                         for c in cs {
-                            out.push_str(&emit_set(&self.literal(c)));
+                            out.push_str(&self.emit(&self.literal(c)));
                         }
                     }
                 },
@@ -402,7 +711,7 @@ impl Translator {
                     out.push_str(&self.repetition()?);
                     self.quantifier_suffix(&mut out);
                 }
-                _ => out.push_str(&emit_set(&self.literal(c))),
+                _ => out.push_str(&self.emit(&self.literal(c))),
             }
         }
         if !stack.is_empty() {
@@ -419,7 +728,7 @@ impl Translator {
             };
             out = out.replace(&backref_placeholder(i), &text);
         }
-        Ok(format!(r"\A(?:{out})"))
+        Ok(out)
     }
 
     fn quantifier_suffix(&mut self, out: &mut String) {
@@ -548,14 +857,20 @@ impl Translator {
     fn literal(&self, c: u32) -> Set {
         if self.has(CASE_INSENSITIVE) {
             if self.has(UNICODE_CASE) {
-                let fold = |x: u32| lang::to_lower_case(lang::to_upper_case(x));
-                let lower = fold(c);
-                return set_of(|x| x == lower || fold(x) == lower);
+                // Java `newSingle`: folded only when the cases differ (so
+                // `ß`, its own upper case, does not match `ẞ`)
+                let upper = lang::to_upper_case(c);
+                let lower = lang::to_lower_case(upper);
+                return if upper != lower {
+                    fold_class(lower)
+                } else {
+                    Set::of(&[c])
+                };
             }
             let lower = ascii_lower(c);
-            return set_of(|x| x == lower || ascii_lower(x) == lower);
+            return Set::of(&[lower, ascii_upper(lower)]);
         }
-        set_of(|x| x == c)
+        Set::of(&[c])
     }
 
     /// A single char inside a class (Java `bitsOrSingle`).
@@ -572,44 +887,47 @@ impl Translator {
                     members.extend([lang::to_lower_case(c), lang::to_upper_case(c)]);
                 }
             }
-            return of_chars(&members);
+            return Set::of(&members);
         }
         if ci && uc {
             let upper = lang::to_upper_case(c);
             let lower = lang::to_lower_case(upper);
             if upper != lower {
-                return set_of(|x| {
-                    x == lower || lower == lang::to_lower_case(lang::to_upper_case(x))
-                });
+                return fold_class(lower);
             }
         } else if ci && is_ascii_alpha(c) {
-            return of_chars(&[ascii_lower(c), ascii_upper(c)]);
+            return Set::of(&[ascii_lower(c), ascii_upper(c)]);
         }
-        set_of(|x| x == c)
+        Set::of(&[c])
     }
 
     /// `lo-hi` inside a class (Java `Range`/`CIRange`/`CIRangeU`).
     fn class_range(&self, lo: u32, hi: u32) -> Set {
+        let range = Set::range(lo, hi);
         let in_range = |x: u32| (lo..=hi).contains(&x);
         if !self.has(CASE_INSENSITIVE) {
-            return set_of(in_range);
+            return range;
         }
         if self.has(UNICODE_CASE) {
-            return set_of(|x| {
-                let up = lang::to_upper_case(x);
-                in_range(x) || in_range(up) || in_range(lang::to_lower_case(up))
-            });
+            // x matches if x, toUpperCase(x) or its lower case is in range
+            let extra: Vec<u32> = CASES
+                .iter()
+                .filter(|e| in_range(e.upper) || in_range(e.fold))
+                .map(|e| e.c)
+                .collect();
+            return range.union(&Set::of(&extra));
         }
-        set_of(|x| {
-            in_range(x) || (x < 0x80 && (in_range(ascii_upper(x)) || in_range(ascii_lower(x))))
-        })
+        let extra: Vec<u32> = (0..0x80)
+            .filter(|&x| in_range(ascii_upper(x)) || in_range(ascii_lower(x)))
+            .collect();
+        range.union(&Set::of(&extra))
     }
 
     fn dot(&self) -> Set {
         if self.has(DOTALL) {
-            [true; 256]
+            self.domain.universe().clone()
         } else {
-            set_of(|c| !self.is_line_terminator(c))
+            self.complement(&line_terminators(self.has(UNIX_LINES)))
         }
     }
 
@@ -624,9 +942,13 @@ impl Translator {
     /// `[` consumed: a whole class including its `]`.
     fn class_open(&mut self) -> Result<Set, String> {
         let negated = self.eat('^');
-        let body = self.class_body()?.unwrap_or(EMPTY);
+        let body = self.class_body()?.unwrap_or_default();
         self.pos += 1; // the ']'
-        Ok(if negated { complement(&body) } else { body })
+        Ok(if negated {
+            self.complement(&body)
+        } else {
+            body
+        })
     }
 
     /// Items up to (not including) the closing `]`.
@@ -638,7 +960,7 @@ impl Translator {
             if c == u32::from('[') {
                 self.pos += 1;
                 let s = self.class_open()?;
-                acc = Some(acc.map_or(s, |a| union(&a, &s)));
+                acc = Some(acc.map_or(s.clone(), |a| a.union(&s)));
             } else if c == u32::from('&') && self.peek_at(1) == Some(u32::from('&')) {
                 self.pos += 2;
                 let mut right: Option<Set> = None;
@@ -653,7 +975,7 @@ impl Translator {
                         Some(0x5B) => {
                             self.pos += 1;
                             let s = self.class_open()?;
-                            right = Some(right.map_or(s, |r| union(&r, &s)));
+                            right = Some(right.map_or(s.clone(), |r| r.union(&s)));
                         }
                         Some(_) => right = self.class_body()?,
                     }
@@ -662,14 +984,14 @@ impl Translator {
                     (None, None) => return Err("Bad class syntax".into()),
                     (None, Some(r)) => r,
                     (Some(a), None) => a,
-                    (Some(a), Some(r)) => intersect(&a, &r),
+                    (Some(a), Some(r)) => a.intersect(&r),
                 });
             } else if c == u32::from(']') && acc.is_some() {
                 return Ok(acc);
             } else {
                 // a ']' first in the class is a literal
                 let s = self.class_item()?;
-                acc = Some(acc.map_or(s, |a| union(&a, &s)));
+                acc = Some(acc.map_or(s.clone(), |a| a.union(&s)));
             }
         }
     }
@@ -747,7 +1069,10 @@ impl Translator {
             'Z' => anchor(self.dollar(false))?,
             'b' => anchor(self.boundary(true))?,
             'B' => anchor(self.boundary(false))?,
-            'R' => anchor(r"(?:\x{D}\x{A}|[\x{A}-\x{D}\x{F0085}])".into())?,
+            'R' => anchor(format!(
+                r"(?:\x{{D}}\x{{A}}|{})",
+                self.emit(&Set::of(&[0x0A, 0x0B, 0x0C, 0x0D, 0x85, 0x2028, 0x2029]))
+            ))?,
             'k' => {
                 if in_class || !self.eat('<') {
                     return Err(illegal());
@@ -775,18 +1100,18 @@ impl Translator {
                 Escape::Quote(quoted)
             }
             'd' => Escape::Class(self.digit_class()),
-            'D' => Escape::Class(complement(&self.digit_class())),
+            'D' => Escape::Class(self.complement(&self.digit_class())),
             's' => Escape::Class(self.space_class()),
-            'S' => Escape::Class(complement(&self.space_class())),
+            'S' => Escape::Class(self.complement(&self.space_class())),
             'w' => Escape::Class(self.word()),
-            'W' => Escape::Class(complement(&self.word())),
-            'h' => Escape::Class(of_chars(&[0x20, 0x09, 0xA0])),
-            'H' => Escape::Class(complement(&of_chars(&[0x20, 0x09, 0xA0]))),
-            'v' => Escape::Class(of_chars(&[0x0A, 0x0B, 0x0C, 0x0D, 0x85])),
-            'V' => Escape::Class(complement(&of_chars(&[0x0A, 0x0B, 0x0C, 0x0D, 0x85]))),
+            'W' => Escape::Class(self.complement(&self.word())),
+            'h' => Escape::Class(horizontal_space()),
+            'H' => Escape::Class(self.complement(&horizontal_space())),
+            'v' => Escape::Class(vertical_space()),
+            'V' => Escape::Class(self.complement(&vertical_space())),
             'p' | 'P' => {
                 let s = self.family()?;
-                Escape::Class(if ch == 'P' { complement(&s) } else { s })
+                Escape::Class(if ch == 'P' { self.complement(&s) } else { s })
             }
             'a' => Escape::Char(0x07),
             'e' => Escape::Char(0x1B),
@@ -875,7 +1200,7 @@ impl Translator {
         if self.has(UNICODE_CHARACTER_CLASS) {
             unicode("Nd").expect("Nd")
         } else {
-            ascii_range(&[(b'0', b'9')])
+            Set::ascii(&[(b'0', b'9')])
         }
     }
 
@@ -883,7 +1208,7 @@ impl Translator {
         if self.has(UNICODE_CHARACTER_CLASS) {
             unicode("White_Space").expect("White_Space")
         } else {
-            of_chars(&[0x20, 0x09, 0x0A, 0x0B, 0x0C, 0x0D])
+            Set::of(&[0x20, 0x09, 0x0A, 0x0B, 0x0C, 0x0D])
         }
     }
 
@@ -910,8 +1235,8 @@ impl Translator {
             &name,
             self.has(CASE_INSENSITIVE),
             self.has(UNICODE_CHARACTER_CLASS),
+            self.domain,
         )
-        .ok_or_else(|| format!("Unknown character property name {{{name}}}"))
     }
 
     // ---- anchors ----
@@ -924,23 +1249,30 @@ impl Translator {
         if self.has(UNIX_LINES) {
             r"(?!\z)(?:\A|(?<=\x{A}))".into()
         } else {
-            r"(?!\z)(?:\A|(?<=[\x{A}\x{F0085}])|(?<=\x{D})(?!\x{A}))".into()
+            let after = self.emit(&Set::of(&[0x0A, 0x85, 0x2028, 0x2029]));
+            format!(r"(?!\z)(?:\A|(?<={after})|(?<=\x{{D}})(?!\x{{A}}))")
         }
     }
 
     fn dollar(&self, multiline: bool) -> String {
-        match (self.has(UNIX_LINES), multiline) {
-            (true, true) => r"(?:\z|(?=\x{A}))".into(),
-            (true, false) => r"(?:\z|(?=\x{A}\z))".into(),
-            (false, true) => r"(?:\z|(?=[\x{D}\x{F0085}])|(?<!\x{D})(?=\x{A}))".into(),
-            (false, false) => {
-                r"(?:\z|(?=\x{D}\x{A}\z)|(?=[\x{D}\x{F0085}]\z)|(?<!\x{D})(?=\x{A}\z))".into()
-            }
+        if self.has(UNIX_LINES) {
+            return if multiline {
+                r"(?:\z|(?=\x{A}))".into()
+            } else {
+                r"(?:\z|(?=\x{A}\z))".into()
+            };
+        }
+        // a terminator other than \n
+        let other = self.emit(&Set::of(&[0x0D, 0x85, 0x2028, 0x2029]));
+        if multiline {
+            format!(r"(?:\z|(?={other})|(?<!\x{{D}})(?=\x{{A}}))")
+        } else {
+            format!(r"(?:\z|(?=\x{{D}}\x{{A}}\z)|(?={other}\z)|(?<!\x{{D}})(?=\x{{A}}\z))")
         }
     }
 
     fn boundary(&self, at: bool) -> String {
-        let w = emit_set(&self.word());
+        let w = self.emit(&self.word());
         if at {
             format!("(?:(?<={w})(?!{w})|(?<!{w})(?={w}))")
         } else {
@@ -949,49 +1281,77 @@ impl Translator {
     }
 }
 
-/// Java's `\p{...}` resolution, over Latin-1.
-fn property(name: &str, ci: bool, unicode_classes: bool) -> Option<Set> {
+/// Java `\h`.
+fn horizontal_space() -> Set {
+    Set::from_ranges([
+        (0x20, 0x20),
+        (0x09, 0x09),
+        (0xA0, 0xA0),
+        (0x1680, 0x1680),
+        (0x180E, 0x180E),
+        (0x2000, 0x200A),
+        (0x202F, 0x202F),
+        (0x205F, 0x205F),
+        (0x3000, 0x3000),
+    ])
+}
+
+/// Java `\v`.
+fn vertical_space() -> Set {
+    Set::from_ranges([(0x0A, 0x0D), (0x85, 0x85), (0x2028, 0x2029)])
+}
+
+/// Java's `\p{...}` resolution.
+fn property(name: &str, ci: bool, unicode_classes: bool, domain: Domain) -> Result<Set, String> {
+    let unknown = || format!("Unknown character property name {{{name}}}");
     if let Some((key, value)) = name.split_once('=') {
         return match key {
-            "sc" | "script" => script(value),
-            "blk" | "block" => Some(block(value)),
-            "gc" | "general_category" => java_property(value, ci),
-            _ => None,
+            "sc" | "script" => {
+                script(value).ok_or_else(|| format!("Unknown character script name {{{value}}}"))
+            }
+            "blk" | "block" => block(value),
+            "gc" | "general_category" => java_property(value, ci, domain)
+                .ok_or_else(|| format!("Unknown Unicode property {{name={key}, value={value}}}")),
+            _ => Err(format!(
+                "Unknown Unicode property {{name={key}, value={value}}}"
+            )),
         };
     }
     if let Some(block_name) = name.strip_prefix("In") {
-        return Some(block(block_name));
+        return block(block_name);
     }
     if let Some(rest) = name.strip_prefix("Is") {
         return binary_property(rest, ci)
-            .or_else(|| java_property(rest, ci))
-            .or_else(|| script(rest));
+            .or_else(|| java_property(rest, ci, domain))
+            .or_else(|| script(rest))
+            .ok_or_else(unknown);
     }
     if unicode_classes {
         if let Some(s) = posix_unicode(name, ci) {
-            return Some(s);
+            return Ok(s);
         }
     }
-    java_property(name, ci)
+    java_property(name, ci, domain).ok_or_else(unknown)
 }
 
 fn script(name: &str) -> Option<Set> {
     unicode(&format!("Script={name}"))
 }
 
-/// Only the two Latin-1 blocks can hold matched text; any other block name
-/// is an empty set (Java rejects unknown block names).
-fn block(name: &str) -> Set {
-    let norm: String = name
-        .chars()
-        .filter(|c| !matches!(c, ' ' | '_' | '-'))
-        .flat_map(char::to_lowercase)
-        .collect();
-    match norm.as_str() {
-        "basiclatin" => set_of(|c| c < 0x80),
-        "latin1supplement" | "latin1" => set_of(|c| c >= 0x80),
-        _ => EMPTY,
-    }
+/// `Character.UnicodeBlock.forName(name)`: upper-cased, then the JDK's
+/// name table.
+fn block(name: &str) -> Result<Set, String> {
+    let key = name.to_uppercase();
+    let constant = unicode_blocks::ALIASES
+        .binary_search_by(|(alias, _)| (*alias).cmp(key.as_str()))
+        .map(|i| unicode_blocks::ALIASES[i].1)
+        .map_err(|_| format!("Unknown character block name {{{name}}}"))?;
+    Ok(Set::from_ranges(
+        unicode_blocks::RANGES
+            .iter()
+            .filter(|(_, _, block)| *block == constant)
+            .map(|&(lo, hi, _)| (lo, hi)),
+    ))
 }
 
 fn cased_or(ci: bool, prop: &str) -> Option<Set> {
@@ -999,12 +1359,13 @@ fn cased_or(ci: bool, prop: &str) -> Option<Set> {
 }
 
 fn graph_unicode() -> Set {
-    complement(&unicode_all(&["White_Space", "Cc", "Cs", "Cn"]))
+    unicode_all(&["White_Space", "Cc", "Cs", "Cn"]).minus_from(&Set::range(0, 0x10FFFF))
 }
 
 /// `CharPredicates.forUnicodeProperty` (the `\p{IsXxx}` binary properties).
 fn binary_property(name: &str, ci: bool) -> Option<Set> {
     let upper = name.to_ascii_uppercase();
+    let blank = || unicode("Zs").map(|zs| zs.union(&Set::of(&[0x09])));
     Some(match upper.as_str() {
         "ALPHABETIC" => unicode("Alphabetic")?,
         "ASSIGNED" => unicode("Assigned")?,
@@ -1027,15 +1388,11 @@ fn binary_property(name: &str, ci: bool) -> Option<Set> {
         "WHITESPACE" | "WHITE_SPACE" => unicode("White_Space")?,
         "WORD" => unicode_word(),
         "ALNUM" => unicode_all(&["Alphabetic", "Nd"]),
-        "BLANK" => union(&unicode("Zs")?, &of_chars(&[0x09])),
+        "BLANK" => blank()?,
         "GRAPH" => graph_unicode(),
-        "PRINT" => {
-            let blank = union(&unicode("Zs")?, &of_chars(&[0x09]));
-            intersect(
-                &union(&graph_unicode(), &blank),
-                &complement(&unicode("Cc")?),
-            )
-        }
+        "PRINT" => graph_unicode()
+            .union(&blank()?)
+            .intersect(&unicode("Cc")?.minus_from(&Set::range(0, 0x10FFFF))),
         _ => return None,
     })
 }
@@ -1060,18 +1417,12 @@ fn posix_unicode(name: &str, ci: bool) -> Option<Set> {
 
 /// `CharPredicates.forProperty`: categories, ASCII POSIX classes and the
 /// `java*` `Character` predicates.
-fn java_property(name: &str, ci: bool) -> Option<Set> {
-    static ASCII_PUNCT: OnceLock<Set> = OnceLock::new();
-    let punct = || {
-        *ASCII_PUNCT
-            .get_or_init(|| ascii_range(&[(b'!', b'/'), (b':', b'@'), (b'[', b'`'), (b'{', b'~')]))
-    };
-    let alnum = || ascii_range(&[(b'a', b'z'), (b'A', b'Z'), (b'0', b'9')]);
+fn java_property(name: &str, ci: bool, domain: Domain) -> Option<Set> {
+    let punct = || Set::ascii(&[(b'!', b'/'), (b':', b'@'), (b'[', b'`'), (b'{', b'~')]);
+    let alnum = || Set::ascii(&[(b'a', b'z'), (b'A', b'Z'), (b'0', b'9')]);
     let ignorable = || {
-        union(
-            &ascii_range(&[(0x00, 0x08), (0x0E, 0x1B), (0x7F, 0x9F)]),
-            &unicode("Cf").expect("Cf"),
-        )
+        Set::from_ranges([(0x00, 0x08), (0x0E, 0x1B), (0x7F, 0x9F)])
+            .union(&unicode("Cf").expect("Cf"))
     };
     Some(match name {
         "Lu" | "Ll" | "Lt" if ci => cased(),
@@ -1080,22 +1431,23 @@ fn java_property(name: &str, ci: bool) -> Option<Set> {
         | "Sm" | "Sc" | "Sk" | "So" | "Pi" | "Pf" | "L" | "M" | "N" | "Z" | "C" | "P" | "S"
         | "LC" => unicode(name)?,
         "LD" => unicode_all(&["L", "Nd"]),
-        "L1" | "all" => [true; 256],
-        "ASCII" => set_of(|c| c < 0x80),
+        "L1" => Set::range(0, 0xFF),
+        "all" => domain.universe().clone(),
+        "ASCII" => Set::range(0, 0x7F),
         "Alnum" => alnum(),
-        "Alpha" => ascii_range(&[(b'a', b'z'), (b'A', b'Z')]),
-        "Blank" => of_chars(&[0x20, 0x09]),
-        "Cntrl" => ascii_range(&[(0x00, 0x1F), (0x7F, 0x7F)]),
-        "Digit" => ascii_range(&[(b'0', b'9')]),
-        "Graph" => union(&alnum(), &punct()),
-        "Lower" if ci => ascii_range(&[(b'a', b'z'), (b'A', b'Z')]),
-        "Upper" if ci => ascii_range(&[(b'a', b'z'), (b'A', b'Z')]),
-        "Lower" => ascii_range(&[(b'a', b'z')]),
-        "Upper" => ascii_range(&[(b'A', b'Z')]),
-        "Print" => union(&union(&alnum(), &punct()), &of_chars(&[0x20])),
+        "Alpha" => Set::ascii(&[(b'a', b'z'), (b'A', b'Z')]),
+        "Blank" => Set::of(&[0x20, 0x09]),
+        "Cntrl" => Set::from_ranges([(0x00, 0x1F), (0x7F, 0x7F)]),
+        "Digit" => Set::ascii(&[(b'0', b'9')]),
+        "Graph" => alnum().union(&punct()),
+        "Lower" if ci => Set::ascii(&[(b'a', b'z'), (b'A', b'Z')]),
+        "Upper" if ci => Set::ascii(&[(b'a', b'z'), (b'A', b'Z')]),
+        "Lower" => Set::ascii(&[(b'a', b'z')]),
+        "Upper" => Set::ascii(&[(b'A', b'Z')]),
+        "Print" => alnum().union(&punct()).union(&Set::of(&[0x20])),
         "Punct" => punct(),
-        "Space" => of_chars(&[0x20, 0x09, 0x0A, 0x0B, 0x0C, 0x0D]),
-        "XDigit" => ascii_range(&[(b'0', b'9'), (b'a', b'f'), (b'A', b'F')]),
+        "Space" => Set::of(&[0x20, 0x09, 0x0A, 0x0B, 0x0C, 0x0D]),
+        "XDigit" => Set::ascii(&[(b'0', b'9'), (b'a', b'f'), (b'A', b'F')]),
         "javaLowerCase" => cased_or(ci, "Lowercase")?,
         "javaUpperCase" => cased_or(ci, "Uppercase")?,
         "javaTitleCase" => cased_or(ci, "Lt")?,
@@ -1108,19 +1460,20 @@ fn java_property(name: &str, ci: bool) -> Option<Set> {
         "javaSpaceChar" => unicode_all(&["Zs", "Zl", "Zp"]),
         "javaWhitespace" => {
             let separators = unicode_all(&["Zs", "Zl", "Zp"]);
-            let breaking = intersect(&separators, &complement(&of_chars(&[0xA0])));
-            union(&breaking, &ascii_range(&[(0x09, 0x0D), (0x1C, 0x1F)]))
+            // the non-breaking spaces are not whitespace
+            let non_breaking = Set::of(&[0xA0, 0x2007, 0x202F]);
+            let breaking = separators.intersect(&non_breaking.minus_from(&Set::range(0, 0x10FFFF)));
+            breaking.union(&Set::from_ranges([(0x09, 0x0D), (0x1C, 0x1F)]))
         }
-        "javaISOControl" => ascii_range(&[(0x00, 0x1F), (0x7F, 0x9F)]),
+        "javaISOControl" => Set::from_ranges([(0x00, 0x1F), (0x7F, 0x9F)]),
         "javaMirrored" => unicode("Bidi_Mirrored")?,
         "javaIdentifierIgnorable" => ignorable(),
         "javaJavaIdentifierStart" => unicode_all(&["L", "Nl", "Sc", "Pc"]),
-        "javaJavaIdentifierPart" => union(
-            &unicode_all(&["L", "Sc", "Pc", "Nd", "Nl", "Mc", "Mn"]),
-            &ignorable(),
-        ),
+        "javaJavaIdentifierPart" => {
+            unicode_all(&["L", "Sc", "Pc", "Nd", "Nl", "Mc", "Mn"]).union(&ignorable())
+        }
         "javaUnicodeIdentifierStart" => unicode("ID_Start")?,
-        "javaUnicodeIdentifierPart" => union(&unicode("ID_Continue")?, &ignorable()),
+        "javaUnicodeIdentifierPart" => unicode("ID_Continue")?.union(&ignorable()),
         _ => return None,
     })
 }

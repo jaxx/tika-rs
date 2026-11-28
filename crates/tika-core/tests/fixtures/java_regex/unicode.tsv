@@ -1,0 +1,78 @@
+0	\w+	café{U+A0}naïve_9	false	true	caf ; na ; ve_9
+256	\w+	café{U+A0}naïve_9	false	true	café ; naïve_9
+0	\d+	x٣4{U+FF15}5	false	false	4 ; 5
+256	\d+	x٣4{U+FF15}5	false	false	٣4５5
+0	\s+	a{U+A0}{U+2028} {U+9}b	false	false	 {U+9}
+256	\s+	a{U+A0}{U+2028} {U+9}b	false	false	 {U+2028} {U+9}
+0	\bé\b	é é	false	false	
+0	\bcafé\b	un café!	false	false	
+256	\bcafé\b	un café!	false	false	café
+2	k+	kK{U+212A}k	false	true	kK ; k
+66	k+	kK{U+212A}k	true	true	kKKk
+2	s+	sSſ	false	true	sS
+66	s+	sSſ	true	true	sSſ
+2	ß	SS ß ẞ	false	false	ß
+66	ß	ß ẞ	false	true	ß
+66	é+	éÉ	true	true	éÉ
+2	é+	éÉ	false	true	é
+2	[a-z]+	ABC{U+212A}xyz	false	true	ABC ; xyz
+66	[a-z]+	ABC{U+212A}xyz	true	true	ABCKxyz
+66	[k]	{U+212A}	true	true	K
+66	[Ā-ā]+	āĀ	true	true	āĀ
+0	(?iu)σ+	ΣσςΣ	true	true	ΣσςΣ
+0	.+	a{U+85}b{U+2028}c{U+D}{U+A}d	false	true	a ; b ; c ; d
+1	.+	a{U+85}b{U+2028}c{U+D}{U+A}d	false	true	a{U+85}b{U+2028}c{U+D} ; d
+32	.+	a{U+85}b{U+2028}c	true	true	a{U+85}b{U+2028}c
+0	a$	a{U+2028}	false	true	a
+0	a$	a{U+D}{U+A}	false	true	a
+0	a$	a{U+A}{U+A}	false	false	
+8	^\w	x{U+2028}y{U+85}z{U+D}{U+A}w{U+D}	false	true	x ; y ; z ; w
+8	\w$	x{U+2028}y{U+85}z{U+D}{U+A}w{U+D}	false	true	x ; y ; z ; w
+0	a\Z	a{U+85}	false	true	a
+0	\R	{U+D}{U+A}{U+2029}{U+B}	false	true	{U+D}{U+A} ; {U+2029} ; {U+B}
+0	\h+	a{U+3000}{U+2000}{U+A0} b	false	false	　   
+0	\v+	a{U+2028}{U+B}b	false	false	{U+2028}{U+B}
+0	\p{L}+	1Ωmega😀日本	false	false	Ωmega ; 日本
+0	\p{InGreek}+	aΩβ ἀ	false	false	Ωβ
+0	\p{InGreekExtended}+	Ωἀ	false	false	ἀ
+0	\p{InGREEK_AND_COPTIC}+	Ωβ	ERROR
+0	\p{IsGreek}+	Ωβἀ	true	true	Ωβἀ
+0	\p{sc=Cyrillic}+	яЖz	false	true	яЖ
+0	\p{blk=Latin-1 Supplement}+	aéÿĀ	false	false	éÿ
+0	\p{InLatin1}	é	ERROR
+0	\p{InNoSuchBlock}	x	ERROR
+0	\p{Lu}+	aBΓ	false	false	BΓ
+2	\p{Lu}+	aBΓ	true	true	aBΓ
+0	\p{javaLowerCase}+	Ab ç Ω	false	false	b ; ç
+0	\p{Lower}+	abçd	false	true	ab ; d
+256	\p{Lower}+	abçd	true	true	abçd
+0	\p{IsAlphabetic}+	1aé日	false	false	aé日
+0	\p{Punct}+	a!¡"	false	false	! ; "
+256	\p{Punct}+	a!¡"	false	false	!¡"
+0	[a-z&&[^aeiou]]+	hello	false	true	h ; ll
+0	[\p{L}&&[^\p{Lu}]]+	ÀbcÉf	false	false	bc ; f
+0	[^a]+	b😀c	true	true	b😀c
+0	[😀-😂]+	x😁😂y	false	false	😁😂
+0	\x{1F600}	a😀	false	false	😀
+0	\uD83D\uDE00	a😀	false	false	😀
+0	[\uD83D\uDE00]	a😀	false	false	😀
+0	\0101\x41\u0041	AAA	true	true	AAA
+0	a++a	aaa	false	false	
+0	(?>a+)b	aaab	true	true	aaab
+0	(?<=é)x	éx	false	false	x
+0	(\w)\1	aa éé	false	true	aa|a
+2	(a)\1	aA	true	true	aA|a
+0	(?<year>\d{4})-(?<m>\d\d)	on 2024-10 ok	false	false	2024-10|2024|10
+0	\Qa.b\E+	a.bb a.b	false	true	a.bb ; a.b
+4	a b # comment{U+A}c	abc	true	true	abc
+0	^Title: ([^{U+D}{U+A}]+)	Title: the quick brown fox	true	true	Title: the quick brown fox|the quick brown fox
+8	^Title: ([^{U+D}{U+A}]+)	Something{U+A}Title: the quick brown fox{U+A}Author: x	false	false	Title: the quick brown fox|the quick brown fox
+0	(a)|(b)	b	true	true	b|<null>|b
+0	x*	ab	false	true	 ;  ; 
+0	[	x	ERROR
+0	a{2,1}	x	ERROR
+0	(?<1a>x)	x	ERROR
+0	\p{IsWhite_Space}+	a{U+2029}{U+85} b	false	false	{U+2029}{U+85} 
+0	\p{javaWhitespace}+	a{U+A0}{U+2007}{U+1F} b	false	false	{U+1F} 
+0	\p{all}+	a{U+2028}b	true	true	a{U+2028}b
+0	\p{L1}+	aÿĀ	false	true	aÿ

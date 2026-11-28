@@ -7,6 +7,7 @@ pub mod lang;
 pub mod net;
 pub mod regex;
 pub mod time;
+mod unicode_blocks;
 pub mod util;
 
 /// Java `String.trim()`: strips every leading/trailing char `<= U+0020`

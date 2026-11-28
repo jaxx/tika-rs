@@ -256,6 +256,7 @@ dependencies = [
  "pulldown-cmark",
  "quick-xml",
  "regex",
+ "regex-syntax",
  "serde_json",
  "thiserror",
  "tika-golden",

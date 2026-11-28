@@ -1,0 +1,9 @@
+capture	title	^Title: ([^\r\n]+)
+capture	author	^Author: (\w+)
+capture	id	Id: (\d+)
+capture	keyword	(?i)keyword:(\w+)
+capture	optional	^Optional:( x)?
+capture	zeta	zeta (\d)
+match	has-fox	(?i)\bFOX\b
+match	has-bad	\x{FFFD}
+match	never	^nothing$

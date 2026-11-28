@@ -1,0 +1,8 @@
+Title: Fox
+Author: AAuthor: B
+Author: A
+Id: 42 ÿþ bad
+Keyword:Ã©tÃ©
+zeta 9
+Optional: 
+Title: Fox again

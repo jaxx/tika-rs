@@ -1,0 +1,7 @@
+zeta=9
+has-fox=true
+author=A|B
+has-bad=true
+id=42
+title=Fox|Fox again
+content=Title: FoxAuthor: AAuthor: BAuthor: AId: 42 �� badKeyword:étézeta 9Optional: Title: Fox again

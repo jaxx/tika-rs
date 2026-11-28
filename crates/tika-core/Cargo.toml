@@ -12,6 +12,7 @@ log.workspace = true
 thiserror.workspace = true
 regex.workspace = true
 fancy-regex.workspace = true
+regex-syntax.workspace = true
 quick-xml.workspace = true
 encoding_rs.workspace = true
 
