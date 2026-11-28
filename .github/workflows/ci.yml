@@ -1,0 +1,75 @@
+# The gate from CLAUDE.md on every push and pull request: rustfmt, clippy
+# with warnings denied, and the workspace tests on Linux, Windows and
+# macOS. The golden parity tests read their input documents from the Java
+# Tika checkout (TIKA_SRC); CI checks out apache/tika at golden/TIKA_COMMIT,
+# only the test-document directories.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  RUSTFLAGS: -D warnings
+
+jobs:
+  lint:
+    name: fmt + clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the pinned Tika commit
+        id: tika
+        shell: bash
+        run: echo "commit=$(tr -d '[:space:]' < golden/TIKA_COMMIT)" >> "$GITHUB_OUTPUT"
+      - name: Check out the Java Tika test documents
+        uses: actions/checkout@v4
+        with:
+          repository: apache/tika
+          ref: ${{ steps.tika.outputs.commit }}
+          path: tika-src
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            **/src/test/resources/test-documents/**
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo test
+        shell: bash
+        env:
+          TIKA_SRC: ${{ github.workspace }}/tika-src
+        run: cargo test --workspace
+
+  msrv:
+    name: build on the MSRV (rust-version)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.85
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-targets
