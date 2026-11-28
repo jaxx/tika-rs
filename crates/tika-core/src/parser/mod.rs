@@ -12,6 +12,7 @@ mod parse_record;
 #[allow(clippy::module_inception)]
 mod parser;
 mod parsing_reader;
+mod password_provider;
 mod recursive_parser_wrapper;
 mod regex_capture_parser;
 
@@ -26,5 +27,6 @@ pub use parse_context::WriteLimiterFactory;
 pub use parse_record::ParseRecord;
 pub use parser::{EmptyParser, MimeFilteringDecorator, Parser, ParserDecorator, is_enricher};
 pub use parsing_reader::{ParsingReader, ParsingTask};
+pub use password_provider::{PasswordProvider, SimplePasswordProvider};
 pub use recursive_parser_wrapper::RecursiveParserWrapper;
 pub use regex_capture_parser::{RegexCaptureParser, RegexCaptureParserConfig};
