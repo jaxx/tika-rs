@@ -155,6 +155,26 @@ impl ParserDecorator {
         Arc::new(MimeFilteringDecorator::new(parser, Some(types), None))
     }
 
+    /// `withFallbacks(parsers, types)` (deprecated in Java): a
+    /// [`FallbackParser`](crate::parser::multiple::FallbackParser) over the
+    /// default registry keeping all metadata, claiming `types` unless empty.
+    pub fn with_fallbacks(
+        parsers: Vec<Arc<dyn Parser>>,
+        types: BTreeSet<MediaType>,
+    ) -> Arc<dyn Parser> {
+        use crate::parser::multiple::{FallbackParser, MetadataPolicy};
+        let registry = crate::mime::MediaTypeRegistry::get_default_registry().clone();
+        let p: Arc<dyn Parser> = Arc::new(FallbackParser::new(
+            Some(registry),
+            MetadataPolicy::KeepAll,
+            parsers,
+        ));
+        if types.is_empty() {
+            return p;
+        }
+        Self::with_types(p, types)
+    }
+
     /// `withoutTypes(parser, excludeTypes)`: the parser's types minus
     /// `exclude_types`.
     pub fn without_types(

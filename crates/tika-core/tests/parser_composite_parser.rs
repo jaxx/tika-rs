@@ -298,9 +298,6 @@ fn with_and_without_types() {
     ));
 }
 
-// Java: ParserDecoratorTest#withFallback waits for FallbackParser and
-// ErrorParser (the `multiple` package).
-
 const REF: &str = "http://127.0.0.1:9/";
 
 // Java: ParseRecordExternalReferenceTest#testCapAndCount
@@ -661,4 +658,52 @@ fn set_parsers_limits_each_to_its_type() {
         &["org.apache.tika.parser.EmptyParser"],
     );
     assert_eq!(1, c.get_all_component_parsers().len());
+}
+
+// Java: ParserDecoratorTest#withFallback
+#[test]
+fn with_fallback() {
+    use tika_core::parser::ErrorParser;
+    let only_oct = types(&[&OCTET_STREAM]);
+    let oct_and_text = types(&[&OCTET_STREAM, &TEXT_PLAIN]);
+    let mut context = ParseContext::new();
+
+    let p_fail: Arc<dyn Parser> = Arc::new(ErrorParser);
+    let p_work: Arc<dyn Parser> = Arc::new(DummyParser {
+        types: only_oct,
+        metadata: Vec::new(),
+        xml_text: Some("Fell back!"),
+    });
+    let p_nothing: Arc<dyn Parser> = Arc::new(EmptyParser);
+
+    // Create a combination which will fail first
+    let p = ParserDecorator::with_fallbacks(vec![p_fail, p_work.clone()], oct_and_text.clone());
+
+    // Will claim to support the types given, not those on the child parsers
+    assert_eq!(oct_and_text, p.get_supported_types(&context));
+
+    // Parsing will make it to the second one
+    let mut metadata = Metadata::new();
+    let mut handler = BodyContentHandler::default();
+    p.parse(
+        &mut TikaInputStream::from_bytes(vec![0u8, 1, 2, 3, 4]),
+        &mut handler,
+        &mut metadata,
+        &mut context,
+    )
+    .unwrap();
+    assert_eq!("Fell back!", handler.as_string());
+
+    // With a parser that will work with no output, will get nothing
+    let p = ParserDecorator::with_fallbacks(vec![p_nothing, p_work], oct_and_text);
+    let mut metadata = Metadata::new();
+    let mut handler = BodyContentHandler::default();
+    p.parse(
+        &mut TikaInputStream::from_bytes(vec![0u8, 1, 2, 3, 4]),
+        &mut handler,
+        &mut metadata,
+        &mut context,
+    )
+    .unwrap();
+    assert_eq!("", handler.as_string());
 }
