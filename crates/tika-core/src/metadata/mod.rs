@@ -36,6 +36,7 @@ pub mod office;
 pub mod office_open_xml_extended;
 pub mod tiff;
 pub mod tika_core_properties;
+pub mod tika_paged_text;
 pub mod xmp;
 pub mod xmpdm;
 
@@ -54,6 +55,7 @@ pub(crate) fn ensure_builtins() {
         access_permissions::register_all();
         dublin_core::register_all();
         geographic::register_all();
+        tika_paged_text::register_all();
         http_headers::register_all();
         office::register_all();
         office::register_prefixes();
