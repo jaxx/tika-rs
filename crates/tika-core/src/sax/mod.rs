@@ -42,6 +42,7 @@ mod to_text_content_handler;
 mod to_xml_content_handler;
 mod write_out_content_handler;
 mod xhtml_content_handler;
+mod xmp_content_handler;
 pub mod xpath;
 
 use std::sync::Arc;
@@ -78,6 +79,7 @@ pub use to_xml_content_handler::{ToHtmlContentHandler, ToXmlContentHandler};
 pub(crate) use write_out_content_handler::utf16_prefix;
 pub use write_out_content_handler::{WriteLimiter, WriteOutContentHandler};
 pub use xhtml_content_handler::{ENDLINE, SaxOutputConfig, XHTML, XhtmlContentHandler};
+pub use xmp_content_handler::XmpContentHandler;
 
 use crate::error::TikaError;
 
