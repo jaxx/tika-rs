@@ -27,7 +27,7 @@ jobs:
     name: fmt + clippy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -43,13 +43,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Read the pinned Tika commit
         id: tika
         shell: bash
         run: echo "commit=$(tr -d '[:space:]' < golden/TIKA_COMMIT)" >> "$GITHUB_OUTPUT"
       - name: Check out the Java Tika test documents
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: apache/tika
           ref: ${{ steps.tika.outputs.commit }}
@@ -69,7 +69,7 @@ jobs:
     name: build on the MSRV (rust-version)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.95
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --workspace --all-targets
