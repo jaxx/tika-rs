@@ -125,7 +125,7 @@ fn recognizes(member: &Arc<dyn Parser>, context: &ParseContext) -> Option<bool> 
 
 /// `hasTextRecognizer(enrichers, mediaType, target, context)`: whether
 /// the enricher [`get`] would return produces the document's text: a
-/// [`TextRecognizer`] that recognizes for this context, or a legacy
+/// [`TextRecognizer`](crate::parser::enricher::TextRecognizer) that recognizes for this context, or a legacy
 /// `image/ocr-*` claimant. False while an enrichment is in progress.
 /// `target` is not gated on its size: this is capability, not dispatch.
 pub fn has_text_recognizer(

@@ -30,6 +30,7 @@ pub mod write_limiter;
 
 pub mod access_permissions;
 pub mod dublin_core;
+pub mod external_process;
 pub mod geographic;
 pub mod http_headers;
 pub mod office;
@@ -54,6 +55,7 @@ pub(crate) fn ensure_builtins() {
     ONCE.call_once(|| {
         access_permissions::register_all();
         dublin_core::register_all();
+        external_process::register_all();
         geographic::register_all();
         tika_paged_text::register_all();
         http_headers::register_all();

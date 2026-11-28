@@ -54,7 +54,7 @@ fn compile_all(
 /// `BufferedReader.readLine` over the whole text: lines end at `\n`, `\r`
 /// or `\r\n`, which are not part of the line; a final terminator starts no
 /// empty line.
-fn read_lines(text: &str) -> Vec<&str> {
+pub(crate) fn read_lines(text: &str) -> Vec<&str> {
     let mut lines = Vec::new();
     let bytes = text.as_bytes();
     let mut start = 0;
