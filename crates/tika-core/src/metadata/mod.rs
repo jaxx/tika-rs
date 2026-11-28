@@ -34,6 +34,7 @@ pub mod database;
 pub mod dwg;
 pub mod epub;
 pub mod file_system;
+pub mod filter;
 pub mod font;
 pub mod google;
 pub mod html;
