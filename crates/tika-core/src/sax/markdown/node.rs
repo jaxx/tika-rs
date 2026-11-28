@@ -34,6 +34,9 @@ pub(crate) enum Kind {
     Link(String),
     Image(String),
     HardLineBreak,
+    /// Never built by the handler; only in parsed test documents.
+    #[cfg_attr(not(test), expect(dead_code))]
+    SoftLineBreak,
     HtmlInline(String),
     TableBlock,
     TableHead,

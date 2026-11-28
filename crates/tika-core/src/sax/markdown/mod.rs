@@ -8,3 +8,6 @@
 pub(crate) mod html_table_recorder;
 pub(crate) mod node;
 pub(crate) mod render;
+
+#[cfg(test)]
+mod fast_text_renderer_tests;

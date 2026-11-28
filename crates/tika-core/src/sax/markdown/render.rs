@@ -182,10 +182,25 @@ struct Renderer<'t> {
     pipe: AsciiMatcher,
     /// the table renderer's columns (alignment is never set: their count)
     columns: usize,
+    /// Text through commonmark's own `CoreMarkdownNodeRenderer`, for the
+    /// differential tests.
+    #[cfg(test)]
+    stock_text: bool,
 }
 
 /// `MarkdownRenderer.render(node)`.
 pub(crate) fn render(tree: &Tree, node: NodeId) -> String {
+    render_with(tree, node, false)
+}
+
+/// `render` with commonmark's stock text renderer in place of
+/// `FastMarkdownTextRenderer` (`FastMarkdownTextRendererTest`'s `STOCK`).
+#[cfg(test)]
+pub(crate) fn render_stock(tree: &Tree, node: NodeId) -> String {
+    render_with(tree, node, true)
+}
+
+fn render_with(tree: &Tree, node: NodeId, #[allow(unused)] stock_text: bool) -> String {
     let text_escape = text_escape();
     let mut r = Renderer {
         tree,
@@ -195,6 +210,8 @@ pub(crate) fn render(tree: &Tree, node: NodeId) -> String {
         heading_escape: text_escape.with("#"),
         pipe: AsciiMatcher::of("|"),
         columns: 0,
+        #[cfg(test)]
+        stock_text,
     };
     r.render(node);
     r.writer.buffer
@@ -307,6 +324,9 @@ impl Renderer<'_> {
                 self.writer.raw("  ");
                 self.writer.line();
             }
+            Kind::SoftLineBreak => self.writer.line(),
+            #[cfg(test)]
+            Kind::Text(literal) if self.stock_text => self.stock_text(node, &literal),
             Kind::Text(literal) => self.text(node, &literal),
             Kind::TableBlock => {
                 self.columns = 0;
@@ -358,10 +378,10 @@ impl Renderer<'_> {
 
     /// `LineBreakVisitor`: a hard or soft break anywhere below.
     fn has_line_break(&self, node: NodeId) -> bool {
-        self.tree
-            .children(node)
-            .into_iter()
-            .any(|c| *self.tree.kind(c) == Kind::HardLineBreak || self.has_line_break(c))
+        self.tree.children(node).into_iter().any(|c| {
+            matches!(self.tree.kind(c), Kind::HardLineBreak | Kind::SoftLineBreak)
+                || self.has_line_break(c)
+        })
     }
 
     fn heading(&mut self, node: NodeId, level: u8) {
@@ -539,6 +559,70 @@ impl Renderer<'_> {
         }
         if bang_before_link {
             self.writer.raw("\\!");
+        }
+    }
+
+    /// commonmark 0.32.0 `CoreMarkdownNodeRenderer.visit(Text)`: as
+    /// [`Self::text`] but no `+` escape, and the text goes through
+    /// `writer.text` character by character.
+    #[cfg(test)]
+    fn stock_text(&mut self, node: NodeId, literal: &str) {
+        let mut literal = literal;
+        if self.writer.at_line_start
+            && let Some(c) = literal.chars().next()
+        {
+            match c {
+                '-' | '#' => {
+                    self.writer.raw(&format!("\\{c}"));
+                    literal = &literal[1..];
+                }
+                '=' => {
+                    if self.tree.prev(node).is_some() {
+                        self.writer.raw("\\=");
+                        literal = &literal[1..];
+                    }
+                }
+                '0'..='9' => {
+                    let digits = literal.bytes().take_while(u8::is_ascii_digit).count();
+                    if digits <= 9
+                        && let Some(d @ (b'.' | b')')) = literal.as_bytes().get(digits).copied()
+                    {
+                        self.writer.raw(&literal[..digits]);
+                        self.writer.raw(&format!("\\{}", d as char));
+                        literal = &literal[digits + 1..];
+                    }
+                }
+                '\t' => {
+                    self.writer.raw("&#9;");
+                    literal = &literal[1..];
+                }
+                ' ' => {
+                    self.writer.raw("&#32;");
+                    literal = &literal[1..];
+                }
+                _ => {}
+            }
+        }
+        let in_heading = self
+            .tree
+            .parent(node)
+            .is_some_and(|p| matches!(self.tree.kind(p), Kind::Heading(_)));
+        let escape = if in_heading {
+            self.heading_escape
+        } else {
+            self.text_escape
+        };
+        if literal.ends_with('!')
+            && self
+                .tree
+                .next(node)
+                .is_some_and(|n| matches!(self.tree.kind(n), Kind::Link(_)))
+        {
+            self.writer
+                .text(&literal[..literal.len() - 1], Some(&escape));
+            self.writer.raw("\\!");
+        } else {
+            self.writer.text(literal, Some(&escape));
         }
     }
 
