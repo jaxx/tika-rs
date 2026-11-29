@@ -292,6 +292,92 @@ impl CharsetDecoder {
         }
     }
 
+    /// `reset()`, then `decode(ByteBuffer.wrap(window), CharBuffer.allocate(1),
+    /// true)` with `CodingErrorAction.REPORT`: how many bytes the first char
+    /// takes, or the error. Most of Java's decoders look at the next char
+    /// before they find the one-char buffer full, so a malformed or
+    /// incomplete second char in the window is an error too; the
+    /// `DoubleByte` ones (`Shift_JIS`, `windows-31j`, `EUC-KR`, `GBK`, ...)
+    /// stop at the full buffer first. A first char that needs two UTF-16
+    /// units does not fit, and nothing is consumed for it.
+    pub fn decode_first_char(&mut self, window: &[u8]) -> Result<usize, MalformedInput> {
+        self.reset();
+        if let Kind::Whatwg(decoder) = &self.kind {
+            // encoding_rs keeps room for two units, so the first char's
+            // end is found from growing prefixes (the WHATWG multi-byte
+            // decoders carry no state from one char to the next)
+            let encoding = decoder.encoding();
+            let next_char_checked = !DOUBLE_BYTE.contains(&self.charset.name());
+            let run = |bytes: &[u8], last: bool| {
+                let mut d = encoding.new_decoder_without_bom_handling();
+                let mut out = [0u16; 8];
+                let (result, _, written) =
+                    d.decode_to_utf16_without_replacement(bytes, &mut out, last);
+                (
+                    matches!(result, encoding_rs::DecoderResult::Malformed(..)),
+                    written,
+                )
+            };
+            for k in 1..=window.len() {
+                match run(&window[..k], false) {
+                    (true, _) => return Err(MalformedInput),
+                    (false, 0) => {}
+                    (false, 1) => {
+                        if !next_char_checked {
+                            return Ok(k);
+                        }
+                        return match run(&window[k..], true) {
+                            (true, 0) => Err(MalformedInput),
+                            _ => Ok(k),
+                        };
+                    }
+                    // a surrogate pair, or a sequence giving two chars:
+                    // no room in the one-char buffer
+                    (false, _) => return Ok(0),
+                }
+            }
+            // what is left at the end of input is malformed
+            return if window.is_empty() {
+                Ok(0)
+            } else {
+                Err(MalformedInput)
+            };
+        }
+        if let Kind::Replacement { .. } = self.kind {
+            return if window.is_empty() {
+                Ok(0)
+            } else {
+                Err(MalformedInput)
+            };
+        }
+        let mut consumed = 0;
+        loop {
+            if consumed == window.len() {
+                return Ok(consumed);
+            }
+            match self.step(&window[consumed..]) {
+                // a BOM: consumed, no char
+                Step::Char(n, None) => consumed += n,
+                Step::Char(n, Some(c)) => {
+                    if c.len_utf16() == 2 {
+                        return Ok(consumed);
+                    }
+                    consumed += n;
+                    break;
+                }
+                // what is left at the end of input is malformed
+                Step::Malformed(_) | Step::Underflow => return Err(MalformedInput),
+            }
+        }
+        if consumed == window.len() {
+            return Ok(consumed);
+        }
+        match self.step(&window[consumed..]) {
+            Step::Malformed(_) | Step::Underflow => Err(MalformedInput),
+            Step::Char(..) => Ok(consumed),
+        }
+    }
+
     /// `reset()`: back to the initial state.
     pub fn reset(&mut self) {
         if let Some(d) = CharsetDecoder::new(self.charset) {
@@ -299,6 +385,22 @@ impl CharsetDecoder {
         }
     }
 }
+
+/// The JDK charsets whose decoders are `sun.nio.cs.DoubleByte.Decoder`s:
+/// their loop stops when the output is full before it reads the next
+/// char.
+const DOUBLE_BYTE: &[&str] = &[
+    "Shift_JIS",
+    "windows-31j",
+    "EUC-KR",
+    "x-windows-949",
+    "GBK",
+    "x-mswin-936",
+    "GB2312",
+    "Big5",
+    "Big5-HKSCS",
+    "x-windows-950",
+];
 
 fn whatwg_run(
     decoder: &mut encoding_rs::Decoder,

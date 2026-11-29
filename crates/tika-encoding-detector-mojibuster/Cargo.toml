@@ -1,0 +1,19 @@
+[package]
+name = "tika-encoding-detector-mojibuster"
+description = "Statistical charset detection for tika-rs (Java tika-encoding-detector-mojibuster)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tika-core = { path = "../tika-core" }
+
+[dev-dependencies]
+# the tests' String.getBytes(charset) for the multi-byte charsets (no
+# encoders are ported)
+encoding_rs.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true

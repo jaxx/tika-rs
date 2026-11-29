@@ -460,6 +460,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "tika-encoding-detector-mojibuster"
+version = "0.1.0"
+dependencies = [
+ "encoding_rs",
+ "sha2",
+ "tika-core",
+]
+
+[[package]]
 name = "tika-golden"
 version = "0.1.0"
 dependencies = [

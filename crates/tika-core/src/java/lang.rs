@@ -263,6 +263,19 @@ pub fn new_string_utf8(src: &[u8]) -> String {
     out
 }
 
+static CASED_LETTER: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\A[\p{Lu}\p{Ll}\p{Lt}]\z").unwrap());
+
+/// `Character.getType(int)` is `UPPERCASE_LETTER`, `LOWERCASE_LETTER` or
+/// `TITLECASE_LETTER` (general category `Lu`, `Ll` or `Lt`; the regex
+/// crate's Unicode version, which may differ from the JDK's).
+pub fn is_cased_letter(c: u32) -> bool {
+    char::from_u32(c).is_some_and(|ch| {
+        let mut buf = [0u8; 4];
+        CASED_LETTER.is_match(ch.encode_utf8(&mut buf))
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
