@@ -13,6 +13,7 @@ tika-core = { path = "../tika-core" }
 # the tests' String.getBytes(charset) for the multi-byte charsets (no
 # encoders are ported)
 encoding_rs.workspace = true
+md-5.workspace = true
 sha2.workspace = true
 
 [lints]

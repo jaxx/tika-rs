@@ -630,6 +630,22 @@ impl Charset {
             || whatwg(self.name()).is_some()
     }
 
+    /// The byte-to-char table of a single-byte charset (one UTF-16 unit
+    /// per byte value, U+FFFD where unmapped), or `None` for any other
+    /// charset or one without a ported decoder.
+    pub fn single_byte_table(&self) -> Option<[u16; 256]> {
+        if !self.is_jdk() && self.name() == "x-user-defined" {
+            return Some(std::array::from_fn(|b| {
+                if b < 0x80 {
+                    b as u16
+                } else {
+                    0xF700 + b as u16
+                }
+            }));
+        }
+        SINGLE_BYTE_TABLES.get(self.name()).copied()
+    }
+
     /// `new String(bytes, charset)`; `None` when no decoder is ported.
     pub fn decode(&self, bytes: &[u8]) -> Option<String> {
         let mut decoder = self.new_decoder()?;

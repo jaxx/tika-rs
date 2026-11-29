@@ -42,6 +42,22 @@ impl JavaRandom {
     pub fn next_usize(&mut self, bound: usize) -> usize {
         self.next_int(i32::try_from(bound).unwrap()) as usize
     }
+
+    /// `nextBytes(bytes)`.
+    pub fn next_bytes(&mut self, bytes: &mut [u8]) {
+        for chunk in bytes.chunks_mut(4) {
+            let mut rnd = self.next(32);
+            for b in chunk {
+                *b = rnd as u8;
+                rnd >>= 8;
+            }
+        }
+    }
+
+    /// `nextBoolean()`.
+    pub fn next_boolean(&mut self) -> bool {
+        self.next(1) != 0
+    }
 }
 
 /// `s.getBytes(charset)` for the charsets the tests use; an unmappable
