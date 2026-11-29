@@ -11,9 +11,16 @@ use std::collections::HashMap;
 use std::fmt;
 use std::sync::LazyLock;
 
-/// Tika's browser-patched charsets (`PatchedCharset`): not the JDK's, so
-/// not found by name; [`Charset::patched`] hands them out.
-const PATCHED_NAMES: [&str; 2] = ["x-Big5-HKSCS-WHATWG", "x-eucJP-Open-WHATWG"];
+/// Charsets Tika defines itself, not the JDK's, so not found by name: the
+/// browser-patched ones of `CharsetSupersets` (`PatchedCharset`,
+/// [`Charset::patched`]) and the WHATWG `replacement` and `x-user-defined`
+/// of tika-encoding-detector-html ([`Charset::custom`]).
+const CUSTOM_NAMES: [&str; 4] = [
+    "x-Big5-HKSCS-WHATWG",
+    "x-eucJP-Open-WHATWG",
+    "replacement",
+    "x-user-defined",
+];
 
 /// The JDK's charsets: one line each, the canonical name and then its
 /// aliases, tab-separated.
@@ -46,8 +53,8 @@ static REGISTRY: LazyLock<Registry> = LazyLock::new(|| {
         charsets.push((canonical, aliases));
     }
     let jdk_count = charsets.len();
-    for patched in PATCHED_NAMES {
-        charsets.push((patched, Vec::new()));
+    for custom in CUSTOM_NAMES {
+        charsets.push((custom, Vec::new()));
     }
     Registry {
         charsets,
@@ -154,15 +161,29 @@ impl Charset {
     ///
     /// [`for_name`]: Self::for_name
     pub fn patched(name: &str) -> Option<Charset> {
+        Self::custom(name).filter(Charset::is_patched)
+    }
+
+    /// A charset Tika defines itself by name: the browser-patched ones,
+    /// `replacement` and `x-user-defined`. [`for_name`] does not resolve
+    /// these.
+    ///
+    /// [`for_name`]: Self::for_name
+    pub fn custom(name: &str) -> Option<Charset> {
         (REGISTRY.jdk_count..REGISTRY.charsets.len())
             .find(|&i| REGISTRY.charsets[i].0 == name)
             .map(Charset)
     }
 
+    /// Whether this is one of the JDK's charsets (not a [`custom`](Self::custom) one).
+    pub fn is_jdk(&self) -> bool {
+        self.0 < REGISTRY.jdk_count
+    }
+
     /// Whether this is a browser-patched charset (Java: a
     /// `PatchedCharset`, not registered with `Charset.forName`).
     pub fn is_patched(&self) -> bool {
-        self.0 >= REGISTRY.jdk_count
+        !self.is_jdk() && self.name().ends_with("-WHATWG")
     }
 
     /// `PatchedCharset.base()` for a patched charset, else `self`

@@ -72,6 +72,14 @@ enum Kind {
         current: ByteOrder,
     },
     Single(&'static [u16; 256]),
+    /// WHATWG `replacement` (`ReplacementCharset`): one U+FFFD for all the
+    /// input, whatever it is
+    Replacement {
+        replaced: bool,
+    },
+    /// WHATWG `x-user-defined` (`XUserDefinedCharset`): ASCII, and byte `b`
+    /// from 0x80 up as U+F700 + b
+    XUserDefined,
     Whatwg(Box<encoding_rs::Decoder>),
 }
 
@@ -158,6 +166,8 @@ impl CharsetDecoder {
                 expected: Little,
                 current: None,
             },
+            "replacement" if !charset.is_jdk() => Kind::Replacement { replaced: false },
+            "x-user-defined" if !charset.is_jdk() => Kind::XUserDefined,
             name => match SINGLE_BYTE_TABLES.get(name) {
                 Some(table) => Kind::Single(table),
                 Option::None => {
@@ -204,6 +214,17 @@ impl CharsetDecoder {
     ) -> Result<(), MalformedInput> {
         if let Kind::Whatwg(decoder) = &mut self.kind {
             return whatwg_run(decoder, input, end_of_input, out, strict);
+        }
+        if let Kind::Replacement { replaced } = &mut self.kind {
+            // malformedForLength(remaining) once, then everything is consumed
+            if !input.is_empty() && !*replaced {
+                *replaced = true;
+                if strict {
+                    return Err(MalformedInput);
+                }
+                out.push(REPLACEMENT);
+            }
+            return Ok(());
         }
         let mut buf = std::mem::take(&mut self.pending);
         buf.extend_from_slice(input);
@@ -257,7 +278,17 @@ impl CharsetDecoder {
                     Step::Char(1, Some(char::from_u32(u32::from(u)).unwrap_or(REPLACEMENT)))
                 }
             }
-            Kind::Whatwg(_) => unreachable!("decoded by encoding_rs"),
+            Kind::XUserDefined => {
+                let b = src[0];
+                let c = if b < 0x80 {
+                    char::from(b)
+                } else {
+                    // U+F780..U+F7FF: private use, always a char
+                    char::from_u32(0xF700 + u32::from(b)).unwrap_or(REPLACEMENT)
+                };
+                Step::Char(1, Some(c))
+            }
+            Kind::Whatwg(_) | Kind::Replacement { .. } => unreachable!("decoded in run"),
         }
     }
 
@@ -492,7 +523,8 @@ impl Charset {
                 | "UTF-32LE"
                 | "X-UTF-32BE-BOM"
                 | "X-UTF-32LE-BOM"
-        ) || SINGLE_BYTE_TABLES.contains_key(self.name())
+        ) || (!self.is_jdk() && matches!(self.name(), "replacement" | "x-user-defined"))
+            || SINGLE_BYTE_TABLES.contains_key(self.name())
             || whatwg(self.name()).is_some()
     }
 

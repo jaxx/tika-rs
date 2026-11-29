@@ -453,6 +453,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "tika-encoding-detector-html"
+version = "0.1.0"
+dependencies = [
+ "tika-core",
+]
+
+[[package]]
 name = "tika-golden"
 version = "0.1.0"
 dependencies = [

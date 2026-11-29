@@ -12,6 +12,7 @@ crates/
   tika-parsers-standard/# facade: cargo features enable families, builds DefaultParser
   tika-serialization/   # tika-serialization (JSON for metadata; config deserialization later)
   tika-parser-digest-commons/ # tika-parser-digest-commons (CommonsDigester for --digest)
+  tika-encoding-detector-<name>/ # tika-encoding-detectors/tika-encoding-detector-<name> (html, mojibuster, ...)
   tika-cli/             # tika-app  (binary name: tika-rs)
   tika-server/          # tika-server (phase 11)
 ```
