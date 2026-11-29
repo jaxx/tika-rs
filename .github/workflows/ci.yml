@@ -2,7 +2,8 @@
 # with warnings denied, and the workspace tests on Linux, Windows and
 # macOS. The golden parity tests read their input documents from the Java
 # Tika checkout (TIKA_SRC); CI checks out apache/tika at golden/TIKA_COMMIT,
-# only the test-document directories.
+# only the test-document directories (and tika-app's test data and
+# configs, which the CLI tests read).
 name: CI
 
 on:
@@ -57,6 +58,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             **/src/test/resources/test-documents/**
+            tika-app/src/test/resources/test-data/**
+            tika-app/src/test/resources/configs/**
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: cargo test
