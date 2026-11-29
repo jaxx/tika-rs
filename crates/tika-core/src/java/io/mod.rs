@@ -17,10 +17,12 @@ use std::sync::Arc;
 
 mod buffered;
 mod file;
+mod reader;
 mod writer;
 
 pub use buffered::{BufferedInputStream, BufferedOutputStream};
 pub use file::{FileInputStream, create_temp_directory, create_temp_file};
+pub use reader::{InputStreamReader, Reader};
 pub use writer::{OutputStreamWriter, StringWriter, Writer};
 
 /// An owned, sendable Java `InputStream`.

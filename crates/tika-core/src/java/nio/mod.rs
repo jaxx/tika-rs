@@ -3,3 +3,4 @@
 //! `java.nio`.
 
 pub mod charset;
+pub mod decoder;

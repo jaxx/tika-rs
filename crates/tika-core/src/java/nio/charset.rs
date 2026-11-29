@@ -5,12 +5,15 @@
 //! (`charsets.txt`, from `Charset.availableCharsets()`; regenerate with
 //! `tools/charsets/Dump.java`).
 //!
-//! Only the names: encoding and decoding go through `encoding_rs`, which
-//! does not cover every JDK charset (the EBCDIC `IBM*` ones, for one).
+//! Decoding is [`decoder`](super::decoder); no encoders are ported.
 
 use std::collections::HashMap;
 use std::fmt;
 use std::sync::LazyLock;
+
+/// Tika's browser-patched charsets (`PatchedCharset`): not the JDK's, so
+/// not found by name; [`Charset::patched`] hands them out.
+const PATCHED_NAMES: [&str; 2] = ["x-Big5-HKSCS-WHATWG", "x-eucJP-Open-WHATWG"];
 
 /// The JDK's charsets: one line each, the canonical name and then its
 /// aliases, tab-separated.
@@ -18,6 +21,9 @@ const TABLE: &str = include_str!("charsets.txt");
 
 struct Registry {
     charsets: Vec<(&'static str, Vec<&'static str>)>,
+    /// how many of `charsets` are the JDK's; the rest are the browser
+    /// patches of `CharsetSupersets`, which `forName` does not resolve
+    jdk_count: usize,
     /// lower-cased canonical names and aliases → index
     by_name: HashMap<String, usize>,
 }
@@ -39,7 +45,15 @@ static REGISTRY: LazyLock<Registry> = LazyLock::new(|| {
         }
         charsets.push((canonical, aliases));
     }
-    Registry { charsets, by_name }
+    let jdk_count = charsets.len();
+    for patched in PATCHED_NAMES {
+        charsets.push((patched, Vec::new()));
+    }
+    Registry {
+        charsets,
+        jdk_count,
+        by_name,
+    }
 });
 
 /// A JDK charset, by name.
@@ -116,7 +130,7 @@ impl Charset {
 
     /// `availableCharsets().values()`, by canonical name.
     pub fn available_charsets() -> impl Iterator<Item = Charset> {
-        (0..REGISTRY.charsets.len()).map(Charset)
+        (0..REGISTRY.jdk_count).map(Charset)
     }
 }
 
@@ -130,5 +144,34 @@ impl fmt::Display for Charset {
     /// `toString()`: the canonical name.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(self.name())
+    }
+}
+
+impl Charset {
+    /// A browser-patched charset of `CharsetSupersets` by name
+    /// (`x-Big5-HKSCS-WHATWG`, `x-eucJP-Open-WHATWG`); [`for_name`]
+    /// does not resolve these.
+    ///
+    /// [`for_name`]: Self::for_name
+    pub fn patched(name: &str) -> Option<Charset> {
+        (REGISTRY.jdk_count..REGISTRY.charsets.len())
+            .find(|&i| REGISTRY.charsets[i].0 == name)
+            .map(Charset)
+    }
+
+    /// Whether this is a browser-patched charset (Java: a
+    /// `PatchedCharset`, not registered with `Charset.forName`).
+    pub fn is_patched(&self) -> bool {
+        self.0 >= REGISTRY.jdk_count
+    }
+
+    /// `PatchedCharset.base()` for a patched charset, else `self`
+    /// (`CharsetSupersets.jdkCharset`).
+    pub fn jdk_charset(&self) -> Charset {
+        match self.name() {
+            "x-Big5-HKSCS-WHATWG" => Charset::for_name("Big5-HKSCS").expect("a JDK charset"),
+            "x-eucJP-Open-WHATWG" => Charset::for_name("x-eucJP-Open").expect("a JDK charset"),
+            _ => *self,
+        }
     }
 }
