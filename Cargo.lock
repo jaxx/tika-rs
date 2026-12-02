@@ -464,6 +464,7 @@ name = "tika-encoding-detector-mojibuster"
 version = "0.1.0"
 dependencies = [
  "encoding_rs",
+ "log",
  "md-5",
  "sha2",
  "tika-core",

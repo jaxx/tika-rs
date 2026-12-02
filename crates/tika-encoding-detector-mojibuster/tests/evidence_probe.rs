@@ -1,15 +1,20 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! Port of `EvidenceProbeTest`. Its `detect(...)` assertions (Mojibuster's
-//! verdict on the probe) wait for `MojibusterEncodingDetector`; the probe
-//! bytes themselves are also checked against Java in `java_parity`.
+//! Port of `EvidenceProbeTest`. The probe bytes are also checked against
+//! Java in `java_parity`.
 
 mod common;
 
 use common::*;
+use std::sync::{Arc, LazyLock, Mutex};
+
+use tika_core::detect::{EncodingDetector, EncodingDetectorContext, SharedEncodingDetectorContext};
 use tika_core::io::TikaInputStream;
 use tika_core::java::io::ByteArrayInputStream;
 use tika_core::java::nio::charset::Charset;
+use tika_core::metadata::Metadata;
+use tika_core::parser::ParseContext;
+use tika_encoding_detector_mojibuster::MojibusterEncodingDetector;
 use tika_encoding_detector_mojibuster::adaptive_probe::{
     DEFAULT_CONTENT_TARGET as CT, DEFAULT_RAW_CAP as RC,
 };
@@ -21,6 +26,21 @@ fn prefix(b: &[u8]) -> Vec<u8> {
 
 fn evidence(b: &[u8]) -> Vec<u8> {
     evidence_probe::read(&mut TikaInputStream::from_bytes(b.to_vec()), CT, RC).unwrap()
+}
+
+static DET: LazyLock<MojibusterEncodingDetector> =
+    LazyLock::new(|| MojibusterEncodingDetector::new().unwrap());
+
+/// The top charset of the stream path, with a probe cache in the context.
+fn detect(b: &[u8]) -> String {
+    let mut pc = ParseContext::new();
+    pc.set::<SharedEncodingDetectorContext>(Some(Mutex::new(EncodingDetectorContext::new())));
+    let mut tis = TikaInputStream::from_bytes(b.to_vec());
+    DET.detect(Some(&mut tis), &mut Metadata::new(), &mut pc)
+        .unwrap()[0]
+        .get_charset()
+        .name()
+        .to_string()
 }
 
 fn high_bytes(b: &[u8]) -> usize {
@@ -57,10 +77,14 @@ fn late_utf8_is_found_past_an_ascii_prefix() {
     ]);
     let pre = prefix(&b);
     assert_eq!(0, high_bytes(&pre));
+    assert_eq!(
+        "windows-1252",
+        DET.detect_bytes(&pre)[0].get_charset().name()
+    );
     let p = evidence(&b);
     assert_eq!(pre, p[..pre.len()]);
     assert!(p.len() < pre.len() + 2_000, "probe length {}", p.len());
-    // detect(pre) is windows-1252 and detect(b) UTF-8: with Mojibuster
+    assert_eq!("UTF-8", detect(&b));
 }
 
 // Java: EvidenceProbeTest#evidenceFollowsThePrefixAfterANewline
@@ -137,12 +161,15 @@ fn iso2022_jp_past_the_prefix_is_windowed_to_its_closing_escape() {
         "ISO-2022-JP",
     );
     let b = cat(&[&ascii(20_000, 7), &jp, &ascii(5_000, 8)]);
+    assert_eq!(
+        "windows-1252",
+        detect(&cat(&[&ascii(20_000, 7), &ascii(5_000, 8)]))
+    );
     let p = evidence(&b);
     let esc = index_of(&jp, &[0x1B, b'$', b'B']);
     let close = last_index_of(&jp, &[0x1B, b'(', b'B']);
     assert!(contains(&p, &jp[esc..close + 3]));
-    // detect(ascii only) is windows-1252 and detect(b) ISO-2022-JP: with
-    // Mojibuster
+    assert_eq!("ISO-2022-JP", detect(&b));
 }
 
 // Java: EvidenceProbeTest#iso2022JpWithAStrayLateHighByteKeepsThePrefix
@@ -154,7 +181,7 @@ fn iso2022_jp_with_a_stray_late_high_byte_keeps_the_prefix() {
     // escapes inside the prefix: the prefix is evidence enough
     let early = cat(&[&jp, &ascii(20_000, 11), &w1252("café")]);
     assert_eq!(prefix(&early), evidence(&early));
-    // detect(early) is ISO-2022-JP: with Mojibuster
+    assert_eq!("ISO-2022-JP", detect(&early));
 }
 
 // Java: EvidenceProbeTest#hzRunIsWindowedWhole
@@ -235,7 +262,7 @@ fn ibm424_with_late_latin_keeps_the_prefix() {
     let p = evidence(&b);
     assert!(p.len() > pre.len());
     assert_eq!(pre, p[..pre.len()]);
-    // detect(b) is IBM424: with Mojibuster
+    assert_eq!("IBM424", detect(&b));
 }
 
 // Java: EvidenceProbeTest#ibm420PrefixIsKeptWhole
@@ -248,7 +275,7 @@ fn ibm420_prefix_is_kept_whole() {
     let pre = prefix(&b);
     let p = evidence(&b);
     assert_eq!(pre, p[..pre.len()]);
-    // detect(b) is IBM420: with Mojibuster
+    assert_eq!("IBM420", detect(&b));
 }
 
 // Java: EvidenceProbeTest#streamsUseTheSmallerCap
@@ -280,5 +307,25 @@ fn streams_use_the_smaller_cap() {
 
 // Java: EvidenceProbeTest#probeIsCachedUnderItsKind
 #[test]
-#[ignore = "needs MojibusterEncodingDetector (the next slice)"]
-fn probe_is_cached_under_its_kind() {}
+fn probe_is_cached_under_its_kind() {
+    let b = cat(&[&ascii(40_000, 17), &utf8(&RUSSIAN.repeat(20))]);
+    let ctx: Arc<SharedEncodingDetectorContext> =
+        Arc::new(Mutex::new(EncodingDetectorContext::new()));
+    let mut pc = ParseContext::new();
+    pc.set_arc(Some(Arc::clone(&ctx)));
+    let mut tis = TikaInputStream::from_bytes(b.clone());
+    let top = DET
+        .detect(Some(&mut tis), &mut Metadata::new(), &mut pc)
+        .unwrap()
+        .remove(0);
+    assert_eq!("UTF-8", top.get_charset().name());
+    let ctx = ctx.lock().unwrap();
+    let cache = ctx.get_probe_cache();
+    let ct = i32::try_from(CT).unwrap();
+    let rc = i32::try_from(RC).unwrap();
+    assert_eq!(
+        evidence(&b),
+        *cache.get_kind(evidence_probe::KIND, ct, rc).unwrap()
+    );
+    assert_eq!(None, cache.get(ct, rc));
+}

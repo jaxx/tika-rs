@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! Port of `LatinFallbackTest`: the byte-walk decode-equivalence helper.
-//! Its fallback test runs `MojibusterEncodingDetector`'s rule and waits
-//! for that class.
+//! Port of `LatinFallbackTest`: the byte-walk decode-equivalence helper and
+//! `MojibusterEncodingDetector`'s Latin-sibling fallback.
 
+use tika_core::detect::{EncodingResult, ResultType};
 use tika_core::java::nio::charset::Charset;
+use tika_encoding_detector_mojibuster::apply_latin_sibling_fallback;
 use tika_encoding_detector_mojibuster::decode_equivalence::byte_identical_on_probe;
 
 fn cs(name: &str) -> Charset {
@@ -99,5 +100,29 @@ fn multi_byte_charsets_never_look_byte_identical() {
 
 // Java: LatinFallbackTest#identicalDecodeSiblingIsRelabeledWindows1252
 #[test]
-#[ignore = "needs MojibusterEncodingDetector.applyLatinSiblingFallback (the next slice)"]
-fn identical_decode_sibling_is_relabeled_windows1252() {}
+fn identical_decode_sibling_is_relabeled_windows1252() {
+    let (win1254, win1252) = (cs("windows-1254"), cs("windows-1252"));
+    let statistical = |c: Charset, conf: f32| {
+        EncodingResult::with_type(c, conf, Some(c.name()), ResultType::Statistical)
+    };
+    let english = latin1("The café on the corner opens at nine.");
+    let ranked = vec![statistical(win1254, 1.0), statistical(win1252, 0.4)];
+    let out = apply_latin_sibling_fallback(&english, ranked.clone());
+    assert_eq!(win1252, out[0].get_charset());
+    assert_eq!(1.0, out[0].get_confidence());
+    assert_eq!(2, out.len());
+    // 0xF0 is ğ in windows-1254 and ð in windows-1252: a real
+    // Turkish byte keeps its label
+    let turkish = [b'D', b'o', 0xF0, b'u'];
+    assert_eq!(
+        win1254,
+        apply_latin_sibling_fallback(&turkish, ranked)[0].get_charset()
+    );
+    let cjk = vec![statistical(cs("GB18030"), 1.0)];
+    assert_eq!(
+        "GB18030",
+        apply_latin_sibling_fallback(&english, cjk)[0]
+            .get_charset()
+            .name()
+    );
+}
