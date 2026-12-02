@@ -5,7 +5,7 @@
 use std::sync::{Arc, RwLock};
 
 use crate::detect::{DefaultEncodingDetector, EncodingDetector};
-use crate::parser::ParseContext;
+use crate::parser::{ParseContext, Parser};
 
 /// `AbstractEncodingDetectorParser`: the encoding detector a parser that
 /// reads text through an `AutoDetectReader` uses. A parser holds one
@@ -71,5 +71,27 @@ impl AbstractEncodingDetectorParser {
             .encoding_detector
             .write()
             .unwrap_or_else(|e| e.into_inner()) = Some(encoding_detector);
+    }
+}
+
+/// `ParserLoader.injectDependenciesRecursively` (its encoding-detector
+/// half; Java's `DefaultParser.setEncodingDetector` is the same walk): sets
+/// `encoding_detector` on every
+/// [encoding-detector parser](Parser::as_encoding_detector_parser) in the
+/// tree under `parser`, through composites' component parsers and
+/// decorators' wrapped parsers.
+pub fn inject_encoding_detector(
+    parser: &dyn Parser,
+    encoding_detector: &Arc<dyn EncodingDetector>,
+) {
+    if let Some(aedp) = parser.as_encoding_detector_parser() {
+        aedp.set_encoding_detector(Arc::clone(encoding_detector));
+    }
+    if let Some(children) = parser.component_parsers() {
+        for child in children {
+            inject_encoding_detector(child.as_ref(), encoding_detector);
+        }
+    } else if let Some(wrapped) = parser.wrapped_parser() {
+        inject_encoding_detector(wrapped.as_ref(), encoding_detector);
     }
 }

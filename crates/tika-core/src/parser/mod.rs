@@ -25,7 +25,9 @@ mod password_provider;
 mod recursive_parser_wrapper;
 mod regex_capture_parser;
 
-pub use abstract_encoding_detector_parser::AbstractEncodingDetectorParser;
+pub use abstract_encoding_detector_parser::{
+    AbstractEncodingDetectorParser, inject_encoding_detector,
+};
 pub use abstract_external_process_parser::AbstractExternalProcessParser;
 pub use auto_detect_parser::{
     AutoDetectParser, AutoDetectParserConfig, MetadataOnlyParse, ParsingIntent,

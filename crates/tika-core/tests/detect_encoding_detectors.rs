@@ -17,7 +17,10 @@ use tika_core::io::TikaInputStream;
 use tika_core::java::io::Reader;
 use tika_core::java::nio::charset::Charset;
 use tika_core::metadata::{Metadata, http_headers, tika_core_properties as tcp};
-use tika_core::parser::{AbstractEncodingDetectorParser, ParseContext};
+use tika_core::parser::{
+    AbstractEncodingDetectorParser, AutoDetectParser, CompositeParser, DefaultParser, ParseContext,
+    Parser, ParserDecorator, inject_encoding_detector,
+};
 
 fn cs(name: &str) -> Charset {
     Charset::for_name(name).unwrap()
@@ -387,4 +390,69 @@ fn abstract_encoding_detector_parser() {
     ));
     let q = AbstractEncodingDetectorParser::with_encoding_detector(Arc::clone(&set));
     assert!(Arc::ptr_eq(&set, &q.get_encoding_detector()));
+}
+
+/// A parser holding an encoding-detector slot (Java: a subclass of
+/// `AbstractEncodingDetectorParser`).
+#[derive(Debug, Default)]
+struct TextLike(AbstractEncodingDetectorParser);
+
+impl Parser for TextLike {
+    fn get_supported_types(
+        &self,
+        _context: &ParseContext,
+    ) -> std::collections::BTreeSet<tika_core::mime::MediaType> {
+        std::collections::BTreeSet::new()
+    }
+
+    fn parse(
+        &self,
+        _tis: &mut TikaInputStream,
+        _handler: &mut dyn tika_core::sax::ContentHandler,
+        _metadata: &mut Metadata,
+        _context: &mut ParseContext,
+    ) -> Result<(), tika_core::error::TikaError> {
+        Ok(())
+    }
+
+    fn as_encoding_detector_parser(&self) -> Option<&AbstractEncodingDetectorParser> {
+        Some(&self.0)
+    }
+}
+
+/// `DefaultParser.getDefaultParsers` / `ParserLoader.injectDependenciesRecursively`:
+/// the configured detector reaches every encoding-detector parser, through
+/// composites and decorators.
+#[test]
+fn the_configured_encoding_detector_is_injected() {
+    let configured: Arc<dyn EncodingDetector> = Arc::new(OverrideEncodingDetector::new());
+    let (plain, decorated, nested) = (
+        Arc::new(TextLike::default()),
+        Arc::new(TextLike::default()),
+        Arc::new(TextLike::default()),
+    );
+    let parsers: Vec<Arc<dyn Parser>> = vec![
+        plain.clone(),
+        Arc::new(ParserDecorator::new(decorated.clone())),
+        Arc::new(CompositeParser::with_default_registry(vec![nested.clone()])),
+    ];
+    let default_parser =
+        DefaultParser::with_encoding_detector(None, parsers, Some(Arc::clone(&configured)), &[]);
+    for p in [&plain, &decorated, &nested] {
+        assert!(Arc::ptr_eq(&configured, &p.0.get_encoding_detector()));
+    }
+    // without one, each keeps its lazy default
+    let own = Arc::new(TextLike::default());
+    let _ = DefaultParser::with_parsers(None, vec![own.clone()], &[]);
+    assert_eq!(
+        "org.apache.tika.detect.DefaultEncodingDetector",
+        own.0.get_encoding_detector().class_name()
+    );
+    // the loader's walk over the whole tree
+    let other: Arc<dyn EncodingDetector> = Arc::new(OverrideEncodingDetector::new());
+    let auto = AutoDetectParser::with_parsers(vec![Arc::new(default_parser)]);
+    inject_encoding_detector(&auto, &other);
+    for p in [&plain, &decorated, &nested] {
+        assert!(Arc::ptr_eq(&other, &p.0.get_encoding_detector()));
+    }
 }

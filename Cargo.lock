@@ -466,7 +466,10 @@ version = "0.1.0"
 dependencies = [
  "log",
  "tika-core",
+ "tika-encoding-detector-html",
+ "tika-encoding-detector-mojibuster",
  "tika-golden",
+ "tika-ml-junkdetect",
  "tika-parser-digest-commons",
  "tika-serialization",
 ]

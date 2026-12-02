@@ -23,7 +23,10 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use tika_core::config::{EmbeddedLimits, TimeoutLimits};
-use tika_core::detect::{DefaultDetector, Detector};
+use tika_core::detect::{
+    DefaultDetector, DefaultEncodingDetector, Detector, EncodingDetector,
+    tika_core_encoding_detectors,
+};
 use tika_core::digest::{Algorithm, DigestDef, DigesterFactory};
 use tika_core::error::TikaError;
 use tika_core::io::TikaInputStream;
@@ -36,7 +39,8 @@ use tika_core::metadata::Metadata;
 use tika_core::mime::MediaTypeRegistry;
 use tika_core::parser::{
     AutoDetectParser, AutoDetectParserConfig, CompositeParser, DefaultParser, ParseContext, Parser,
-    ParserMap, PasswordProvider, RecursiveParserWrapper, SimplePasswordProvider, is_enricher,
+    ParserMap, PasswordProvider, RecursiveParserWrapper, SimplePasswordProvider,
+    inject_encoding_detector, is_enricher,
 };
 use tika_core::sax::{
     BasicContentHandlerFactory, BodyContentHandler, DefaultHandler, HandlerType,
@@ -49,6 +53,21 @@ use tika_serialization::{JsonMetadata, JsonMetadataList};
 /// here as they are ported.
 pub fn default_parsers() -> Vec<Arc<dyn Parser>> {
     Vec::new()
+}
+
+/// The encoding detectors Java's `ServiceLoader` finds on tika-app's class
+/// path, in its order (the manifest's `Class-Path`; checked with
+/// `tools/registry/EncodingDetectorsProbe.java`): the HTML `<meta>`
+/// detector, Mojibuster, the junk filter (the meta detector, which runs
+/// last whatever its place), then tika-core's BOM and metadata-charset
+/// detectors. When the junk filter abstains, the first base detector with
+/// a result wins, so the order matters.
+pub fn default_encoding_detectors() -> Vec<Arc<dyn EncodingDetector>> {
+    let mut detectors = tika_encoding_detector_html::encoding_detectors();
+    detectors.extend(tika_encoding_detector_mojibuster::encoding_detectors());
+    detectors.extend(tika_ml_junkdetect::encoding_detectors());
+    detectors.extend(tika_core_encoding_detectors());
+    detectors
 }
 
 /// The container detectors Java's `ServiceLoader` would find (none ported).
@@ -538,11 +557,21 @@ impl<'io> TikaCli<'io> {
             default_detectors(),
             &[],
         ));
-        // TikaLoader: an AutoDetectParser over a CompositeParser over the
-        // configured parsers (here the default-parser alone)
-        let default_parser: Arc<dyn Parser> =
-            Arc::new(DefaultParser::with_parsers(None, self.parsers.clone(), &[]));
+        // TikaLoader: the default encoding detectors (EncodingDetectorLoader),
+        // then an AutoDetectParser over a CompositeParser over the
+        // configured parsers (here the default-parser alone), the encoding
+        // detector injected through the tree (ParserLoader.postProcess)
+        let encoding_detector: Arc<dyn EncodingDetector> = Arc::new(
+            DefaultEncodingDetector::with_detectors(default_encoding_detectors(), &[]),
+        );
+        let default_parser: Arc<dyn Parser> = Arc::new(DefaultParser::with_encoding_detector(
+            None,
+            self.parsers.clone(),
+            Some(Arc::clone(&encoding_detector)),
+            &[],
+        ));
         let composite = Arc::new(CompositeParser::with_default_registry(vec![default_parser]));
+        inject_encoding_detector(composite.as_ref(), &encoding_detector);
         let parser = Arc::new(AutoDetectParser::build(
             composite,
             Arc::clone(&detector) as Arc<dyn Detector>,

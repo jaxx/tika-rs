@@ -78,6 +78,15 @@ pub trait Parser: Send + Sync {
         None
     }
 
+    /// `instanceof AbstractEncodingDetectorParser`: the encoding-detector
+    /// slot this parser holds, which loaders fill with the configured
+    /// detector ([`inject_encoding_detector`](crate::parser::inject_encoding_detector)).
+    fn as_encoding_detector_parser(
+        &self,
+    ) -> Option<&crate::parser::AbstractEncodingDetectorParser> {
+        None
+    }
+
     /// `instanceof ParserDecorator.MimeFilteringDecorator`.
     fn as_mime_filtering_decorator(&self) -> Option<&MimeFilteringDecorator> {
         None
