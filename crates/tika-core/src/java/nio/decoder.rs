@@ -13,7 +13,7 @@
 //!   charsets of `CharsetSupersets` are exactly those WHATWG decoders.
 //!
 //! A charset none of these covers (the IBM double-byte EBCDIC ones,
-//! ISO-2022-KR/CN, x-euc-tw, ...) has no decoder.
+//! x-euc-tw, ...) has no decoder.
 //!
 //! Java chars are UTF-16 units; text here is a `String`, so a lone
 //! surrogate (which only UTF-32 can produce, from a surrogate code point)
@@ -51,7 +51,7 @@ enum ByteOrder {
 }
 
 /// One decoding step's outcome.
-enum Step {
+pub(crate) enum Step {
     /// `n` bytes consumed, giving `c` (if any: a BOM gives none).
     Char(usize, Option<char>),
     Malformed(usize),
@@ -80,6 +80,8 @@ enum Kind {
     /// WHATWG `x-user-defined` (`XUserDefinedCharset`): ASCII, and byte `b`
     /// from 0x80 up as U+F700 + b
     XUserDefined,
+    /// `ISO2022_KR` and `ISO2022_CN`
+    Iso2022(super::iso2022::Iso2022),
     Whatwg(Box<encoding_rs::Decoder>),
 }
 
@@ -168,6 +170,8 @@ impl CharsetDecoder {
             },
             "replacement" if !charset.is_jdk() => Kind::Replacement { replaced: false },
             "x-user-defined" if !charset.is_jdk() => Kind::XUserDefined,
+            "ISO-2022-KR" => Kind::Iso2022(super::iso2022::Iso2022::kr()),
+            "ISO-2022-CN" => Kind::Iso2022(super::iso2022::Iso2022::cn()),
             name => match SINGLE_BYTE_TABLES.get(name) {
                 Some(table) => Kind::Single(table),
                 Option::None => {
@@ -288,6 +292,7 @@ impl CharsetDecoder {
                 };
                 Step::Char(1, Some(c))
             }
+            Kind::Iso2022(state) => state.step(src),
             Kind::Whatwg(_) | Kind::Replacement { .. } => unreachable!("decoded in run"),
         }
     }
@@ -625,6 +630,8 @@ impl Charset {
                 | "UTF-32LE"
                 | "X-UTF-32BE-BOM"
                 | "X-UTF-32LE-BOM"
+                | "ISO-2022-KR"
+                | "ISO-2022-CN"
         ) || (!self.is_jdk() && matches!(self.name(), "replacement" | "x-user-defined"))
             || SINGLE_BYTE_TABLES.contains_key(self.name())
             || whatwg(self.name()).is_some()

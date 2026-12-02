@@ -4,3 +4,4 @@
 
 pub mod charset;
 pub mod decoder;
+mod iso2022;
