@@ -653,6 +653,75 @@ impl Charset {
         SINGLE_BYTE_TABLES.get(self.name()).copied()
     }
 
+    /// `string.getBytes(charset)`: an unmappable char (code point) becomes
+    /// `?`. `None` for a charset whose encoder is not ported: only the
+    /// Unicode encodings (`UTF-16` and `UTF-32` with Java's BOM rules) and
+    /// the single-byte charsets are.
+    pub fn encode(&self, s: &str) -> Option<Vec<u8>> {
+        let utf16 = |big: bool, bom: bool| {
+            let mut out = Vec::with_capacity(2 * s.len() + 2);
+            let mut push = |u: u16| {
+                out.extend(if big {
+                    u.to_be_bytes()
+                } else {
+                    u.to_le_bytes()
+                })
+            };
+            if bom {
+                push(0xFEFF);
+            }
+            s.encode_utf16().for_each(&mut push);
+            out
+        };
+        let utf32 = |big: bool, bom: bool| {
+            let mut out = Vec::with_capacity(4 * s.len() + 4);
+            let mut push = |c: u32| {
+                out.extend(if big {
+                    c.to_be_bytes()
+                } else {
+                    c.to_le_bytes()
+                })
+            };
+            if bom {
+                push(0xFEFF);
+            }
+            s.chars().for_each(|c| push(c as u32));
+            out
+        };
+        if !self.is_jdk() {
+            return None;
+        }
+        Some(match self.name() {
+            "UTF-8" => s.as_bytes().to_vec(),
+            // Java's UTF-16 encoder writes a big-endian BOM
+            "UTF-16" => utf16(true, true),
+            "UTF-16BE" => utf16(true, false),
+            "UTF-16LE" => utf16(false, false),
+            "x-UTF-16LE-BOM" => utf16(false, true),
+            "UTF-32" | "UTF-32BE" => utf32(true, false),
+            "UTF-32LE" => utf32(false, false),
+            "X-UTF-32BE-BOM" => utf32(true, true),
+            "X-UTF-32LE-BOM" => utf32(false, true),
+            name => {
+                let table = SINGLE_BYTE_TABLES.get(name)?;
+                let mut reverse: HashMap<u16, u8> = HashMap::new();
+                for (b, &u) in table.iter().enumerate() {
+                    if u != 0xFFFD {
+                        reverse.entry(u).or_insert(b as u8);
+                    }
+                }
+                s.chars()
+                    .map(|c| {
+                        u16::try_from(c as u32)
+                            .ok()
+                            .and_then(|u| reverse.get(&u).copied())
+                            .unwrap_or(b'?')
+                    })
+                    .collect()
+            }
+        })
+    }
+
     /// `new String(bytes, charset)`; `None` when no decoder is ported.
     pub fn decode(&self, bytes: &[u8]) -> Option<String> {
         let mut decoder = self.new_decoder()?;

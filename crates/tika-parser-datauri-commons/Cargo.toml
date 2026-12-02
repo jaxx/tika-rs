@@ -1,0 +1,14 @@
+[package]
+name = "tika-parser-datauri-commons"
+description = "RFC 2397 data: URI parsing for tika-rs parsers (Java tika-parser-datauri-commons)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tika-core = { path = "../tika-core" }
+regex.workspace = true
+
+[lints]
+workspace = true

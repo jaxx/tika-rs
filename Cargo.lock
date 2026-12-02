@@ -540,6 +540,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "tika-parser-datauri-commons"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "tika-core",
+]
+
+[[package]]
 name = "tika-parser-digest-commons"
 version = "0.1.0"
 dependencies = [
@@ -550,12 +558,14 @@ dependencies = [
 name = "tika-parser-text"
 version = "0.1.0"
 dependencies = [
+ "pulldown-cmark",
  "regex",
  "tika-core",
  "tika-encoding-detector-html",
  "tika-encoding-detector-mojibuster",
  "tika-golden",
  "tika-ml-junkdetect",
+ "tika-parser-datauri-commons",
 ]
 
 [[package]]

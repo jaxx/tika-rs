@@ -143,3 +143,18 @@ fn patched_charsets_are_not_found_by_name() {
     // A3E1 is the euro sign to browsers
     assert_eq!("\u{20ac}", big5.decode(&[0xa3, 0xe1]).unwrap());
 }
+
+/// `String.getBytes(charset)`: the Unicode encodings with Java's BOM
+/// rules, the single-byte charsets with `?` for what they cannot map.
+#[test]
+fn get_bytes() {
+    let enc = |name: &str, s: &str| Charset::for_name(name).unwrap().encode(s);
+    assert_eq!(Some(b"\xC3\xA9".to_vec()), enc("UTF-8", "é"));
+    assert_eq!(Some(vec![0xFE, 0xFF, 0, b'a']), enc("UTF-16", "a"));
+    assert_eq!(Some(vec![b'a', 0]), enc("UTF-16LE", "a"));
+    assert_eq!(Some(vec![0, 0, 0, b'a']), enc("UTF-32", "a"));
+    assert_eq!(Some(b"caf\xE9?".to_vec()), enc("ISO-8859-1", "café€"));
+    assert_eq!(Some(b"\x80?".to_vec()), enc("windows-1252", "€\u{1F600}"));
+    assert_eq!(Some(b"a?".to_vec()), enc("US-ASCII", "aé"));
+    assert_eq!(None, enc("Shift_JIS", "a"));
+}

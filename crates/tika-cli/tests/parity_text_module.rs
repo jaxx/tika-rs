@@ -30,13 +30,18 @@ const PENDING: &[(&str, &str)] = &[
         "test_ignore_IBM420.html",
         "JSoupParser (tika-parser-html-module)",
     ),
-    ("testMARKDOWN.md", "MarkdownParser (this module)"),
-    ("testMARKDOWN_dataURI.md", "MarkdownParser (this module)"),
     (
         "testOCTET_header.dbase3",
         "DBFParser (tika-parser-miscoffice-module)",
     ),
 ];
+
+/// Documents whose container matches Java but whose embedded documents
+/// wait on a parser: the first metadata object must match.
+const PENDING_EMBEDDED: &[(&str, &str)] = &[(
+    "testMARKDOWN_dataURI.md",
+    "ImageParser (tika-parser-image-module) for the two data: URI GIFs",
+)];
 
 type Golden = Vec<BTreeMap<String, serde_json::Value>>;
 
@@ -103,7 +108,23 @@ fn rmeta_matches_java() {
             continue;
         }
         checked += 1;
-        let actual = rust_rmeta(&input);
+        let mut actual = rust_rmeta(&input);
+        let mut expected = expected;
+        if let Some((_, why)) = PENDING_EMBEDDED.iter().find(|(p, _)| *p == row.path) {
+            assert_eq!(
+                expected.len(),
+                actual.len(),
+                "{}: embedded documents",
+                row.path
+            );
+            assert!(
+                actual[1..] != expected[1..],
+                "{}'s embedded documents now match Java: drop it from PENDING_EMBEDDED ({why})",
+                row.path
+            );
+            actual.truncate(1);
+            expected.truncate(1);
+        }
         if actual != expected {
             mismatches.push((
                 row.path.clone(),
