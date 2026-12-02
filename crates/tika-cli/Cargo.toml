@@ -17,10 +17,12 @@ tika-parser-digest-commons = { path = "../tika-parser-digest-commons" }
 tika-encoding-detector-html = { path = "../tika-encoding-detector-html" }
 tika-encoding-detector-mojibuster = { path = "../tika-encoding-detector-mojibuster" }
 tika-ml-junkdetect = { path = "../tika-ml-junkdetect" }
+tika-parser-text = { path = "../tika-parser-text" }
 log.workspace = true
 
 [dev-dependencies]
 tika-golden = { path = "../tika-golden" }
+serde_json = "1"
 
 [lints]
 workspace = true

@@ -52,7 +52,7 @@ use tika_serialization::{JsonMetadata, JsonMetadataList};
 /// The parsers Java's `ServiceLoader` would find. Parser crates are added
 /// here as they are ported.
 pub fn default_parsers() -> Vec<Arc<dyn Parser>> {
-    Vec::new()
+    tika_parser_text::parsers()
 }
 
 /// The encoding detectors Java's `ServiceLoader` finds on tika-app's class

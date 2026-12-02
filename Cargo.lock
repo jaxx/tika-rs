@@ -465,12 +465,14 @@ name = "tika-cli"
 version = "0.1.0"
 dependencies = [
  "log",
+ "serde_json",
  "tika-core",
  "tika-encoding-detector-html",
  "tika-encoding-detector-mojibuster",
  "tika-golden",
  "tika-ml-junkdetect",
  "tika-parser-digest-commons",
+ "tika-parser-text",
  "tika-serialization",
 ]
 
@@ -542,6 +544,18 @@ name = "tika-parser-digest-commons"
 version = "0.1.0"
 dependencies = [
  "tika-core",
+]
+
+[[package]]
+name = "tika-parser-text"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "tika-core",
+ "tika-encoding-detector-html",
+ "tika-encoding-detector-mojibuster",
+ "tika-golden",
+ "tika-ml-junkdetect",
 ]
 
 [[package]]

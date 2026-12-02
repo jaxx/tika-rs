@@ -477,17 +477,30 @@ fn list_commands_match_java() {
         java_out("list-met-models"),
         get_param_out_content(&["--list-met-models"])
     );
+    // the fixture leaves out the `parser:` lines (Java names its parsers)
+    let types = get_param_out_content(&["--list-supported-types"]);
+    let without_parsers: String = types
+        .split_inclusive('\n')
+        .filter(|l| !l.starts_with("  parser:"))
+        .collect();
+    assert_eq!(java_out("list-supported-types"), without_parsers);
     assert_eq!(
-        java_out("list-supported-types"),
-        get_param_out_content(&["--list-supported-types"])
+        2,
+        types
+            .matches("  parser:    org.apache.tika.parser.csv.TextAndCSVParser\n")
+            .count(),
+        "text/csv and text/plain"
     );
-    // no container detectors or parsers yet
+    // no container detectors yet; the text parser alone
     assert_eq!(
         "org.apache.tika.detect.DefaultDetector (Composite Detector):\n",
         get_param_out_content(&["--list-detectors"])
     );
     assert_eq!(
-        "   org.apache.tika.parser.AutoDetectParser (Composite Parser):\n",
+        "   org.apache.tika.parser.AutoDetectParser (Composite Parser):\n\
+         \x20     org.apache.tika.parser.CompositeParser (Composite Parser):\n\
+         \x20        org.apache.tika.parser.DefaultParser (Composite Parser):\n\
+         \x20           org.apache.tika.parser.csv.TextAndCSVParser\n",
         get_param_out_content(&["--list-parsers"])
     );
 }

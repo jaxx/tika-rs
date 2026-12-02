@@ -1,0 +1,20 @@
+[package]
+name = "tika-parser-text"
+description = "Plain-text and CSV/TSV parsers for tika-rs (Java tika-parser-text-module)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tika-core = { path = "../tika-core" }
+
+[dev-dependencies]
+tika-encoding-detector-html = { path = "../tika-encoding-detector-html" }
+tika-encoding-detector-mojibuster = { path = "../tika-encoding-detector-mojibuster" }
+tika-ml-junkdetect = { path = "../tika-ml-junkdetect" }
+tika-golden = { path = "../tika-golden" }
+regex.workspace = true
+
+[lints]
+workspace = true
