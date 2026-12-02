@@ -7,14 +7,20 @@ use std::sync::LazyLock;
 
 use regex::Regex;
 
-static DECIMAL_DIGIT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\A\p{Nd}\z").unwrap());
+/// Whether `c` is in one of `ranges` (sorted, inclusive).
+fn in_ranges(ranges: &[(u32, u32)], c: u32) -> bool {
+    let i = ranges.partition_point(|&(_, end)| end < c);
+    ranges.get(i).is_some_and(|&(start, _)| start <= c)
+}
 
-/// `Character.isDigit(int)`: general category `Nd`.
+/// `Character.isDigit(int)`: general category `Nd`, as JDK 21 has it.
 pub fn is_digit(c: u32) -> bool {
-    char::from_u32(c).is_some_and(|ch| {
-        let mut buf = [0u8; 4];
-        DECIMAL_DIGIT.is_match(ch.encode_utf8(&mut buf))
-    })
+    in_ranges(super::unicode_scripts::DIGITS, c)
+}
+
+/// `Character.isLetter(int)`, as JDK 21 has it.
+pub fn is_letter(c: u32) -> bool {
+    in_ranges(super::unicode_scripts::LETTERS, c)
 }
 
 /// The value of an `Nd` digit: Unicode keeps every decimal digit set as a
@@ -263,6 +269,75 @@ pub fn new_string_utf8(src: &[u8]) -> String {
     out
 }
 
+/// `Character.UnicodeScript`, as JDK 21 has it: a constant (by ordinal,
+/// so ordering is the enum's).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct UnicodeScript(u8);
+
+impl UnicodeScript {
+    pub const COMMON: UnicodeScript = UnicodeScript(0);
+    pub const INHERITED: UnicodeScript = Self::named("INHERITED");
+    pub const UNKNOWN: UnicodeScript = Self::named("UNKNOWN");
+
+    const fn named(name: &str) -> UnicodeScript {
+        let names = super::unicode_scripts::NAMES;
+        let mut i = 0;
+        while i < names.len() {
+            if names[i].len() == name.len() {
+                let (a, b) = (names[i].as_bytes(), name.as_bytes());
+                let mut j = 0;
+                while j < a.len() && a[j] == b[j] {
+                    j += 1;
+                }
+                if j == a.len() {
+                    return UnicodeScript(i as u8);
+                }
+            }
+            i += 1;
+        }
+        panic!("no such script");
+    }
+
+    /// `UnicodeScript.of(codePoint)`; past U+10FFFF (Java:
+    /// `IllegalArgumentException`) it is [`UNKNOWN`](Self::UNKNOWN).
+    pub fn of(code_point: u32) -> UnicodeScript {
+        if code_point > 0x10FFFF {
+            return Self::UNKNOWN;
+        }
+        let ranges = super::unicode_scripts::RANGES;
+        let i = ranges.partition_point(|&(start, _)| start <= code_point);
+        UnicodeScript(ranges[i - 1].1)
+    }
+
+    /// `UnicodeScript.valueOf(name)`: the constant named exactly `name`.
+    pub fn value_of(name: &str) -> Option<UnicodeScript> {
+        super::unicode_scripts::NAMES
+            .iter()
+            .position(|&n| n == name)
+            .map(|i| UnicodeScript(i as u8))
+    }
+
+    /// `values()`, in ordinal order.
+    pub fn values() -> impl Iterator<Item = UnicodeScript> {
+        (0..super::unicode_scripts::NAMES.len()).map(|i| UnicodeScript(i as u8))
+    }
+
+    /// `name()`: the constant's name (`LATIN`, `HAN`, ...).
+    pub fn name(self) -> &'static str {
+        super::unicode_scripts::NAMES[usize::from(self.0)]
+    }
+
+    pub fn ordinal(self) -> usize {
+        usize::from(self.0)
+    }
+}
+
+impl std::fmt::Display for UnicodeScript {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.name())
+    }
+}
+
 static CASED_LETTER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\A[\p{Lu}\p{Ll}\p{Lt}]\z").unwrap());
 
@@ -279,6 +354,30 @@ pub fn is_cased_letter(c: u32) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn unicode_script_and_is_letter_follow_jdk() {
+        let of = |c: char| UnicodeScript::of(u32::from(c)).name();
+        assert_eq!("LATIN", of('a'));
+        assert_eq!("HAN", of('中'));
+        assert_eq!("HIRAGANA", of('ひ'));
+        assert_eq!("COMMON", of(' '));
+        assert_eq!("INHERITED", of('\u{0301}'));
+        assert_eq!("UNKNOWN", UnicodeScript::of(0x0378).name());
+        assert_eq!("UNKNOWN", UnicodeScript::of(0x10FFFF).name());
+        assert_eq!("ADLAM", of('𞤀'));
+        assert_eq!(
+            Some(UnicodeScript::COMMON),
+            UnicodeScript::value_of("COMMON")
+        );
+        assert_eq!(None, UnicodeScript::value_of("NOT_A_SCRIPT"));
+        assert!(UnicodeScript::of(u32::from('a')) < UnicodeScript::of(u32::from('中')));
+        assert_eq!(164, UnicodeScript::values().count());
+        assert!(is_letter(u32::from('a')) && is_letter(u32::from('中')));
+        // CJK Extension I is Unicode 15.1; JDK 21 has 15.0
+        assert!(!is_letter(0x2EBF0));
+        assert!(!is_letter(u32::from('1')) && !is_letter(u32::from(' ')) && !is_letter(0x0301));
+    }
 
     #[test]
     fn parse_int_follows_java() {

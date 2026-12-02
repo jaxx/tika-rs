@@ -1,0 +1,24 @@
+[package]
+name = "tika-ml-junkdetect"
+description = "Text-quality model and the junk-filter charset arbiter for tika-rs (Java tika-ml-junkdetect)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flate2.workspace = true
+indexmap.workspace = true
+log.workspace = true
+regex.workspace = true
+tika-core = { path = "../tika-core" }
+tika-encoding-detector-mojibuster = { path = "../tika-encoding-detector-mojibuster" }
+unicode-normalization.workspace = true
+
+[dev-dependencies]
+# the tests' String.getBytes(charset) for the multi-byte charsets
+encoding_rs.workspace = true
+sha2.workspace = true
+
+[lints]
+workspace = true
