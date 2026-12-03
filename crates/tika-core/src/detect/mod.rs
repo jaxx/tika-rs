@@ -11,6 +11,7 @@ mod default_detector;
 mod default_prob_detector;
 mod encoding_detector;
 mod encoding_detector_context;
+mod file_command_detector;
 pub mod high_byte_letter_stats;
 mod magic_detector;
 mod metadata_charset_detector;
@@ -41,6 +42,7 @@ pub use encoding_detector::{
 pub use encoding_detector_context::{
     DetectorResult, EncodingDetectorContext, EncodingProbeCache, SharedEncodingDetectorContext,
 };
+pub use file_command_detector::{FILE_MIME, FileCommandDetector};
 pub use magic_detector::MagicDetector;
 pub use metadata_charset_detector::MetadataCharsetDetector;
 pub use name_detector::NameDetector;

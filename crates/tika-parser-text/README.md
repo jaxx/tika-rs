@@ -19,3 +19,7 @@ default) and porting commonmark-java (about 10k lines).
 Subtitle engine: none; `SubtitleParser` is Tika's own WebVTT/SubRip
 reader, ported line by line, with the regex crate for its patterns
 (spelled with ASCII classes to keep Java's `\s`, `\d` and `.`).
+
+Strings engine: none for `Latin1StringsParser` (Tika's own byte scanner,
+ported as is); `StringsParser` runs the GNU `strings` binary, as Java does,
+through tika-core's `process_utils`.
