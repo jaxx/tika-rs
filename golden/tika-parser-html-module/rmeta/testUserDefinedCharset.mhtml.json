@@ -1,0 +1,22 @@
+[ {
+  "Content-Length" : "621",
+  "Content-Type" : "multipart/related",
+  "dc:creator" : "Saved by Windows Internet Explorer 8",
+  "dc:subject" : "Index Pages",
+  "dc:title" : "Index Pages",
+  "dcterms:created" : "2012-08-28T06:53:28Z",
+  "message:from" : "Saved by Windows Internet Explorer 8",
+  "message:from-name" : "Saved by Windows Internet Explorer 8",
+  "message:raw-header:MIME-Version" : "1.0",
+  "message:raw-header:X-MimeOLE" : "Produced By Microsoft MimeOLE V6.00.2900.6157",
+  "multipart:boundary" : "----=_NextPart_000_0000_01CD8502.F991E790",
+  "multipart:subtype" : "related",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "multipart/related",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "110",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.mail.RFC822Parser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.mail.RFC822Parser" ],
+  "tk:resource-name" : "Index Pages.eml",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"message:from-name\" content=\"Saved by Windows Internet Explorer 8\" />\n<meta name=\"multipart:boundary\" content=\"----=_NextPart_000_0000_01CD8502.F991E790\" />\n<meta name=\"dc:subject\" content=\"Index Pages\" />\n<meta name=\"dc:creator\" content=\"Saved by Windows Internet Explorer 8\" />\n<meta name=\"tk:resource-name\" content=\"Index Pages.eml\" />\n<meta name=\"dcterms:created\" content=\"2012-08-28T06:53:28Z\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.mail.RFC822Parser\" />\n<meta name=\"message:raw-header:MIME-Version\" content=\"1.0\" />\n<meta name=\"message:raw-header:X-MimeOLE\" content=\"Produced By Microsoft MimeOLE V6.00.2900.6157\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"multipart/related\" />\n<meta name=\"message:from\" content=\"Saved by Windows Internet Explorer 8\" />\n<meta name=\"dc:title\" content=\"Index Pages\" />\n<meta name=\"multipart:subtype\" content=\"related\" />\n<meta name=\"Content-Length\" content=\"621\" />\n<meta name=\"Content-Type\" content=\"multipart/related\" />\n<title>Index Pages</title>\n</head>\n<body><div class=\"email-entry\"><p />\n</div>\n</body></html>"
+} ]

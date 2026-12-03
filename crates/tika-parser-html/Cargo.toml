@@ -1,0 +1,24 @@
+[package]
+name = "tika-parser-html"
+description = "HTML parser for tika-rs (Java tika-parser-html-module)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tika-core = { path = "../tika-core" }
+tika-parser-datauri-commons = { path = "../tika-parser-datauri-commons" }
+html5ever = "0.40"
+regex.workspace = true
+
+[dev-dependencies]
+tika-encoding-detector-html = { path = "../tika-encoding-detector-html" }
+tika-encoding-detector-mojibuster = { path = "../tika-encoding-detector-mojibuster" }
+tika-ml-junkdetect = { path = "../tika-ml-junkdetect" }
+tika-golden = { path = "../tika-golden" }
+tika-parser-text = { path = "../tika-parser-text" }
+regex.workspace = true
+
+[lints]
+workspace = true

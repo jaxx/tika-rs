@@ -1,0 +1,22 @@
+[ {
+  "Content-Encoding" : "windows-1252",
+  "Content-Length" : "1163",
+  "Content-Type" : "text/html; charset=windows-1252",
+  "ICBM" : "51.2312, -5.1987",
+  "dc:creator" : "Tika Developers",
+  "dc:title" : "Title : Test Indexation Html",
+  "geo:lat" : "51.2312",
+  "geo:long" : "-5.1987",
+  "html:refresh" : "5",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/html",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "9",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "testHTML.html",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10)\" />\n<meta name=\"geo:lat\" content=\"51.2312\" />\n<meta name=\"ICBM\" content=\"51.2312, -5.1987\" />\n<meta name=\"dc:creator\" content=\"Tika Developers\" />\n<meta name=\"tk:resource-name\" content=\"testHTML.html\" />\n<meta name=\"html:refresh\" content=\"5\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/html\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"dc:title\" content=\"Title : Test Indexation Html\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"geo:long\" content=\"-5.1987\" />\n<meta name=\"Content-Length\" content=\"1163\" />\n<meta name=\"Content-Type\" content=\"text/html; charset=windows-1252\" />\n<title>Title : Test Indexation Html</title>\n</head>\n<body>\n\t\t<h1><a name=\"test-anchor\" />Test Indexation Html</h1>\n\n\t\t<p><a href=\"http://www.apache.org/\">Indexation</a> du fichier</p>\n\n\t</body></html>"
+} ]

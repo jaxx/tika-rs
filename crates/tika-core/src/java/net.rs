@@ -8,6 +8,10 @@
 //! non-control) characters where escapes are allowed. Authorities are
 //! checked as registry-based names or bracketed IPv6 hosts, which is what
 //! `new URI` accepts for any authority that is not a valid server form.
+//!
+//! `java.net.URL` is [`JavaUrl`] (in `super::url`).
+
+pub use super::url::{JavaUrl, MalformedUrlError};
 
 /// A parsed `java.net.URI`.
 #[derive(Debug, Clone, PartialEq, Eq)]

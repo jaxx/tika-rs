@@ -1,0 +1,17 @@
+[ {
+  "Content-Encoding" : "UTF-8",
+  "Content-Length" : "933",
+  "Content-Type" : "text/html; charset=UTF-8",
+  "dc:title" : "Title : Tilte with UTF-8 chars öäå",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/html",
+  "tk:detected-encoding" : "UTF-8",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->UTF-8[STRUCTURAL]",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "6",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "testHTML_utf8.html",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;UTF-8[STRUCTURAL]\" />\n<meta name=\"tk:detected-encoding\" content=\"UTF-8\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/html\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"dc:title\" content=\"Title : Tilte with UTF-8 chars öäå\" />\n<meta name=\"Content-Encoding\" content=\"UTF-8\" />\n<meta name=\"tk:resource-name\" content=\"testHTML_utf8.html\" />\n<meta name=\"Content-Length\" content=\"933\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<title>Title : Tilte with UTF-8 chars öäå</title>\n</head>\n<body>\n\t\t<h1>Content with UTF-8 chars</h1>\n\n\t\t<p>åäö</p>\n\n\t</body></html>"
+} ]

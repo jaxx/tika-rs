@@ -1,0 +1,16 @@
+[ {
+  "Content-Encoding" : "windows-1252",
+  "Content-Length" : "230",
+  "Content-Type" : "text/html; charset=windows-1252",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/html",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "9",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "testHTMLBadScript.html",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10)\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/html\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"tk:resource-name\" content=\"testHTMLBadScript.html\" />\n<meta name=\"Content-Length\" content=\"230\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"Content-Type\" content=\"text/html; charset=windows-1252\" />\n<title></title>\n</head>\n<body>\n<p>This is a test.</p>\n\n</body></html>"
+} ]

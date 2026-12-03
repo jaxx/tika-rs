@@ -24,17 +24,10 @@ const CORPUS: &str = "tika-parser-text-module";
 /// Documents whose Java parser is not ported yet. Without it, the
 /// text parser takes them as their `text/plain` supertype (or, for the
 /// dBase file, nothing parses them).
-const PENDING: &[(&str, &str)] = &[
-    ("resume.html", "JSoupParser (tika-parser-html-module)"),
-    (
-        "test_ignore_IBM420.html",
-        "JSoupParser (tika-parser-html-module)",
-    ),
-    (
-        "testOCTET_header.dbase3",
-        "DBFParser (tika-parser-miscoffice-module)",
-    ),
-];
+const PENDING: &[(&str, &str)] = &[(
+    "testOCTET_header.dbase3",
+    "DBFParser (tika-parser-miscoffice-module)",
+)];
 
 /// Documents whose container matches Java but whose embedded documents
 /// wait on a parser: the first metadata object must match.

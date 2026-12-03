@@ -12,6 +12,7 @@ pub mod security;
 pub mod time;
 mod unicode_blocks;
 mod unicode_scripts;
+mod url;
 pub mod util;
 pub mod xml;
 

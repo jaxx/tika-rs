@@ -1,0 +1,18 @@
+[ {
+  "Content-Encoding" : "UTF-16LE",
+  "Content-Length" : "380",
+  "Content-Type" : "text/html; charset=UTF-16LE",
+  "dc:title" : "Title",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-hint" : "text/html; charset=unicode",
+  "tk:content-type-magic-detected" : "text/html",
+  "tk:detected-encoding" : "UTF-16LE",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->UTF-16LE[STATISTICAL](1.00), BOMDetector->UTF-16LE[STATISTICAL](0.90) [junk-filter-hashed]",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "13",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "testHTML_charset_utf16le.html",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;UTF-16LE[STATISTICAL](1.00), BOMDetector-&gt;UTF-16LE[STATISTICAL](0.90) [junk-filter-hashed]\" />\n<meta name=\"tk:detected-encoding\" content=\"UTF-16LE\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/html\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"dc:title\" content=\"Title\" />\n<meta name=\"Content-Encoding\" content=\"UTF-16LE\" />\n<meta name=\"tk:resource-name\" content=\"testHTML_charset_utf16le.html\" />\n<meta name=\"Content-Length\" content=\"380\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"tk:content-type-hint\" content=\"text/html; charset=unicode\" />\n<meta name=\"Content-Type\" content=\"text/html; charset=UTF-16LE\" />\n<title>Title</title>\n</head>\n<body>This is a sample text</body></html>"
+} ]

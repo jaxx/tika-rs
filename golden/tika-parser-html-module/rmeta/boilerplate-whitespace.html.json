@@ -1,0 +1,19 @@
+[ {
+  "Content-Encoding" : "UTF-8",
+  "Content-Language" : "en",
+  "Content-Length" : "764",
+  "Content-Type" : "application/xhtml+xml; charset=UTF-8",
+  "dc:title" : "Title",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-hint" : "text/html; charset=utf-8",
+  "tk:content-type-magic-detected" : "application/xhtml+xml",
+  "tk:detected-encoding" : "UTF-8",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "HtmlEncodingDetector->UTF-8[DECLARATIVE], MojibusterEncodingDetector->UTF-8[STRUCTURAL]",
+  "tk:encoding-detector" : "HtmlEncodingDetector",
+  "tk:parse-time-millis" : "12",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "boilerplate-whitespace.html",
+  "tk:content" : "<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"HtmlEncodingDetector-&gt;UTF-8[DECLARATIVE], MojibusterEncodingDetector-&gt;UTF-8[STRUCTURAL]\" />\n<meta name=\"tk:detected-encoding\" content=\"UTF-8\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"application/xhtml+xml\" />\n<meta name=\"tk:encoding-detector\" content=\"HtmlEncodingDetector\" />\n<meta name=\"dc:title\" content=\"Title\" />\n<meta name=\"Content-Encoding\" content=\"UTF-8\" />\n<meta name=\"tk:resource-name\" content=\"boilerplate-whitespace.html\" />\n<meta name=\"Content-Length\" content=\"764\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"tk:content-type-hint\" content=\"text/html; charset=utf-8\" />\n<meta name=\"Content-Language\" content=\"en\" />\n<meta name=\"Content-Type\" content=\"application/xhtml+xml; charset=UTF-8\" />\n<title>Title</title>\n</head>\n<body>\n\n<p>The following unordered list must contain whitespace between both items:\n</p>\n<ul>\n \t<li>item_a</li>\n\t<li>item_b</li>\n\n</ul>\n\nWhitespace should not be added around elements like anchors, em or string etc. This\nbreaks CJK: 有什么需要我帮你的?\n<p />\n\n\n<p>\nHere's another paragraph of text.\nThis is the end of the text.\n</p>\n\n\n<p><a href=\"Footer.html\">footer</a></p>\n\n\n</body></html>"
+} ]

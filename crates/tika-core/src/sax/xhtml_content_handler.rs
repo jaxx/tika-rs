@@ -3,7 +3,10 @@
 //! Port of `org.apache.tika.sax.XHTMLContentHandler` and
 //! `SAXOutputConfig`.
 
+use std::borrow::Cow;
+use std::cell::RefCell;
 use std::fmt;
+use std::rc::Rc;
 
 use crate::metadata::{Metadata, http_headers, tika_core_properties};
 use crate::parser::ParseContext;
@@ -118,7 +121,7 @@ fn is_whitespace(c: char) -> bool {
 /// in XHTML (via [`SafeContentHandler`]).
 pub struct XhtmlContentHandler<'a, 'm> {
     safe: SafeContentHandler<'a>,
-    metadata: &'m Metadata,
+    metadata: HeadMetadata<'m>,
     write_metadata_to_head: bool,
     include_title: bool,
     document_started: bool,
@@ -153,6 +156,19 @@ impl<'a, 'm> XhtmlContentHandler<'a, 'm> {
         Self::with_context(handler, metadata, None)
     }
 
+    /// As [`with_context`](Self::with_context), over metadata the caller
+    /// keeps writing while the handler lives (Java shares the live
+    /// `Metadata`): the head shows it as it is when the head is written.
+    pub fn with_shared_metadata(
+        handler: impl ContentHandler + 'a,
+        metadata: Rc<RefCell<Metadata>>,
+        parse_context: Option<&ParseContext>,
+    ) -> Self {
+        let mut xhtml = Self::with_context(handler, &EMPTY, parse_context);
+        xhtml.metadata = HeadMetadata::Shared(metadata);
+        xhtml
+    }
+
     /// `new XHTMLContentHandler(handler, metadata, parseContext)`: honours
     /// the context's [`SaxOutputConfig`].
     pub fn with_context(
@@ -166,7 +182,7 @@ impl<'a, 'm> XhtmlContentHandler<'a, 'm> {
             .unwrap_or_default();
         XhtmlContentHandler {
             safe: SafeContentHandler::with_validity(handler, is_invalid_xhtml),
-            metadata,
+            metadata: HeadMetadata::Borrowed(metadata),
             write_metadata_to_head: config.write_metadata_to_head,
             include_title: config.include_title,
             document_started: false,
@@ -184,7 +200,7 @@ impl<'a, 'm> XhtmlContentHandler<'a, 'm> {
             self.head_started = true;
             // straight to the next handler: our start_element drops these
             let mut html_attrs = Attributes::new();
-            if let Some(lang) = self.metadata.get(&*http_headers::CONTENT_LANGUAGE) {
+            if let Some(lang) = self.metadata.get().get(&*http_headers::CONTENT_LANGUAGE) {
                 html_attrs.add_attribute("", "lang", "lang", "CDATA", lang);
             }
             self.safe
@@ -205,7 +221,7 @@ impl<'a, 'm> XhtmlContentHandler<'a, 'm> {
         self.use_frameset = is_frameset;
         // TIKA-478: every metadata value except "title" (dc:title included)
         if self.write_metadata_to_head {
-            let metadata = self.metadata;
+            let metadata = self.metadata.get();
             for name in metadata.java_names() {
                 if name == "title" {
                     continue;
@@ -224,10 +240,8 @@ impl<'a, 'm> XhtmlContentHandler<'a, 'm> {
         if self.include_title {
             self.safe.start_element(XHTML, "title", "title", &empty())?;
             // TIKA-725: an empty characters event, for <title></title>
-            let title = self
-                .metadata
-                .get(&*tika_core_properties::TITLE)
-                .unwrap_or("");
+            let metadata = self.metadata.get();
+            let title = metadata.get(&*tika_core_properties::TITLE).unwrap_or("");
             self.safe.characters(title)?;
             self.safe.end_element(XHTML, "title", "title")?;
             self.newline()?;
@@ -453,5 +467,25 @@ impl ContentHandler for XhtmlContentHandler<'_, '_> {
     fn skipped_entity(&mut self, name: &str) -> SaxResult {
         self.flush_held()?;
         self.safe.skipped_entity(name)
+    }
+}
+
+/// No metadata: the placeholder [`XhtmlContentHandler::with_shared_metadata`]
+/// replaces.
+static EMPTY: std::sync::LazyLock<Metadata> = std::sync::LazyLock::new(Metadata::new);
+
+/// The metadata the head is written from.
+enum HeadMetadata<'m> {
+    Borrowed(&'m Metadata),
+    Shared(Rc<RefCell<Metadata>>),
+}
+
+impl<'m> HeadMetadata<'m> {
+    /// The metadata as it is now.
+    fn get(&self) -> Cow<'m, Metadata> {
+        match self {
+            HeadMetadata::Borrowed(m) => Cow::Borrowed(*m),
+            HeadMetadata::Shared(m) => Cow::Owned(m.borrow().clone()),
+        }
     }
 }

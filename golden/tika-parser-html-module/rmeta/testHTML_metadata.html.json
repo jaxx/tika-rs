@@ -1,0 +1,22 @@
+[ {
+  "Content-Encoding" : "UTF-8",
+  "Content-Length" : "432",
+  "Content-Type" : "text/html; charset=UTF-8",
+  "dc:creator" : "John Doe",
+  "dc:description" : "Free Web tutorials",
+  "dc:subject" : "HTML,CSS,XML,JavaScript",
+  "dc:title" : "OldMetaTitle",
+  "html:viewport" : "width=device-width, initial-scale=1.0",
+  "meta:keyword" : "HTML,CSS,XML,JavaScript",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/html",
+  "tk:detected-encoding" : "UTF-8",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "HtmlEncodingDetector->UTF-8[DECLARATIVE], MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10) [junk-filter-prefer-declarative]",
+  "tk:encoding-detector" : "HtmlEncodingDetector",
+  "tk:parse-time-millis" : "7",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "testHTML_metadata.html",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"HtmlEncodingDetector-&gt;UTF-8[DECLARATIVE], MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10) [junk-filter-prefer-declarative]\" />\n<meta name=\"dc:description\" content=\"Free Web tutorials\" />\n<meta name=\"dc:subject\" content=\"HTML,CSS,XML,JavaScript\" />\n<meta name=\"dc:creator\" content=\"John Doe\" />\n<meta name=\"tk:resource-name\" content=\"testHTML_metadata.html\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"tk:detected-encoding\" content=\"UTF-8\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/html\" />\n<meta name=\"tk:encoding-detector\" content=\"HtmlEncodingDetector\" />\n<meta name=\"dc:title\" content=\"OldMetaTitle\" />\n<meta name=\"Content-Encoding\" content=\"UTF-8\" />\n<meta name=\"meta:keyword\" content=\"HTML,CSS,XML,JavaScript\" />\n<meta name=\"Content-Length\" content=\"432\" />\n<meta name=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta name=\"html:viewport\" content=\"width=device-width, initial-scale=1.0\" />\n<title>OldMetaTitle</title>\n</head>\n<body>\n\n<p>All meta information goes in the head section...</p>\n\n\n</body></html>"
+} ]

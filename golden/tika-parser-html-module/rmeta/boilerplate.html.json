@@ -1,0 +1,19 @@
+[ {
+  "Content-Encoding" : "UTF-8",
+  "Content-Language" : "en",
+  "Content-Length" : "865",
+  "Content-Type" : "application/xhtml+xml; charset=UTF-8",
+  "dc:title" : "Title",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-hint" : "text/html; charset=utf-8",
+  "tk:content-type-magic-detected" : "application/xhtml+xml",
+  "tk:detected-encoding" : "UTF-8",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "HtmlEncodingDetector->UTF-8[DECLARATIVE], MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10) [junk-filter-prefer-declarative]",
+  "tk:encoding-detector" : "HtmlEncodingDetector",
+  "tk:parse-time-millis" : "20",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "boilerplate.html",
+  "tk:content" : "<html lang=\"en\" xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"HtmlEncodingDetector-&gt;UTF-8[DECLARATIVE], MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10) [junk-filter-prefer-declarative]\" />\n<meta name=\"tk:detected-encoding\" content=\"UTF-8\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"application/xhtml+xml\" />\n<meta name=\"tk:encoding-detector\" content=\"HtmlEncodingDetector\" />\n<meta name=\"dc:title\" content=\"Title\" />\n<meta name=\"Content-Encoding\" content=\"UTF-8\" />\n<meta name=\"tk:resource-name\" content=\"boilerplate.html\" />\n<meta name=\"Content-Length\" content=\"865\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"tk:content-type-hint\" content=\"text/html; charset=utf-8\" />\n<meta name=\"Content-Language\" content=\"en\" />\n<meta name=\"Content-Type\" content=\"application/xhtml+xml; charset=UTF-8\" />\n<title>Title</title>\n</head>\n<body>\n\n<table>\n\t<tbody><tr>\n\t\t\t<td>\n\t\t\t<table>\n\t\t\t\t<tbody><tr>\n\t\t\t\t\t\t<td><a href=\"Main.php\">boilerplate</a></td>\n\t\t\t\t\t\t<td><a href=\"Main.php\">text</a></td>\n\t\t\t\t</tr>\n\n\t\t\t</tbody></table>\n\n\t\t</td>\n\t</tr>\n\n</tbody></table>\n\n\n<p>This is the real meat of the page, \nand represents the text we want. \nIt has lots of juicy content.\n\nWe assume that it won't get filtered out.\nAnd that all of the lines will be in the\noutput.\n</p>\n\n\n<p>\nHere's another paragraph of text.\nThis is the end of the text.\n</p>\n\n\n<p><a href=\"Footer.html\">footer</a></p>\n\n\n</body></html>"
+} ]

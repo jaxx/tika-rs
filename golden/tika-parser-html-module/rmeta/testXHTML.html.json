@@ -1,0 +1,19 @@
+[ {
+  "Content-Encoding" : "windows-1252",
+  "Content-Length" : "1163",
+  "Content-Type" : "application/xhtml+xml; charset=windows-1252",
+  "dc:creator" : "Tika Developers",
+  "dc:title" : "XHTML test document",
+  "html:refresh" : "5",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/xhtml+xml",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:parse-time-millis" : "5",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "testXHTML.html",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10)\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"application/xhtml+xml\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"dc:title\" content=\"XHTML test document\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"dc:creator\" content=\"Tika Developers\" />\n<meta name=\"tk:resource-name\" content=\"testXHTML.html\" />\n<meta name=\"html:refresh\" content=\"5\" />\n<meta name=\"Content-Length\" content=\"1163\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"Content-Type\" content=\"application/xhtml+xml; charset=windows-1252\" />\n<title>XHTML test document</title>\n</head>\n<body>\n    <p>\n      This document tests the ability of Apache Tika to extract content\n      from an <a href=\"http://www.w3.org/TR/xhtml1/\">XHTML document</a>.\n    </p>\n\n  </body></html>"
+} ]

@@ -180,8 +180,11 @@ fn test_task_and_progress_timeout_flags_are_recognized() {
 
 // Java: TikaCLITest#testContentAllOutput
 #[test]
-#[ignore = "needs the HTML parser, not ported yet"]
-fn test_content_all_output() {}
+fn test_content_all_output() {
+    let out = get_param_out_content(&["-A", &resource("testJsonMultipleInts.html")]);
+    assert!(out.contains("this is a title"));
+    assert!(out.contains("body"));
+}
 
 // Java: TikaCLITest#testMetadataOutput
 #[test]
@@ -196,8 +199,16 @@ fn test_metadata_output() {
 
 // Java: TikaCLITest#testJsonMetadataOutput
 #[test]
-#[ignore = "needs the HTML parser, not ported yet"]
-fn test_json_metadata_output() {}
+fn test_json_metadata_output() {
+    let json = get_param_out_content(&[
+        "--json",
+        "--digest=MD2",
+        &resource("testJsonMultipleInts.html"),
+    ]);
+    // TIKA-1310
+    assert!(json.contains("\"html:fb:admins\":\"1,2,3,4\","), "{json}");
+    assert!(json.contains("\"tk:digest:MD2\":"), "{json}");
+}
 
 // Java: TikaCLITest#testMetadataSetAfterEndDocumentIsOutput
 #[test]
@@ -206,8 +217,21 @@ fn test_metadata_set_after_end_document_is_output() {}
 
 // Java: TikaCLITest#testJsonMetadataPrettyPrintOutput
 #[test]
-#[ignore = "needs the HTML parser, not ported yet"]
-fn test_json_metadata_pretty_print_output() {}
+fn test_json_metadata_pretty_print_output() {
+    let json = get_param_out_content(&["--json", "-r", &resource("testJsonMultipleInts.html")]);
+    assert!(
+        json.contains(
+            "org.apache.tika.parser.DefaultParser\", \"org.apache.tika.parser.html.JSoupParser"
+        ),
+        "{json}"
+    );
+    // test pretty-print alphabetic sort of keys
+    let enc = json.find("\"Content-Encoding\"");
+    let fb = json.find("fb:admins");
+    let title = json.find("\"dc:title\"");
+    assert!(enc.is_some() && fb.is_some() && enc < fb);
+    assert!(fb.is_some() && title.is_some() && fb > title);
+}
 
 // Java: TikaCLITest#testJsonRecursiveWritesOnContainerException
 #[test]
@@ -501,6 +525,7 @@ fn list_commands_match_java() {
          \x20     org.apache.tika.parser.CompositeParser (Composite Parser):\n\
          \x20        org.apache.tika.parser.DefaultParser (Composite Parser):\n\
          \x20           org.apache.tika.parser.csv.TextAndCSVParser\n\
+         \x20           org.apache.tika.parser.html.JSoupParser\n\
          \x20           org.apache.tika.parser.markdown.MarkdownParser\n\
          \x20           org.apache.tika.parser.subtitle.SubtitleParser\n",
         get_param_out_content(&["--list-parsers"])

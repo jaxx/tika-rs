@@ -1,0 +1,23 @@
+[ {
+  "Content-Encoding" : "UTF-8",
+  "Content-Length" : "1670",
+  "Content-Type" : "text/html; charset=UTF-8",
+  "dc:title" : "Apache Tika",
+  "html:application-name" : "Tika",
+  "html:fb:app_id" : "111111111111",
+  "html:og:site_name" : "Tika",
+  "html:referrer" : "origin",
+  "html:viewport" : "width=device-width, initial-scale=1, user-scalable=no",
+  "html:x-dns-prefetch-control" : "on",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/html",
+  "tk:detected-encoding" : "UTF-8",
+  "tk:embedded-depth" : "0",
+  "tk:encoding-detection-trace" : "HtmlEncodingDetector->UTF-8[DECLARATIVE], MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10) [junk-filter-prefer-declarative]",
+  "tk:encoding-detector" : "HtmlEncodingDetector",
+  "tk:parse-time-millis" : "6",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.html.JSoupParser" ],
+  "tk:resource-name" : "testHTML_head.html",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<link rel=\"stylesheet\" href=\"https://tika.apache.org/style0.css\" />\n<link rel=\"stylesheet\" href=\"https://tika.apache.org/style1.css\" />\n<link rel=\"stylesheet\" href=\"https://tika.apache.org/style2.css\" />\n<link rel=\"stylesheet\" href=\"https://tika.apache.org/style3.css\" />\n<link rel=\"stylesheet\" href=\"https://tika.apache.org/style4.css\" />\n<link rel=\"canonical\" href=\"https://tika.apache.org/\" />\n<link rel=\"mask-icon\" href=\"https://tika.apache.org/images/tika.svg\" />\n<link rel=\"icon\" href=\"https://tika.apache.org/favicon.png\" />\n<link rel=\"manifest\" href=\"/manifest.json\" />\n<link rel=\"alternate\" hreflang=\"en\" href=\"https://tika.apache.org/\" />\n<link rel=\"alternate\" href=\"ios-app://111111111/tika/home\" />\n<link rel=\"alternate\" href=\"android-app://org.apache/tika/\" />\n<meta name=\"tk:encoding-detection-trace\" content=\"HtmlEncodingDetector-&gt;UTF-8[DECLARATIVE], MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10) [junk-filter-prefer-declarative]\" />\n<meta name=\"html:application-name\" content=\"Tika\" />\n<meta name=\"html:fb:app_id\" content=\"111111111111\" />\n<meta name=\"tk:resource-name\" content=\"testHTML_head.html\" />\n<meta name=\"html:referrer\" content=\"origin\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.html.JSoupParser\" />\n<meta name=\"tk:detected-encoding\" content=\"UTF-8\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/html\" />\n<meta name=\"tk:encoding-detector\" content=\"HtmlEncodingDetector\" />\n<meta name=\"dc:title\" content=\"Apache Tika\" />\n<meta name=\"Content-Encoding\" content=\"UTF-8\" />\n<meta name=\"html:x-dns-prefetch-control\" content=\"on\" />\n<meta name=\"html:og:site_name\" content=\"Tika\" />\n<meta name=\"Content-Length\" content=\"1670\" />\n<meta name=\"Content-Type\" content=\"text/html; charset=UTF-8\" />\n<meta name=\"html:viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\" />\n<title>Apache Tika</title>\n</head>\n<body>\n</body></html>"
+} ]
