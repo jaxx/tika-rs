@@ -501,7 +501,8 @@ fn list_commands_match_java() {
          \x20     org.apache.tika.parser.CompositeParser (Composite Parser):\n\
          \x20        org.apache.tika.parser.DefaultParser (Composite Parser):\n\
          \x20           org.apache.tika.parser.csv.TextAndCSVParser\n\
-         \x20           org.apache.tika.parser.markdown.MarkdownParser\n",
+         \x20           org.apache.tika.parser.markdown.MarkdownParser\n\
+         \x20           org.apache.tika.parser.subtitle.SubtitleParser\n",
         get_param_out_content(&["--list-parsers"])
     );
 }

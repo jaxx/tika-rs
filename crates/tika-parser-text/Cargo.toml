@@ -9,6 +9,7 @@ rust-version.workspace = true
 [dependencies]
 tika-core = { path = "../tika-core" }
 tika-parser-datauri-commons = { path = "../tika-parser-datauri-commons" }
+regex.workspace = true
 pulldown-cmark = { version = "0.13", default-features = false }
 
 [dev-dependencies]

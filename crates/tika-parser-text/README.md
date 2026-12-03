@@ -15,3 +15,7 @@ commonmark-java 0.32; both follow CommonMark 0.31.2. Checked with
 `tools/text/MarkdownProbe.java` (2993/3000 random documents match).
 Rejected: comrak (heavier, cmark-gfm semantics, extra extensions on by
 default) and porting commonmark-java (about 10k lines).
+
+Subtitle engine: none; `SubtitleParser` is Tika's own WebVTT/SubRip
+reader, ported line by line, with the regex crate for its patterns
+(spelled with ASCII classes to keep Java's `\s`, `\d` and `.`).
