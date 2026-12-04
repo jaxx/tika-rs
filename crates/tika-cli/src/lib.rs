@@ -588,6 +588,17 @@ impl<'io> TikaCli<'io> {
         {
             self.context.set(Some(self.embedded_limits()));
         }
+        // a configured jsoup filter wins over -T's default
+        if self.type_ == OutputType::TextMain
+            && self
+                .context
+                .get::<Arc<dyn tika_parser_html::JsoupFilter>>()
+                .is_none()
+        {
+            let filter: Arc<dyn tika_parser_html::JsoupFilter> =
+                Arc::new(tika_parser_html::ReadabilityJsoupFilter::new());
+            self.context.set(Some(filter));
+        }
         self.context
             .set::<Arc<dyn Parser>>(Some(Arc::clone(&parser) as Arc<dyn Parser>));
         let mut password = SimplePasswordProvider::default();

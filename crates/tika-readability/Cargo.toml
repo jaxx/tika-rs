@@ -1,0 +1,18 @@
+[package]
+name = "tika-readability"
+description = "Mozilla's Readability (Tika's Java port) over tika-jsoup"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+regex.workspace = true
+tika-jsoup = { path = "../tika-jsoup" }
+
+[dev-dependencies]
+serde_json = "1"
+regex.workspace = true
+
+[lints]
+workspace = true

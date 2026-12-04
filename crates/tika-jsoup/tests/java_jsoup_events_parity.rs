@@ -7,19 +7,19 @@
 //! sides: jsoup's text-node boundaries reach Tika's output only as
 //! consecutive `characters` calls.
 
-use tika_parser_html::dom::{self, Document, NodeKind};
+use tika_jsoup::{self as dom, Document, NodeKind};
 
 /// Documents whose events differ only because html5ever turns CR LF and
 /// CR into LF (the spec's input preprocessing; jsoup keeps them) in
 /// attribute values and comments: `dom` restores them in text only.
 const CR_ONLY: usize = 77;
 
-/// Documents whose events differ otherwise (see `porting-status.md`): 24
-/// in where whitespace runs land (jsoup and html5ever split character
-/// tokens differently around NUL and at insertion-mode changes), 38 in tree
+/// Documents whose events differ otherwise (see `porting-status.md`): where
+/// whitespace runs land (jsoup and html5ever split character tokens
+/// differently around NUL and at insertion-mode changes), and tree
 /// building (attribute case kept when jsoup merges onto `html`/`body`,
 /// foreign content in tables, `form`, `select`, `frameset`, `image`).
-const OTHER: usize = 62;
+const OTHER: usize = 47;
 
 /// The probe's escaping: `\\`, `\t`, `\n`, `\r`, `\0`.
 fn unescape(s: &str) -> String {

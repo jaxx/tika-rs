@@ -9,7 +9,8 @@ rust-version.workspace = true
 [dependencies]
 tika-core = { path = "../tika-core" }
 tika-parser-datauri-commons = { path = "../tika-parser-datauri-commons" }
-html5ever = "0.40"
+tika-jsoup = { path = "../tika-jsoup" }
+tika-readability = { path = "../tika-readability" }
 regex.workspace = true
 
 [dev-dependencies]

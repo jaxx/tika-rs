@@ -102,8 +102,28 @@ fn test_list_parsers() {
 
 // Java: TikaCLITest#testTextMainUsesReadability
 #[test]
-#[ignore = "needs the HTML parser and the Readability filter, not ported yet"]
-fn test_text_main_uses_readability() {}
+fn test_text_main_uses_readability() {
+    let para = "<p>The committee met on Tuesday, and after a long debate, it voted to adopt the proposal, which had been revised twice since the spring.</p>";
+    let extract_dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("text_main_uses_readability");
+    std::fs::create_dir_all(&extract_dir).unwrap();
+    let page = extract_dir.join("article.html");
+    std::fs::write(
+        &page,
+        format!(
+            "<html><head><title>Council vote passes after long debate</title></head><body>\
+             <nav><a href=\"/\">Most read nav link</a></nav><article>{}</article></body></html>",
+            para.repeat(8)
+        ),
+    )
+    .unwrap();
+    let page = page.to_string_lossy();
+
+    let main = get_param_out_content(&["-T", &page]);
+    assert!(main.contains("committee met on Tuesday"), "{main}");
+    assert!(!main.contains("Most read nav link"), "{main}");
+
+    assert!(get_param_out_content(&["-t", &page]).contains("Most read nav link"));
+}
 
 // Java: TikaCLITest#testXMLOutput
 #[test]

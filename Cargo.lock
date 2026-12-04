@@ -697,6 +697,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "tika-jsoup"
+version = "0.1.0"
+dependencies = [
+ "html5ever",
+]
+
+[[package]]
 name = "tika-ml-junkdetect"
 version = "0.1.0"
 dependencies = [
@@ -730,15 +737,16 @@ dependencies = [
 name = "tika-parser-html"
 version = "0.1.0"
 dependencies = [
- "html5ever",
  "regex",
  "tika-core",
  "tika-encoding-detector-html",
  "tika-encoding-detector-mojibuster",
  "tika-golden",
+ "tika-jsoup",
  "tika-ml-junkdetect",
  "tika-parser-datauri-commons",
  "tika-parser-text",
+ "tika-readability",
 ]
 
 [[package]]
@@ -753,6 +761,15 @@ dependencies = [
  "tika-golden",
  "tika-ml-junkdetect",
  "tika-parser-datauri-commons",
+]
+
+[[package]]
+name = "tika-readability"
+version = "0.1.0"
+dependencies = [
+ "regex",
+ "serde_json",
+ "tika-jsoup",
 ]
 
 [[package]]

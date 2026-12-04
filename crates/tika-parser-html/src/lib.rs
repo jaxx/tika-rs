@@ -13,12 +13,13 @@ use tika_core::parser::Parser;
 
 mod composite_jsoup_filter;
 mod default_html_mapper;
-pub mod dom;
+pub use tika_jsoup as dom;
 mod html_handler;
 mod html_mapper;
 mod identity_html_mapper;
 mod jsoup_filter;
 mod jsoup_parser;
+mod readability_jsoup_filter;
 mod xhtml_downgrade_handler;
 
 pub use composite_jsoup_filter::CompositeJsoupFilter;
@@ -27,6 +28,7 @@ pub use html_mapper::HtmlMapper;
 pub use identity_html_mapper::IdentityHtmlMapper;
 pub use jsoup_filter::JsoupFilter;
 pub use jsoup_parser::{Config as JSoupParserConfig, JSoupParser};
+pub use readability_jsoup_filter::ReadabilityJsoupFilter;
 pub use xhtml_downgrade_handler::XhtmlDowngradeHandler;
 
 /// The module's service-loaded parsers (`META-INF/services`).

@@ -1,0 +1,13 @@
+[package]
+name = "tika-jsoup"
+description = "jsoup's HTML document model for tika-rs, built with html5ever"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+html5ever = "0.40"
+
+[lints]
+workspace = true

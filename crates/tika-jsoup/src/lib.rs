@@ -1,20 +1,25 @@
 // SPDX-License-Identifier: Apache-2.0
 
-//! The document `JSoupParser` walks: jsoup's `Jsoup.parse` with Tika's tag
-//! set, built here with html5ever.
+//! jsoup's document model built with html5ever: [`parse`] is
+//! `Jsoup.parse` with Tika's tag set (what `JSoupParser` walks),
+//! [`parse_with_base`] is `Jsoup.parse(html, baseUri)` with jsoup's
+//! defaults. The tree has jsoup's navigation and mutation API (`tree.rs`)
+//! and its serializer (`html.rs`).
 //!
 //! The tree is an arena of the node kinds jsoup has and Tika's
 //! `TikaNodeFilter` tells apart (document, doctype, element, text, data,
-//! comment). Two jsoup behaviours are emulated around html5ever:
+//! comment, processing instruction). jsoup behaviours emulated around
+//! html5ever include:
 //! - a start tag written self-closed (`<div/>`) is an empty element when
 //!   its name is in `self-closeable-tags.txt` (jsoup's `Tag.SelfClose`;
 //!   the spec ignores the slash), done by sending an end tag after it;
 //! - `<template>` content is the element's own children (jsoup has no
-//!   separate template contents).
+//!   separate template contents);
+//! - CR LF and CR are kept in text (the spec's input preprocessing makes
+//!   them LF).
 //!
 //! Where html5ever and jsoup still differ (see `porting-status.md`), the
-//! tree is html5ever's: notably CR LF and CR become LF in text, as the
-//! spec's input preprocessing does and jsoup does not.
+//! tree is html5ever's.
 
 use std::borrow::Cow;
 use std::cell::{Cell, Ref, RefCell};
@@ -27,6 +32,9 @@ use html5ever::tree_builder::{
     ElementFlags, NodeOrText, QuirksMode, TreeBuilder, TreeBuilderOpts, TreeSink,
 };
 use html5ever::{Attribute, LocalName, QualName, ns};
+
+mod html;
+mod tree;
 
 /// `self-closeable-tags.txt`: the tags whose self-closed start tag ends
 /// the element.
@@ -41,6 +49,10 @@ const VOID: &[&str] = &[
     "area", "base", "basefont", "bgsound", "br", "col", "embed", "frame", "hr", "image", "img",
     "input", "keygen", "link", "meta", "param", "source", "track", "wbr",
 ];
+
+/// The HTML elements whose text jsoup keeps as `DataNode`s (`Tag.Data`):
+/// the raw-text elements.
+pub const DATA_TAGS: &[&str] = &["script", "style", "xmp", "iframe", "noembed", "noframes"];
 
 /// A node's index in its [`Document`].
 pub type NodeId = usize;
@@ -70,6 +82,8 @@ pub enum NodeKind {
     ProcessingInstruction {
         name: String,
         attrs: Vec<(String, String)>,
+        /// the comment's text (`?name attributes?`), which jsoup writes back
+        data: String,
     },
 }
 
@@ -79,6 +93,9 @@ pub struct Node {
     pub kind: NodeKind,
     pub parent: Option<NodeId>,
     pub children: Vec<NodeId>,
+    /// a text node made in a raw-text element: jsoup's `DataNode` (it stays
+    /// one when moved)
+    data: bool,
     /// html5ever's flag, kept for the tree builder
     annotation_xml_integration_point: bool,
 }
@@ -87,6 +104,12 @@ pub struct Node {
 #[derive(Debug, Clone)]
 pub struct Document {
     nodes: Vec<Node>,
+    /// `Document.location()`: the base URI it was parsed with
+    location: String,
+    /// the foreign elements written self-closed (`<circle/>`): jsoup
+    /// marks their `Tag`, shared by every element of that name, and
+    /// serializes an empty one as `<circle />`
+    self_closed: Vec<QualName>,
 }
 
 impl Document {
@@ -106,14 +129,10 @@ impl Document {
         }
     }
 
-    /// Whether `id` is jsoup's `DataNode`: text in `script` or `style`.
+    /// Whether `id` is jsoup's `DataNode`: text parsed in `script`, `style`
+    /// or another raw-text element ([`DATA_TAGS`]).
     pub fn is_data(&self, id: NodeId) -> bool {
-        let node = &self.nodes[id];
-        matches!(node.kind, NodeKind::Text(_))
-            && node
-                .parent
-                .and_then(|p| self.element_name(p))
-                .is_some_and(|n| n == "script" || n == "style")
+        self.nodes[id].data
     }
 
     /// `node.nodeName()`.
@@ -232,11 +251,24 @@ impl Document {
     }
 }
 
-/// `Jsoup.parse(html, Parser.htmlParser().tagSet(SELF_CLOSEABLE_TAGS))`.
+/// `Jsoup.parse(html, Parser.htmlParser().tagSet(SELF_CLOSEABLE_TAGS))`, as
+/// `JSoupParser` parses (no base URI).
 pub fn parse(html: &str) -> Document {
+    parse_with(html, SELF_CLOSEABLE, "")
+}
+
+/// `Jsoup.parse(html, baseUri)`: jsoup's own tag set, where a self-closed
+/// start tag of an HTML element is read as the spec reads it (a start
+/// tag).
+pub fn parse_with_base(html: &str, base_uri: &str) -> Document {
+    parse_with(html, &[], base_uri)
+}
+
+fn parse_with(html: &str, self_closeable: &'static [&'static str], location: &str) -> Document {
     let tokenizer = Tokenizer::new(
         JsoupTokens {
             tree_builder: TreeBuilder::new(Sink::default(), tree_builder_opts()),
+            self_closeable,
             noscript: RefCell::new(None),
             after: Cell::new(After::None),
             started: Cell::new(false),
@@ -272,8 +304,11 @@ pub fn parse(html: &str) -> Document {
     }
     feed(rest);
     tokenizer.end();
+    let sink = &tokenizer.sink.tree_builder.sink;
     Document {
-        nodes: tokenizer.sink.tree_builder.sink.nodes.into_inner(),
+        nodes: sink.nodes.take(),
+        location: location.to_string(),
+        self_closed: sink.self_closed.take(),
     }
 }
 
@@ -295,6 +330,8 @@ fn tree_builder_opts() -> TreeBuilderOpts {
 ///   ends the head at the first element that does not belong in it).
 struct JsoupTokens {
     tree_builder: TreeBuilder<NodeId, Sink>,
+    /// the HTML elements a self-closed start tag ends
+    self_closeable: &'static [&'static str],
     /// the head `noscript` being filled
     noscript: RefCell<Option<Fragment>>,
     /// after `</body>` or `</html>`, until other content
@@ -328,6 +365,11 @@ impl Fragment {
     /// Ends the fragment and moves its nodes into `document`'s `noscript`.
     fn finish(self, document: &Sink) {
         self.tree_builder.end();
+        for q in self.tree_builder.sink.self_closed.take() {
+            if !document.self_closed.borrow().contains(&q) {
+                document.self_closed.borrow_mut().push(q);
+            }
+        }
         let nodes = self.tree_builder.sink.nodes.into_inner();
         // the fragment's nodes are the children of the root `html`
         let root = nodes[Document::ROOT].children.iter().copied().find(
@@ -342,8 +384,10 @@ impl Fragment {
 /// Copies `nodes[id]` and its descendants under `parent` in `document`.
 fn graft(document: &Sink, nodes: &[Node], id: NodeId, parent: NodeId) {
     let copy = document.add(nodes[id].kind.clone());
-    document.nodes.borrow_mut()[copy].annotation_xml_integration_point =
-        nodes[id].annotation_xml_integration_point;
+    let mut all = document.nodes.borrow_mut();
+    all[copy].annotation_xml_integration_point = nodes[id].annotation_xml_integration_point;
+    all[copy].data = nodes[id].data;
+    drop(all);
     document.insert(parent, None, NodeOrText::AppendNode(copy));
     for &c in &nodes[id].children {
         graft(document, nodes, c, copy);
@@ -377,19 +421,33 @@ impl TokenSink for JsoupTokens {
             let ends =
                 is_tag(&token, TagKind::EndTag, "noscript") || matches!(token, Token::EOFToken);
             if !ends {
-                return self_closing(&fragment.tree_builder, token, line_number);
+                return self_closing(
+                    &fragment.tree_builder,
+                    token,
+                    line_number,
+                    self.self_closeable,
+                );
             }
             noscript.take().unwrap().finish(&self.tree_builder.sink);
         }
         drop(noscript);
+        // jsoup keeps the leading whitespace of a run there too
+        let mut token = token;
         if let Token::CharacterTokens(s) = &token
-            && s.chars().all(is_html_whitespace)
             && let Some(parent) = self.whitespace_parent()
         {
-            self.tree_builder
-                .sink
-                .insert(parent, None, NodeOrText::AppendText(s.clone()));
-            return TokenSinkResult::Continue;
+            let n = s.len() - s.trim_start_matches(is_html_whitespace).len();
+            if n > 0 {
+                let rest = StrTendril::from_slice(&s[n..]);
+                let leading = StrTendril::from_slice(&s[..n]);
+                self.tree_builder
+                    .sink
+                    .insert(parent, None, NodeOrText::AppendText(leading));
+                if rest.is_empty() {
+                    return TokenSinkResult::Continue;
+                }
+                token = Token::CharacterTokens(rest);
+            }
         }
         let whitespace =
             matches!(&token, Token::CharacterTokens(s) if s.chars().all(is_html_whitespace));
@@ -399,7 +457,7 @@ impl TokenSink for JsoupTokens {
         self.track_end(&token);
         let opens_noscript = is_tag(&token, TagKind::StartTag, "noscript");
         let before = self.tree_builder.sink.nodes.borrow().len();
-        let result = self_closing(&self.tree_builder, token, line_number);
+        let result = self_closing(&self.tree_builder, token, line_number, self.self_closeable);
         if opens_noscript && let Some(target) = self.tree_builder.sink.head_noscript(before) {
             *self.noscript.borrow_mut() = Some(Fragment::new(target));
         }
@@ -426,36 +484,45 @@ impl TokenSink for JsoupTokens {
 }
 
 /// Sends `token` to `tree_builder`, ending a self-closed start tag of a
-/// non-void HTML element in [`SELF_CLOSEABLE`] with its end tag.
+/// non-void HTML element in `self_closeable` with its end tag, and noting
+/// the foreign elements written self-closed.
 fn self_closing(
     tree_builder: &TreeBuilder<NodeId, Sink>,
     token: Token,
     line_number: u64,
+    self_closeable: &[&str],
 ) -> TokenSinkResult<NodeId> {
     let Token::TagToken(tag) = token else {
         return tree_builder.process_token(token, line_number);
     };
-    // jsoup inserts a form through its own path, which keeps it open
-    let candidate = tag.kind == TagKind::StartTag
-        && tag.self_closing
-        && SELF_CLOSEABLE.contains(&&*tag.name)
-        && !VOID.contains(&&*tag.name)
-        && &*tag.name != "form";
-    if !candidate {
+    if tag.kind != TagKind::StartTag || !tag.self_closing {
         return tree_builder.process_token(Token::TagToken(tag), line_number);
     }
     let name = tag.name.clone();
     let before = tree_builder.sink.nodes.borrow().len();
     let result = tree_builder.process_token(Token::TagToken(tag), line_number);
-    // only an HTML element is closed: in foreign content the tree builder
-    // already honours the slash
     let created = tree_builder.sink.nodes.borrow()[before..]
         .iter()
-        .any(|n| match &n.kind {
-            NodeKind::Element { name: q, .. } => q.ns == ns!(html) && q.local == name,
-            _ => false,
+        .find_map(|n| match &n.kind {
+            // svg names come back case-adjusted (`foreignObject`)
+            NodeKind::Element { name: q, .. } if q.local.eq_ignore_ascii_case(&name) => {
+                Some(q.clone())
+            }
+            _ => None,
         });
-    if !created {
+    let Some(created) = created else {
+        return result;
+    };
+    if created.ns != ns!(html) {
+        // in foreign content the tree builder already honours the slash
+        let mut seen = tree_builder.sink.self_closed.borrow_mut();
+        if !seen.contains(&created) {
+            seen.push(created);
+        }
+        return result;
+    }
+    // jsoup inserts a form through its own path, which keeps it open
+    if !self_closeable.contains(&&*name) || VOID.contains(&&*name) || &*name == "form" {
         return result;
     }
     // the raw-text state a start tag asks for is not entered: the element
@@ -475,6 +542,7 @@ fn self_closing(
 struct Sink {
     nodes: RefCell<Vec<Node>>,
     quirks: Cell<QuirksMode>,
+    self_closed: RefCell<Vec<QualName>>,
 }
 
 impl Default for Sink {
@@ -482,6 +550,7 @@ impl Default for Sink {
         Sink {
             nodes: RefCell::new(vec![new_node(NodeKind::Document)]),
             quirks: Cell::new(QuirksMode::NoQuirks),
+            self_closed: RefCell::new(Vec::new()),
         }
     }
 }
@@ -491,6 +560,7 @@ fn new_node(kind: NodeKind) -> Node {
         kind,
         parent: None,
         children: Vec::new(),
+        data: false,
         annotation_xml_integration_point: false,
     }
 }
@@ -536,8 +606,12 @@ impl Sink {
                     t.push_str(&text);
                     return;
                 }
+                let data = matches!(&nodes[parent].kind, NodeKind::Element { name, .. }
+                    if name.ns == ns!(html) && DATA_TAGS.contains(&&*name.local));
                 drop(nodes);
-                self.add(NodeKind::Text(text.to_string()))
+                let id = self.add(NodeKind::Text(text.to_string()));
+                self.nodes.borrow_mut()[id].data = data;
+                id
             }
         };
         let mut nodes = self.nodes.borrow_mut();
@@ -712,6 +786,7 @@ fn processing_instruction(data: &str) -> Option<NodeKind> {
     Some(NodeKind::ProcessingInstruction {
         name: tag.name.to_string(),
         attrs,
+        data: data.to_string(),
     })
 }
 

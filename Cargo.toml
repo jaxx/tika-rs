@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/tika-core", "crates/tika-golden", "crates/tika-serialization", "crates/tika-parser-digest-commons", "crates/tika-cli", "crates/tika-encoding-detector-html", "crates/tika-encoding-detector-mojibuster", "crates/tika-ml-junkdetect", "crates/tika-parser-text", "crates/tika-parser-datauri-commons", "crates/tika-parser-html"]
+members = ["crates/tika-core", "crates/tika-golden", "crates/tika-serialization", "crates/tika-parser-digest-commons", "crates/tika-cli", "crates/tika-encoding-detector-html", "crates/tika-encoding-detector-mojibuster", "crates/tika-ml-junkdetect", "crates/tika-parser-text", "crates/tika-parser-datauri-commons", "crates/tika-parser-html", "crates/tika-jsoup", "crates/tika-readability"]
 
 [workspace.package]
 version = "0.1.0"
