@@ -38,6 +38,18 @@ fn sleeping(millis: u64) -> Command {
     probe_command(&[&format!("sleep={millis}")])
 }
 
+/// Runs the probe once to completion, so a timed test's clock measures
+/// the timeout rather than a first launch of the freshly built test
+/// binary (which Windows Defender scans on CI, taking seconds).
+fn warm_up_probe() {
+    let status = probe_command(&["exit=0"])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .status()
+        .expect("the probe starts");
+    assert!(status.success());
+}
+
 // Java: ProcessUtilsTest#testHeartbeatFiresWhileProcessIsStillRunning
 #[test]
 fn test_heartbeat_fires_while_process_is_still_running() {
@@ -84,6 +96,7 @@ fn test_null_context_grants_request_unclipped_even_above_default_one_hour() {
 // Java: ProcessUtilsTest#testTimeoutStillBoundsTheWait
 #[test]
 fn test_timeout_still_bounds_the_wait() {
+    warm_up_probe();
     let start = Instant::now();
     let result = process_utils::execute(&mut sleeping(5000), None, 800, 1000, 1000).unwrap();
     let elapsed = start.elapsed().as_millis();
@@ -119,6 +132,7 @@ fn test_check_command_default_timeout_still_works_for_a_fast_command() {
 #[test]
 fn test_check_command_custom_timeout_bounds_a_slow_command() {
     let line = probe_line(&["sleep=5000"]);
+    warm_up_probe();
     let start = Instant::now();
     let result = process_utils::check_command_with_timeout(&as_strs(&line), 500, &[]);
     let elapsed = start.elapsed().as_millis();
