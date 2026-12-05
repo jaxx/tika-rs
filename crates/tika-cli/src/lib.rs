@@ -73,9 +73,11 @@ pub fn default_encoding_detectors() -> Vec<Arc<dyn EncodingDetector>> {
     detectors
 }
 
-/// The container detectors Java's `ServiceLoader` would find (none ported).
+/// The detectors Java's `ServiceLoader` finds on tika-app's class path
+/// beyond `MimeTypes`, as they are ported: the zip container detector.
+/// `DefaultDetector` orders them by class name.
 pub fn default_detectors() -> Vec<Arc<dyn Detector>> {
-    Vec::new()
+    tika_parser_zip_commons::detectors()
 }
 
 fn unsupported(what: &str) -> TikaError {

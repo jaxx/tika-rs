@@ -535,9 +535,10 @@ fn list_commands_match_java() {
             .count(),
         "text/csv and text/plain"
     );
-    // no container detectors yet
+    // the container detectors ported so far
     assert_eq!(
-        "org.apache.tika.detect.DefaultDetector (Composite Detector):\n",
+        "org.apache.tika.detect.DefaultDetector (Composite Detector):\n\
+         \x20 org.apache.tika.detect.zip.DefaultZipContainerDetector\n",
         get_param_out_content(&["--list-detectors"])
     );
     assert_eq!(

@@ -158,3 +158,21 @@ fn get_bytes() {
     assert_eq!(Some(b"a?".to_vec()), enc("US-ASCII", "aé"));
     assert_eq!(None, enc("Shift_JIS", "a"));
 }
+
+/// `decoder.replaceWith("?")` (commons-compress decodes zip entry names
+/// this way): each malformed sequence, split as the JDK splits it, becomes
+/// the replacement.
+#[test]
+fn replace_with_replaces_malformed_input() {
+    let charset = Charset::for_name("UTF-8").unwrap();
+    let decode = |bytes: &[u8]| {
+        let mut decoder = charset.new_decoder().unwrap().replace_with("?");
+        let mut out = String::new();
+        decoder.decode(bytes, true, &mut out);
+        out
+    };
+    assert_eq!("a?b", decode(b"a\xffb"));
+    // a lead byte without its continuation: only the lead is malformed
+    assert_eq!("?(", decode(b"\xc3\x28"));
+    assert_eq!("\u{e9}", decode(b"\xc3\xa9"));
+}

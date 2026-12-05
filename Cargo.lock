@@ -714,7 +714,17 @@ dependencies = [
  "tika-parser-html",
  "tika-parser-text",
  "tika-parser-xml",
+ "tika-parser-zip-commons",
  "tika-serialization",
+]
+
+[[package]]
+name = "tika-commons-compress"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "tika-core",
+ "zip",
 ]
 
 [[package]]
@@ -840,6 +850,18 @@ dependencies = [
  "tika-core",
  "tika-golden",
  "tika-parser-datauri-commons",
+ "zip",
+]
+
+[[package]]
+name = "tika-parser-zip-commons"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "regex",
+ "tika-commons-compress",
+ "tika-core",
+ "tika-golden",
  "zip",
 ]
 

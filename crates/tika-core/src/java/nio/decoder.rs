@@ -98,6 +98,8 @@ pub struct CharsetDecoder {
     kind: Kind,
     /// an incomplete sequence held for the next chunk
     pending: Vec<u8>,
+    /// `replaceWith(...)`; `None` is the default U+FFFD
+    replacement: Option<String>,
 }
 
 impl std::fmt::Debug for CharsetDecoder {
@@ -183,12 +185,27 @@ impl CharsetDecoder {
             charset,
             kind,
             pending: Vec::new(),
+            replacement: Option::None,
         })
     }
 
     /// `charset()`.
     pub fn charset(&self) -> Charset {
         self.charset
+    }
+
+    /// `replaceWith(replacement)`: what bad input becomes when it is
+    /// replaced (Java's default is U+FFFD).
+    pub fn replace_with(mut self, replacement: &str) -> Self {
+        self.replacement = Some(replacement.to_string());
+        self
+    }
+
+    fn push_replacement(replacement: Option<&str>, out: &mut String) {
+        match replacement {
+            Some(r) => out.push_str(r),
+            None => out.push(REPLACEMENT),
+        }
     }
 
     /// `decode(in, out, endOfInput)` with bad input replaced: appends the
@@ -216,8 +233,16 @@ impl CharsetDecoder {
         out: &mut String,
         strict: bool,
     ) -> Result<(), MalformedInput> {
+        let replacement = self.replacement.clone();
         if let Kind::Whatwg(decoder) = &mut self.kind {
-            return whatwg_run(decoder, input, end_of_input, out, strict);
+            return whatwg_run(
+                decoder,
+                input,
+                end_of_input,
+                out,
+                strict,
+                replacement.as_deref(),
+            );
         }
         if let Kind::Replacement { replaced } = &mut self.kind {
             // malformedForLength(remaining) once, then everything is consumed
@@ -226,7 +251,7 @@ impl CharsetDecoder {
                 if strict {
                     return Err(MalformedInput);
                 }
-                out.push(REPLACEMENT);
+                Self::push_replacement(replacement.as_deref(), out);
             }
             return Ok(());
         }
@@ -245,7 +270,7 @@ impl CharsetDecoder {
                     if strict {
                         return Err(MalformedInput);
                     }
-                    out.push(REPLACEMENT);
+                    Self::push_replacement(replacement.as_deref(), out);
                     sp += n;
                 }
                 Step::Underflow => break,
@@ -258,7 +283,7 @@ impl CharsetDecoder {
                 if strict {
                     return Err(MalformedInput);
                 }
-                out.push(REPLACEMENT);
+                Self::push_replacement(replacement.as_deref(), out);
             } else {
                 self.pending = buf[sp..].to_vec();
             }
@@ -413,6 +438,7 @@ fn whatwg_run(
     end_of_input: bool,
     out: &mut String,
     strict: bool,
+    replacement: Option<&str>,
 ) -> Result<(), MalformedInput> {
     let mut src = input;
     loop {
@@ -420,14 +446,18 @@ fn whatwg_run(
             .max_utf8_buffer_length(src.len())
             .unwrap_or(src.len() * 3 + 16);
         out.reserve(need);
-        if strict {
+        if strict || replacement.is_some() {
             let (result, read) =
                 decoder.decode_to_string_without_replacement(src, out, end_of_input);
             src = &src[read..];
-            match result {
-                encoding_rs::DecoderResult::InputEmpty => return Ok(()),
-                encoding_rs::DecoderResult::OutputFull => continue,
-                encoding_rs::DecoderResult::Malformed(..) => return Err(MalformedInput),
+            match (result, replacement) {
+                (encoding_rs::DecoderResult::InputEmpty, _) => return Ok(()),
+                (encoding_rs::DecoderResult::OutputFull, _) => continue,
+                (encoding_rs::DecoderResult::Malformed(..), Some(r)) if !strict => {
+                    out.push_str(r);
+                    continue;
+                }
+                (encoding_rs::DecoderResult::Malformed(..), _) => return Err(MalformedInput),
             }
         }
         let (result, read, _) = decoder.decode_to_string(src, out, end_of_input);

@@ -9,6 +9,7 @@ mod composite_detector;
 mod composite_encoding_detector;
 mod default_detector;
 mod default_prob_detector;
+pub mod detect_helper;
 mod encoding_detector;
 mod encoding_detector_context;
 mod file_command_detector;

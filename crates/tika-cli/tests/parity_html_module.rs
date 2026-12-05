@@ -9,8 +9,8 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use tika_cli::{default_encoding_detectors, default_parsers};
-use tika_core::detect::DefaultEncodingDetector;
+use tika_cli::{default_detectors, default_encoding_detectors, default_parsers};
+use tika_core::detect::{DefaultDetector, DefaultEncodingDetector};
 use tika_core::io::TikaInputStream;
 use tika_core::metadata::Metadata;
 use tika_core::parser::{
@@ -49,7 +49,13 @@ fn rust_rmeta(path: &std::path::Path) -> Golden {
         Some(encoding_detector),
         &[],
     );
-    let parser = AutoDetectParser::with_parsers(vec![Arc::new(default_parser)]);
+    let detector = Arc::new(DefaultDetector::with_detectors(
+        None,
+        default_detectors(),
+        &[],
+    ));
+    let parser =
+        AutoDetectParser::with_detector_and_parsers(detector, vec![Arc::new(default_parser)]);
     let mut context = ParseContext::new();
     let mut metadata = Metadata::new_instance(Some(&context));
     let factory = Arc::new(BasicContentHandlerFactory::new(HandlerType::Xml, -1));

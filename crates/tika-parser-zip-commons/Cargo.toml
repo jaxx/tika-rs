@@ -1,0 +1,20 @@
+[package]
+name = "tika-parser-zip-commons"
+description = "Zip container detection and zip helpers for tika-rs (Java tika-parser-zip-commons)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tika-core = { path = "../tika-core" }
+tika-commons-compress = { path = "../tika-commons-compress" }
+regex.workspace = true
+log.workspace = true
+
+[dev-dependencies]
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+tika-golden = { path = "../tika-golden" }
+
+[lints]
+workspace = true
