@@ -21,6 +21,7 @@ tika-parser-html = { path = "../tika-parser-html" }
 tika-parser-text = { path = "../tika-parser-text" }
 tika-parser-xml = { path = "../tika-parser-xml" }
 tika-parser-zip-commons = { path = "../tika-parser-zip-commons" }
+tika-parser-pkg = { path = "../tika-parser-pkg" }
 log.workspace = true
 
 [dev-dependencies]

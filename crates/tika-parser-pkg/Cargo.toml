@@ -1,0 +1,19 @@
+[package]
+name = "tika-parser-pkg"
+description = "Archive and compression parsers for tika-rs (Java tika-parser-pkg-module)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tika-core = { path = "../tika-core" }
+tika-commons-compress = { path = "../tika-commons-compress" }
+tika-parser-zip-commons = { path = "../tika-parser-zip-commons" }
+
+[dev-dependencies]
+flate2.workspace = true
+tar = "0.4"
+
+[lints]
+workspace = true

@@ -1,0 +1,12 @@
+[ {
+  "Content-Length" : "68302",
+  "Content-Type" : "application/vnd.ms-cab-compressed",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/vnd.ms-cab-compressed",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "5",
+  "tk:parsed-by" : "org.apache.tika.parser.EmptyParser",
+  "tk:parsed-by-full-set" : "org.apache.tika.parser.EmptyParser",
+  "tk:resource-name" : "test-documents.cab",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/vnd.ms-cab-compressed\" />\n<meta name=\"tk:resource-name\" content=\"test-documents.cab\" />\n<meta name=\"Content-Length\" content=\"68302\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.EmptyParser\" />\n<meta name=\"Content-Type\" content=\"application/vnd.ms-cab-compressed\" />\n<title></title>\n</head>\n<body /></html>"
+} ]

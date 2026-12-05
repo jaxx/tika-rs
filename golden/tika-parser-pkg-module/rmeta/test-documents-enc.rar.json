@@ -1,0 +1,12 @@
+[ {
+  "Content-Length" : "68636",
+  "Content-Type" : "application/x-rar-compressed; version=4",
+  "tk:content-type-magic-detected" : "application/x-rar-compressed; version=4",
+  "tk:embedded-depth" : "0",
+  "tk:encrypted" : "true",
+  "tk:exception:container-exception" : "org.apache.tika.exception.EncryptedDocumentException: Unable to process: document is encrypted\n\tat org.apache.tika.parser.pkg.RarParser.parse(RarParser.java:88)\n\tat org.apache.tika.parser.CompositeParser.parse(CompositeParser.java:361)\n\tat org.apache.tika.parser.CompositeParser.parse(CompositeParser.java:361)\n\tat org.apache.tika.parser.AutoDetectParser.parse(AutoDetectParser.java:205)\n\tat org.apache.tika.parser.RecursiveParserWrapper.parse(RecursiveParserWrapper.java:172)\n\tat GoldenGen.rmeta(GoldenGen.java:107)\n\tat GoldenGen.main(GoldenGen.java:52)\n",
+  "tk:parse-time-millis" : "74",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.RarParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.RarParser" ],
+  "tk:resource-name" : "test-documents-enc.rar"
+} ]

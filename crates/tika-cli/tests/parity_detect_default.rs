@@ -20,7 +20,6 @@ const MISC_OLE: &str = "MiscOLEDetector (tika-parser-miscoffice-module) not port
 const MATROSKA: &str = "MatroskaDetector (tika-parser-audiovideo-module) not ported";
 const OGG: &str = "OggDetector (tika-parser-audiovideo-module) not ported";
 const COMIC: &str = "ComicBookDetector (tika-parser-pkg-module) not ported";
-const GZIP: &str = "GZipSpecializationDetector (tika-parser-pkg-module) not ported";
 
 /// Known mismatches, `corpus/path` and why: each needs a detector of a
 /// module not ported yet.
@@ -74,13 +73,6 @@ const RATCHET: &[(&str, &str)] = &[
     ("tika-parser-miscoffice-module/testQUATTRO.qpw", MISC_OLE),
     ("tika-parser-miscoffice-module/testQUATTRO.wb3", MISC_OLE),
     ("tika-parser-pkg-module/testComicBook.cbr", COMIC),
-    ("tika-parser-webarchive-module/cc.warc.gz", GZIP),
-    ("tika-parser-webarchive-module/example.arc.gz", GZIP),
-    ("tika-parser-webarchive-module/gzip_extra_sl.warc.gz", GZIP),
-    (
-        "tika-parser-webarchive-module/testWARC_multiple.warc.gz",
-        GZIP,
-    ),
     ("tika-parsers-standard-integration-tests/testFLAC.oga", OGG),
     (
         "tika-parsers-standard-integration-tests/testMemgraph.memgraph",

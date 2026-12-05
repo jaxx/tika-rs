@@ -1,0 +1,29 @@
+[ {
+  "Content-Length" : "137",
+  "Content-Type" : "application/x-lz4",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/x-lz4",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "6",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "testLZ4-framed.lz4",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/x-lz4\" />\n<meta name=\"tk:resource-name\" content=\"testLZ4-framed.lz4\" />\n<meta name=\"Content-Length\" content=\"137\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.pkg.CompressorParser\" />\n<meta name=\"Content-Type\" content=\"application/x-lz4\" />\n<title></title>\n</head>\n<body><div class=\"package-entry\"><h1>testLZ4-framed.lz4</h1>\n</div>\n</body></html>"
+}, {
+  "Content-Encoding" : "windows-1252",
+  "Content-Type" : "text/plain; charset=windows-1252",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/plain",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "1",
+  "tk:embedded-id" : "1",
+  "tk:embedded-id-path" : "/1",
+  "tk:embedded-resource-path" : "/testLZ4-framed.lz4",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:final-embedded-resource-path" : "/testLZ4-framed.lz4",
+  "tk:parse-time-millis" : "1",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "testLZ4-framed.lz4",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10)\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/plain\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"tk:embedded-id-path\" content=\"/1\" />\n<meta name=\"tk:embedded-id\" content=\"1\" />\n<meta name=\"tk:embedded-resource-path\" content=\"/testLZ4-framed.lz4\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"tk:resource-name\" content=\"testLZ4-framed.lz4\" />\n<meta name=\"tk:embedded-depth\" content=\"1\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.csv.TextAndCSVParser\" />\n<meta name=\"Content-Type\" content=\"text/plain; charset=windows-1252\" />\n<title></title>\n</head>\n<body><p>01234567890123456789012345678901234567890123456789`~!@#$%^&amp;amp;*()_+=qwertyuiop[]\\QWERTYUIOP{}|asdfghjkl;'ASDFGHJKL:\"zxcvbnm,./ZXCVBNM&amp;lt;&amp;gt;?0a0b0c0d\n</p>\n</body></html>"
+} ]

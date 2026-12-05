@@ -538,6 +538,7 @@ fn list_commands_match_java() {
     // the container detectors ported so far
     assert_eq!(
         "org.apache.tika.detect.DefaultDetector (Composite Detector):\n\
+         \x20 org.apache.tika.detect.gzip.GZipSpecializationDetector\n\
          \x20 org.apache.tika.detect.zip.DefaultZipContainerDetector\n",
         get_param_out_content(&["--list-detectors"])
     );
@@ -548,6 +549,8 @@ fn list_commands_match_java() {
          \x20           org.apache.tika.parser.csv.TextAndCSVParser\n\
          \x20           org.apache.tika.parser.html.JSoupParser\n\
          \x20           org.apache.tika.parser.markdown.MarkdownParser\n\
+         \x20           org.apache.tika.parser.pkg.CompressorParser\n\
+         \x20           org.apache.tika.parser.pkg.PackageParser\n\
          \x20           org.apache.tika.parser.subtitle.SubtitleParser\n\
          \x20           org.apache.tika.parser.tmx.TMXParser\n\
          \x20           org.apache.tika.parser.xliff.XLIFF12Parser\n\

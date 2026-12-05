@@ -1,0 +1,29 @@
+[ {
+  "Content-Length" : "12",
+  "Content-Type" : "application/x-brotli",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/x-brotli",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "13",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "testBROTLI_compressed.br",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/x-brotli\" />\n<meta name=\"tk:resource-name\" content=\"testBROTLI_compressed.br\" />\n<meta name=\"Content-Length\" content=\"12\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.pkg.CompressorParser\" />\n<meta name=\"Content-Type\" content=\"application/x-brotli\" />\n<title></title>\n</head>\n<body><div class=\"package-entry\"><h1>testBROTLI_compressed</h1>\n</div>\n</body></html>"
+}, {
+  "Content-Encoding" : "windows-1252",
+  "Content-Type" : "text/plain; charset=windows-1252",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/plain",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "1",
+  "tk:embedded-id" : "1",
+  "tk:embedded-id-path" : "/1",
+  "tk:embedded-resource-path" : "/testBROTLI_compressed",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:final-embedded-resource-path" : "/testBROTLI_compressed",
+  "tk:parse-time-millis" : "6",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "testBROTLI_compressed",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10)\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/plain\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"tk:embedded-id-path\" content=\"/1\" />\n<meta name=\"tk:embedded-id\" content=\"1\" />\n<meta name=\"tk:embedded-resource-path\" content=\"/testBROTLI_compressed\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"tk:resource-name\" content=\"testBROTLI_compressed\" />\n<meta name=\"tk:embedded-depth\" content=\"1\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.csv.TextAndCSVParser\" />\n<meta name=\"Content-Type\" content=\"text/plain; charset=windows-1252\" />\n<title></title>\n</head>\n<body><p>XXXXXXXXXXYYYYYYYYYY</p>\n</body></html>"
+} ]

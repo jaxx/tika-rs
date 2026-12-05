@@ -3,7 +3,7 @@
 //! `org.apache.commons.compress.archivers`: `ArchiveStreamFactory.detect`
 //! and the archive formats Tika reads through this crate.
 
-use std::io;
+use std::io::{self, Read};
 
 pub mod tar;
 pub mod zip;
@@ -155,4 +155,209 @@ fn compress_117(tar_header: &[u8; TAR_HEADER_SIZE]) -> bool {
             && is_name(e.name())
             && is_name(e.user_name())
     }) || count > 0
+}
+
+pub mod ar;
+pub mod cpio;
+
+/// An `ArchiveEntry`, as the `ArchiveInputStream`s here give it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ArchiveEntry {
+    name: String,
+    size: i64,
+    /// `getLastModifiedDate()`, epoch milliseconds.
+    last_modified: Option<i64>,
+    directory: bool,
+}
+
+impl ArchiveEntry {
+    pub(crate) fn new(
+        name: String,
+        size: i64,
+        last_modified: Option<i64>,
+        directory: bool,
+    ) -> Self {
+        ArchiveEntry {
+            name,
+            size,
+            last_modified,
+            directory,
+        }
+    }
+
+    /// `getName()`.
+    pub fn get_name(&self) -> &str {
+        &self.name
+    }
+
+    /// `getSize()`: the entry's declared size.
+    pub fn get_size(&self) -> i64 {
+        self.size
+    }
+
+    /// `getLastModifiedDate().getTime()`.
+    pub fn get_last_modified_date(&self) -> Option<i64> {
+        self.last_modified
+    }
+
+    /// `isDirectory()`.
+    pub fn is_directory(&self) -> bool {
+        self.directory
+    }
+}
+
+/// `ArchiveInputStream`: entries one after another; reading gives the
+/// current entry's data.
+pub trait ArchiveInputStream: Read + Send {
+    /// `getNextEntry()`: `None` at the end of the archive.
+    fn get_next_entry(&mut self) -> io::Result<Option<ArchiveEntry>>;
+
+    /// `canReadEntryData(entry)`.
+    fn can_read_entry_data(&self, _entry: &ArchiveEntry) -> bool {
+        true
+    }
+
+    /// The [`names`] constant of the format (the Java class).
+    fn name(&self) -> &'static str;
+}
+
+/// `ArchiveException`: no stream could be made; `cause` is the error the
+/// detection or the constructor raised, if any.
+#[derive(Debug)]
+pub struct ArchiveException {
+    message: String,
+    cause: Option<io::Error>,
+}
+
+impl ArchiveException {
+    fn new(message: impl Into<String>, cause: Option<io::Error>) -> Self {
+        ArchiveException {
+            message: message.into(),
+            cause,
+        }
+    }
+
+    pub fn message(&self) -> &str {
+        &self.message
+    }
+
+    pub fn cause(&self) -> Option<&io::Error> {
+        self.cause.as_ref()
+    }
+}
+
+impl std::fmt::Display for ArchiveException {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&self.message)
+    }
+}
+
+impl std::error::Error for ArchiveException {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        self.cause
+            .as_ref()
+            .map(|e| e as &(dyn std::error::Error + 'static))
+    }
+}
+
+/// `ArchiveStreamFactory(entryEncoding)`: makes the input streams by name.
+/// `None` is the platform default (UTF-8) for tar, US-ASCII for cpio.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ArchiveStreamFactory {
+    entry_encoding: Option<String>,
+}
+
+impl ArchiveStreamFactory {
+    pub fn new(entry_encoding: Option<&str>) -> Self {
+        ArchiveStreamFactory {
+            entry_encoding: entry_encoding.map(str::to_string),
+        }
+    }
+
+    pub fn get_entry_encoding(&self) -> Option<&str> {
+        self.entry_encoding.as_deref()
+    }
+
+    /// `getInputStreamArchiveNames()`: what Commons Compress reads,
+    /// ported or not.
+    pub fn get_input_stream_archive_names() -> &'static [&'static str] {
+        &[
+            names::AR,
+            names::ARJ,
+            names::ZIP,
+            names::TAR,
+            names::JAR,
+            names::CPIO,
+            names::DUMP,
+            names::SEVEN_Z,
+        ]
+    }
+
+    /// `createArchiveInputStream(in)`: [`detect`] over `head` (the first
+    /// bytes of `input`, which must still be unread), then by name.
+    pub fn create_archive_input_stream_detecting<R: Read + Send + 'static>(
+        &self,
+        head: &[u8],
+        input: R,
+    ) -> Result<Box<dyn ArchiveInputStream>, ArchiveException> {
+        let name = detect(head).map_err(|e| ArchiveException::new(e.to_string(), None))?;
+        self.create_archive_input_stream(name, input)
+    }
+
+    /// `createArchiveInputStream(name, in)`. Not ported (an
+    /// `ArchiveException` with an `Unsupported` cause): arj, dump, and zip
+    /// and jar through this streaming path; 7z cannot be streamed
+    /// ("StreamingNotSupportedException").
+    pub fn create_archive_input_stream<R: Read + Send + 'static>(
+        &self,
+        name: &str,
+        input: R,
+    ) -> Result<Box<dyn ArchiveInputStream>, ArchiveException> {
+        let encoding = self.entry_encoding.as_deref();
+        match name.to_ascii_lowercase().as_str() {
+            names::AR => Ok(Box::new(ar::ArArchiveInputStream::new(input))),
+            names::TAR => Ok(Box::new(tar::TarArchiveInputStream::new(input, encoding))),
+            names::CPIO => Ok(Box::new(cpio::CpioArchiveInputStream::new(input, encoding))),
+            names::SEVEN_Z => Err(ArchiveException::new(
+                "The 7z doesn't support streaming.",
+                None,
+            )),
+            n @ (names::ARJ | names::DUMP | names::ZIP | names::JAR | "apk") => {
+                Err(ArchiveException::new(
+                    "Could not create ArchiveInputStream.",
+                    Some(io::Error::new(
+                        io::ErrorKind::Unsupported,
+                        format!("the {n} archive stream is not ported"),
+                    )),
+                ))
+            }
+            _ => Err(ArchiveException::new(
+                format!("Archiver: {name} not found."),
+                None,
+            )),
+        }
+    }
+}
+
+/// `ZipEncodingHelper.getZipEncoding(name).decode(bytes)`: UTF-8 replaces
+/// malformed input with `?`, other charsets report it (an error).
+pub(crate) fn decode_name(bytes: &[u8], encoding: Option<&str>) -> io::Result<String> {
+    let name = encoding.unwrap_or("UTF-8");
+    use tika_core::java::nio::charset::Charset;
+    // toSafeCharset: an unknown name is the platform default
+    let charset = Charset::for_name(name)
+        .ok()
+        .or_else(|| Charset::for_name("UTF-8").ok())
+        .ok_or_else(|| io::Error::other("no UTF-8 charset"))?;
+    if charset.name() == "UTF-8" {
+        return Ok(crate::utils::decode_utf8(bytes));
+    }
+    let mut decoder = charset
+        .new_decoder()
+        .ok_or_else(|| io::Error::other(format!("no decoder for {}", charset.name())))?;
+    let mut out = String::with_capacity(bytes.len());
+    decoder
+        .decode_strict(bytes, true, &mut out)
+        .map_err(|_| io::Error::new(io::ErrorKind::InvalidData, "MalformedInputException"))?;
+    Ok(out)
 }

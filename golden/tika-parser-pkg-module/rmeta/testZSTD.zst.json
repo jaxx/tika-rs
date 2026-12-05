@@ -1,0 +1,12 @@
+[ {
+  "Content-Length" : "143",
+  "Content-Type" : "application/zstd",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/zstd",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "3",
+  "tk:parsed-by" : "org.apache.tika.parser.EmptyParser",
+  "tk:parsed-by-full-set" : "org.apache.tika.parser.EmptyParser",
+  "tk:resource-name" : "testZSTD.zst",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/zstd\" />\n<meta name=\"tk:resource-name\" content=\"testZSTD.zst\" />\n<meta name=\"Content-Length\" content=\"143\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.EmptyParser\" />\n<meta name=\"Content-Type\" content=\"application/zstd\" />\n<title></title>\n</head>\n<body /></html>"
+} ]

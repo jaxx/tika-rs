@@ -9,7 +9,7 @@ use std::io;
 
 mod entry;
 mod extra;
-mod inflater;
+pub(crate) mod inflater;
 mod input_stream;
 mod output_stream;
 mod zip_file;

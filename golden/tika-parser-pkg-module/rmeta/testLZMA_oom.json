@@ -1,0 +1,11 @@
+[ {
+  "Content-Length" : "19",
+  "Content-Type" : "application/x-lzma",
+  "tk:content-type-magic-detected" : "application/octet-stream",
+  "tk:embedded-depth" : "0",
+  "tk:exception:container-exception" : "org.apache.tika.exception.TikaMemoryLimitException: Could not create CompressorInputStream.\n\tat org.apache.tika.parser.pkg.CompressorParser.parse(CompressorParser.java:284)\n\tat org.apache.tika.parser.CompositeParser.parse(CompositeParser.java:361)\n\tat org.apache.tika.parser.CompositeParser.parse(CompositeParser.java:361)\n\tat org.apache.tika.parser.AutoDetectParser.parse(AutoDetectParser.java:205)\n\tat org.apache.tika.parser.RecursiveParserWrapper.parse(RecursiveParserWrapper.java:172)\n\tat GoldenGen.rmeta(GoldenGen.java:107)\n\tat GoldenGen.main(GoldenGen.java:52)\n",
+  "tk:parse-time-millis" : "3",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser" ],
+  "tk:resource-name" : "testLZMA_oom"
+} ]

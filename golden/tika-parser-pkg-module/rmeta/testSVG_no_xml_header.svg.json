@@ -1,0 +1,12 @@
+[ {
+  "Content-Length" : "179",
+  "Content-Type" : "image/svg+xml",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "image/svg+xml",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "2",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.xml.DcXMLParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.xml.DcXMLParser" ],
+  "tk:resource-name" : "testSVG_no_xml_header.svg",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"image/svg+xml\" />\n<meta name=\"tk:resource-name\" content=\"testSVG_no_xml_header.svg\" />\n<meta name=\"Content-Length\" content=\"179\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.xml.DcXMLParser\" />\n<meta name=\"Content-Type\" content=\"image/svg+xml\" />\n<title></title>\n</head>\n<body><p> \n     Test SVG image\n     \n</p>\n</body></html>"
+} ]

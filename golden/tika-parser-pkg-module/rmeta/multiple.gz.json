@@ -1,0 +1,31 @@
+[ {
+  "Content-Length" : "46",
+  "Content-Type" : "application/gzip",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/gzip",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "4",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "multiple.gz",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/gzip\" />\n<meta name=\"tk:resource-name\" content=\"multiple.gz\" />\n<meta name=\"Content-Length\" content=\"46\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.pkg.CompressorParser\" />\n<meta name=\"Content-Type\" content=\"application/gzip\" />\n<title></title>\n</head>\n<body><div class=\"package-entry\"><h1>a</h1>\n</div>\n</body></html>"
+}, {
+  "Content-Encoding" : "windows-1252",
+  "Content-Type" : "text/plain; charset=windows-1252",
+  "fs:modified" : "2011-11-18T11:58:39Z",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/plain",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "1",
+  "tk:embedded-id" : "1",
+  "tk:embedded-id-path" : "/1",
+  "tk:embedded-resource-path" : "/a",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:final-embedded-resource-path" : "/a",
+  "tk:internal-path" : "a",
+  "tk:parse-time-millis" : "1",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "a",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10)\" />\n<meta name=\"tk:embedded-id\" content=\"1\" />\n<meta name=\"tk:embedded-resource-path\" content=\"/a\" />\n<meta name=\"tk:resource-name\" content=\"a\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.csv.TextAndCSVParser\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/plain\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"tk:embedded-id-path\" content=\"/1\" />\n<meta name=\"fs:modified\" content=\"2011-11-18T11:58:39Z\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"tk:embedded-depth\" content=\"1\" />\n<meta name=\"tk:internal-path\" content=\"a\" />\n<meta name=\"Content-Type\" content=\"text/plain; charset=windows-1252\" />\n<title></title>\n</head>\n<body><p>a</p>\n</body></html>"
+} ]

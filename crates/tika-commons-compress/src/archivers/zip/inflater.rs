@@ -7,9 +7,10 @@ use std::io::{self, Read};
 
 use flate2::{Decompress, FlushDecompress, Status};
 
-/// `new Inflater(true)`.
+/// `new Inflater(nowrap)`.
 pub(crate) struct Inflater {
     d: Decompress,
+    zlib_header: bool,
     input: Vec<u8>,
     pos: usize,
     finished: bool,
@@ -19,9 +20,16 @@ pub(crate) struct Inflater {
 pub(crate) struct DataFormatException(pub String);
 
 impl Inflater {
+    /// `new Inflater(true)`: raw deflate.
     pub(crate) fn new() -> Self {
+        Self::with_zlib_header(false)
+    }
+
+    /// `new Inflater(!zlibHeader)`.
+    pub(crate) fn with_zlib_header(zlib_header: bool) -> Self {
         Inflater {
-            d: Decompress::new(false),
+            d: Decompress::new(zlib_header),
+            zlib_header,
             input: Vec::new(),
             pos: 0,
             finished: false,
@@ -50,6 +58,11 @@ impl Inflater {
         false
     }
 
+    /// `getRemaining()`: the input given but not used yet.
+    pub(crate) fn get_remaining(&self) -> usize {
+        self.input.len() - self.pos
+    }
+
     /// `getBytesRead()`: the compressed bytes consumed so far.
     pub(crate) fn get_bytes_read(&self) -> u64 {
         self.d.total_in()
@@ -76,7 +89,7 @@ impl Inflater {
 
     /// `reset()`.
     pub(crate) fn reset(&mut self) {
-        self.d.reset(false);
+        self.d.reset(self.zlib_header);
         self.input.clear();
         self.pos = 0;
         self.finished = false;
@@ -95,9 +108,14 @@ pub(crate) struct InflaterInputStream<R: Read> {
 
 impl<R: Read> InflaterInputStream<R> {
     pub(crate) fn new(inner: R) -> Self {
+        Self::with_inflater(inner, Inflater::new())
+    }
+
+    /// `new InflaterInputStream(in, inflater)`.
+    pub(crate) fn with_inflater(inner: R, inf: Inflater) -> Self {
         InflaterInputStream {
             inner,
-            inf: Inflater::new(),
+            inf,
             buf: Box::new([0u8; 512]),
             reach_eof: false,
         }

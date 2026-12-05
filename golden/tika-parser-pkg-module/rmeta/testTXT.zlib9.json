@@ -1,0 +1,29 @@
+[ {
+  "Content-Length" : "55",
+  "Content-Type" : "application/zlib",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/zlib",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "3",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.CompressorParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "testTXT.zlib9",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/zlib\" />\n<meta name=\"tk:resource-name\" content=\"testTXT.zlib9\" />\n<meta name=\"Content-Length\" content=\"55\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.pkg.CompressorParser\" />\n<meta name=\"Content-Type\" content=\"application/zlib\" />\n<title></title>\n</head>\n<body><div class=\"package-entry\"><h1>testTXT.zlib9</h1>\n</div>\n</body></html>"
+}, {
+  "Content-Encoding" : "windows-1252",
+  "Content-Type" : "text/plain; charset=windows-1252",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "text/plain",
+  "tk:detected-encoding" : "windows-1252",
+  "tk:embedded-depth" : "1",
+  "tk:embedded-id" : "1",
+  "tk:embedded-id-path" : "/1",
+  "tk:embedded-resource-path" : "/testTXT.zlib9",
+  "tk:encoding-detection-trace" : "MojibusterEncodingDetector->windows-1252[STATISTICAL](0.10)",
+  "tk:encoding-detector" : "MojibusterEncodingDetector",
+  "tk:final-embedded-resource-path" : "/testTXT.zlib9",
+  "tk:parse-time-millis" : "1",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.csv.TextAndCSVParser" ],
+  "tk:resource-name" : "testTXT.zlib9",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:encoding-detection-trace\" content=\"MojibusterEncodingDetector-&gt;windows-1252[STATISTICAL](0.10)\" />\n<meta name=\"tk:detected-encoding\" content=\"windows-1252\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"text/plain\" />\n<meta name=\"tk:encoding-detector\" content=\"MojibusterEncodingDetector\" />\n<meta name=\"tk:embedded-id-path\" content=\"/1\" />\n<meta name=\"tk:embedded-id\" content=\"1\" />\n<meta name=\"tk:embedded-resource-path\" content=\"/testTXT.zlib9\" />\n<meta name=\"Content-Encoding\" content=\"windows-1252\" />\n<meta name=\"tk:resource-name\" content=\"testTXT.zlib9\" />\n<meta name=\"tk:embedded-depth\" content=\"1\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.csv.TextAndCSVParser\" />\n<meta name=\"Content-Type\" content=\"text/plain; charset=windows-1252\" />\n<title></title>\n</head>\n<body><p>Test d'indexation de Txt\nhttp://www.apache.org\n</p>\n</body></html>"
+} ]

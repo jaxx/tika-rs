@@ -1,0 +1,12 @@
+[ {
+  "Content-Length" : "524288",
+  "Content-Type" : "application/x-apple-diskimage",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/x-apple-diskimage",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "19",
+  "tk:parsed-by" : "org.apache.tika.parser.EmptyParser",
+  "tk:parsed-by-full-set" : "org.apache.tika.parser.EmptyParser",
+  "tk:resource-name" : "test-documents.dmg",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/x-apple-diskimage\" />\n<meta name=\"tk:resource-name\" content=\"test-documents.dmg\" />\n<meta name=\"Content-Length\" content=\"524288\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.EmptyParser\" />\n<meta name=\"Content-Type\" content=\"application/x-apple-diskimage\" />\n<title></title>\n</head>\n<body /></html>"
+} ]

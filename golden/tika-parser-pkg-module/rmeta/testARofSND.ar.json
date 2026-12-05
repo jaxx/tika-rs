@@ -1,0 +1,33 @@
+[ {
+  "Content-Length" : "3936",
+  "Content-Type" : "application/x-archive",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/x-archive",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "9",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.PackageParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.pkg.PackageParser", "org.apache.tika.parser.audio.AudioParser" ],
+  "tk:resource-name" : "testARofSND.ar",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/x-archive\" />\n<meta name=\"tk:resource-name\" content=\"testARofSND.ar\" />\n<meta name=\"Content-Length\" content=\"3936\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.pkg.PackageParser\" />\n<meta name=\"Content-Type\" content=\"application/x-archive\" />\n<title></title>\n</head>\n<body><div class=\"embedded\" id=\"testAU.au\" />\n<div class=\"package-entry\"><h1>testAU.au</h1>\n</div>\n</body></html>"
+}, {
+  "Content-Length" : "3868",
+  "Content-Type" : "audio/basic",
+  "audio:bits-per-sample" : "16",
+  "audio:channels" : "2",
+  "audio:encoding" : "PCM_SIGNED",
+  "fs:modified" : "2010-01-08T16:30:02Z",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "audio/basic",
+  "tk:embedded-depth" : "1",
+  "tk:embedded-id" : "1",
+  "tk:embedded-id-path" : "/1",
+  "tk:embedded-resource-path" : "/testAU.au",
+  "tk:final-embedded-resource-path" : "/testAU.au",
+  "tk:internal-path" : "testAU.au",
+  "tk:parse-time-millis" : "6",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.audio.AudioParser" ],
+  "tk:resource-name" : "testAU.au",
+  "xmpDM:audioSampleRate" : "44100",
+  "xmpDM:audioSampleType" : "16Int",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"audio:encoding\" content=\"PCM_SIGNED\" />\n<meta name=\"tk:embedded-id\" content=\"1\" />\n<meta name=\"tk:embedded-resource-path\" content=\"/testAU.au\" />\n<meta name=\"tk:resource-name\" content=\"testAU.au\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.audio.AudioParser\" />\n<meta name=\"audio:channels\" content=\"2\" />\n<meta name=\"xmpDM:audioSampleRate\" content=\"44100\" />\n<meta name=\"tk:content-type-magic-detected\" content=\"audio/basic\" />\n<meta name=\"tk:embedded-id-path\" content=\"/1\" />\n<meta name=\"fs:modified\" content=\"2010-01-08T16:30:02Z\" />\n<meta name=\"tk:embedded-depth\" content=\"1\" />\n<meta name=\"Content-Length\" content=\"3868\" />\n<meta name=\"audio:bits-per-sample\" content=\"16\" />\n<meta name=\"xmpDM:audioSampleType\" content=\"16Int\" />\n<meta name=\"tk:internal-path\" content=\"testAU.au\" />\n<meta name=\"Content-Type\" content=\"audio/basic\" />\n<title></title>\n</head>\n<body /></html>"
+} ]

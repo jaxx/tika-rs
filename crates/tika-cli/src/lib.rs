@@ -55,6 +55,7 @@ pub fn default_parsers() -> Vec<Arc<dyn Parser>> {
     let mut parsers = tika_parser_html::parsers();
     parsers.extend(tika_parser_text::parsers());
     parsers.extend(tika_parser_xml::parsers());
+    parsers.extend(tika_parser_pkg::parsers());
     parsers
 }
 
@@ -74,10 +75,13 @@ pub fn default_encoding_detectors() -> Vec<Arc<dyn EncodingDetector>> {
 }
 
 /// The detectors Java's `ServiceLoader` finds on tika-app's class path
-/// beyond `MimeTypes`, as they are ported: the zip container detector.
-/// `DefaultDetector` orders them by class name.
+/// beyond `MimeTypes`, as they are ported: the zip container detector and
+/// the gzip specialization detector. `DefaultDetector` orders them by
+/// class name.
 pub fn default_detectors() -> Vec<Arc<dyn Detector>> {
-    tika_parser_zip_commons::detectors()
+    let mut detectors = tika_parser_zip_commons::detectors();
+    detectors.extend(tika_parser_pkg::detectors());
+    detectors
 }
 
 fn unsupported(what: &str) -> TikaError {
