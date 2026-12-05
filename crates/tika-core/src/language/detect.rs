@@ -10,8 +10,8 @@ use std::io;
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use crate::java::io::Writer;
-use crate::java::java_format_fixed;
 use crate::java::locale::{Locale, LocaleBuilder};
+use crate::java::{java_equals_ignore_case, java_format_fixed};
 use crate::parser::ParseContext;
 use crate::sax::{ContentHandler, WriteOutContentHandler};
 use crate::utils::compare_utils::compare_class_name;
@@ -55,24 +55,6 @@ fn java_split(s: &str, separator: char) -> Vec<&str> {
         parts.pop();
     }
     parts
-}
-
-/// Java `String.equalsIgnoreCase`: char by char, by upper then lower
-/// case.
-fn java_equals_ignore_case(a: &str, b: &str) -> bool {
-    let (a, b): (Vec<u16>, Vec<u16>) = (a.encode_utf16().collect(), b.encode_utf16().collect());
-    a.len() == b.len()
-        && a.iter().zip(&b).all(|(&x, &y)| {
-            if x == y {
-                return true;
-            }
-            let (Some(x), Some(y)) = (char::from_u32(x.into()), char::from_u32(y.into())) else {
-                return false;
-            };
-            let upper = |c: char| c.to_uppercase().next().unwrap_or(c);
-            let lower = |c: char| c.to_lowercase().next().unwrap_or(c);
-            upper(x) == upper(y) || lower(upper(x)) == lower(upper(y))
-        })
 }
 
 /// `LanguageResult`: a detected language and how sure the detector is.

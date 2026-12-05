@@ -1,0 +1,20 @@
+[package]
+name = "tika-parser-xml"
+description = "XML, Dublin Core, FictionBook, TMX and XLIFF parsers for tika-rs (Java tika-parser-xml-module)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+tika-core = { path = "../tika-core" }
+tika-parser-datauri-commons = { path = "../tika-parser-datauri-commons" }
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# picks flate2's default (pure Rust) backend for zip's deflate
+flate2.workspace = true
+
+[dev-dependencies]
+tika-golden = { path = "../tika-golden" }
+
+[lints]
+workspace = true

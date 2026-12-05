@@ -19,6 +19,7 @@ tika-encoding-detector-mojibuster = { path = "../tika-encoding-detector-mojibust
 tika-ml-junkdetect = { path = "../tika-ml-junkdetect" }
 tika-parser-html = { path = "../tika-parser-html" }
 tika-parser-text = { path = "../tika-parser-text" }
+tika-parser-xml = { path = "../tika-parser-xml" }
 log.workspace = true
 
 [dev-dependencies]

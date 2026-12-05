@@ -423,6 +423,7 @@ impl Parser for CompositeParser {
             }
         };
 
+        record.flush_external_references(metadata);
         record.after_parse();
         if record.get_depth() == 0 {
             metadata.set_values(

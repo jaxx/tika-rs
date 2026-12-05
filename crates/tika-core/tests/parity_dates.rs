@@ -7,8 +7,13 @@
 use tika_core::metadata::{Property, ValueType};
 use tika_core::utils::tika_dates;
 
-/// Known mismatches: `(golden file suffix, key)` with a reason. Empty.
-const RATCHET: &[(&str, &str)] = &[];
+/// Values Java stores without going through the date form: `(golden file
+/// suffix, key)`, each with its reason.
+const RATCHET: &[(&str, &str)] = &[
+    // DcXMLParser's ElementMetadataHandler sets the element text verbatim
+    // (`Metadata.set(Property, String)` does not normalise dates)
+    ("testXML.xml.json", "dcterms:created"),
+];
 
 #[test]
 fn golden_date_values_are_canonical() {

@@ -27,6 +27,9 @@ struct Inner {
     /// The documents being parsed, by identity (the `Metadata` address),
     /// innermost last.
     documents: Vec<usize>,
+    /// External references the XML parser met in each open document,
+    /// parallel to `documents`, not yet written to its metadata.
+    pending_references: Vec<Vec<String>>,
     external_reference_in_embedded: bool,
     write_limit_reached: bool,
     embedded_count: i32,
@@ -107,6 +110,7 @@ impl ParseRecord {
         let mut i = self.lock();
         i.depth += 1;
         i.documents.push(metadata as *const Metadata as usize);
+        i.pending_references.push(Vec::new());
     }
 
     /// `afterParse()`: the innermost parse ended.
@@ -114,6 +118,7 @@ impl ParseRecord {
         let mut i = self.lock();
         i.depth -= 1;
         i.documents.pop();
+        i.pending_references.pop();
     }
 
     /// `addExternalReference(reference)`: record a reference to an
@@ -137,6 +142,40 @@ impl ParseRecord {
         // documents bring their own
         if i.documents.last() != i.documents.first() {
             i.external_reference_in_embedded = true;
+        }
+    }
+
+    /// `addExternalReference(reference)` as the XML parser's entity
+    /// resolver calls it, without the document's metadata at hand: the
+    /// reference is queued on the innermost document and written to its
+    /// metadata by [`flush_external_references`](Self::flush_external_references)
+    /// when its parse ends (Java writes it at once; the metadata ends the
+    /// same). A `None` reference, or one outside a parse, is ignored.
+    pub fn queue_external_reference(&self, reference: Option<&str>) {
+        let mut i = self.lock();
+        let Some(reference) = reference else {
+            return;
+        };
+        if i.documents.is_empty() {
+            return;
+        }
+        if i.documents.last() != i.documents.first() {
+            i.external_reference_in_embedded = true;
+        }
+        if let Some(pending) = i.pending_references.last_mut() {
+            pending.push(reference.to_string());
+        }
+    }
+
+    /// Writes the innermost document's queued external references into
+    /// its `metadata`, as [`add_external_reference`](Self::add_external_reference).
+    pub fn flush_external_references(&self, metadata: &mut Metadata) {
+        let pending = match self.lock().pending_references.last_mut() {
+            Some(pending) => std::mem::take(pending),
+            None => return,
+        };
+        for reference in pending {
+            self.add_external_reference(&reference, metadata);
         }
     }
 

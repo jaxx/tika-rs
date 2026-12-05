@@ -17,3 +17,4 @@ pub mod stream_gobbler;
 pub mod string_utils;
 pub mod system_utils;
 pub mod tika_dates;
+pub mod xml_reader_utils;

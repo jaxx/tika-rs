@@ -54,6 +54,7 @@ use tika_serialization::{JsonMetadata, JsonMetadataList};
 pub fn default_parsers() -> Vec<Arc<dyn Parser>> {
     let mut parsers = tika_parser_html::parsers();
     parsers.extend(tika_parser_text::parsers());
+    parsers.extend(tika_parser_xml::parsers());
     parsers
 }
 

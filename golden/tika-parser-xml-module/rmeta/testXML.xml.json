@@ -1,0 +1,22 @@
+[ {
+  "Content-Length" : "1611",
+  "Content-Type" : "application/xml",
+  "dc:creator" : "Rida Benjelloun",
+  "dc:description" : "Framework d'indexation des documents XML, HTML, PDF etc..",
+  "dc:format" : "application/msword",
+  "dc:identifier" : "http://www.apache.org",
+  "dc:language" : "Fr",
+  "dc:rights" : "Archimède et Lius à Châteauneuf testing chars en été",
+  "dc:subject" : [ "Java", "XML", "XSLT", "JDOM", "Indexation" ],
+  "dc:title" : "Tika test document",
+  "dc:type" : "test",
+  "dcterms:created" : "2000-12-01T00:00:00.000Z",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/xml",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "21",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.xml.DcXMLParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.xml.DcXMLParser" ],
+  "tk:resource-name" : "testXML.xml",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/xml\" />\n<meta name=\"tk:resource-name\" content=\"testXML.xml\" />\n<meta name=\"Content-Length\" content=\"1611\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.xml.DcXMLParser\" />\n<meta name=\"Content-Type\" content=\"application/xml\" />\n<title></title>\n</head>\n<body><p> \n\n     Tika test document\n\n     Rida Benjelloun\n\n     Java\n\n     XML\n\n     XSLT\n\n     JDOM\n\n     Indexation\n\n     Framework d'indexation des documents XML, HTML, PDF etc..\n\n     http://www.apache.org\n\n     2000-12-01T00:00:00.000Z\n\n     test\n\n     application/msword\n\n     Fr\n\n     Archimède et Lius à Châteauneuf testing chars en été\n\n</p>\n</body></html>"
+} ]

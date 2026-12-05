@@ -28,6 +28,7 @@ mod end_document_shielding_content_handler;
 mod expanded_title_content_handler;
 mod link_content_handler;
 mod markdown;
+mod offline_content_handler;
 mod phone_extracting_content_handler;
 mod recursive_parser_wrapper_handler;
 mod rich_text_content_handler;
@@ -65,6 +66,7 @@ pub use embedded_content_handler::{EmbeddedContentHandler, XhtmlBalancingHandler
 pub use end_document_shielding_content_handler::EndDocumentShieldingContentHandler;
 pub use expanded_title_content_handler::ExpandedTitleContentHandler;
 pub use link_content_handler::{Link, LinkContentHandler};
+pub use offline_content_handler::{OfflineContentHandler, OfflineEntityResolver};
 pub use phone_extracting_content_handler::{
     PhoneExtractingContentHandler, clean_phone_text, extract_phone_numbers,
 };
@@ -97,6 +99,18 @@ use crate::error::TikaError;
 /// What every handler event returns: `Err` is a `SAXException` (or one of
 /// Tika's subclasses, such as `WriteLimitReached`).
 pub type SaxResult = Result<(), TikaError>;
+
+/// `org.xml.sax.EntityResolver`: asked by an XML parser for an external
+/// entity or DTD. Answers the entity's bytes; `None` (Java: `null`) would
+/// have the parser open the system id itself, which the Rust parser never
+/// does: it reads nothing.
+pub trait EntityResolver {
+    fn resolve_entity(
+        &mut self,
+        public_id: Option<&str>,
+        system_id: Option<&str>,
+    ) -> Option<Vec<u8>>;
+}
 
 /// `org.xml.sax.Locator`: where in the source document an event comes
 /// from.

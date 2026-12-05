@@ -1,0 +1,14 @@
+[ {
+  "Content-Length" : "135",
+  "Content-Type" : "application/xml",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/xml",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "8",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.xml.DcXMLParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.xml.DcXMLParser" ],
+  "tk:resource-name" : "testXXE.xml",
+  "tk:xml-external-reference" : "file:///couldnt_possibly_exist",
+  "tk:xml-external-reference-count" : "1",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/xml\" />\n<meta name=\"tk:resource-name\" content=\"testXXE.xml\" />\n<meta name=\"Content-Length\" content=\"135\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.xml.DcXMLParser\" />\n<meta name=\"Content-Type\" content=\"application/xml\" />\n<title></title>\n</head>\n<body><p> \n</p>\n</body></html>"
+} ]

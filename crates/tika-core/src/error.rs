@@ -21,6 +21,30 @@ use std::fmt;
 /// A boxed underlying cause (Java `Throwable cause`).
 pub type BoxError = Box<dyn Error + Send + Sync + 'static>;
 
+/// An `IOException` subclass, carried inside [`TikaError::Io`] so that
+/// [`TikaError::java_class_name`] names it (e.g.
+/// `java.io.UnsupportedEncodingException`); it stays an `IOException`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct JavaIoException {
+    pub class_name: &'static str,
+    pub message: String,
+}
+
+impl fmt::Display for JavaIoException {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.message)
+    }
+}
+
+impl Error for JavaIoException {}
+
+impl JavaIoException {
+    /// The `TikaError::Io` carrying it.
+    pub fn into_error(self) -> TikaError {
+        TikaError::Io(std::io::Error::other(self))
+    }
+}
+
 /// `Result` with [`TikaError`].
 pub type Result<T, E = TikaError> = std::result::Result<T, E>;
 
@@ -136,6 +160,15 @@ pub enum TikaError {
     Sax {
         message: String,
         source: Option<BoxError>,
+    },
+    /// `org.xml.sax.SAXParseException`: a well-formedness error from the
+    /// XML parser, at a line and column (1-based; no public or system id:
+    /// Tika parses streams).
+    #[error("{message}")]
+    SaxParse {
+        line: i32,
+        column: i32,
+        message: String,
     },
     /// `WriteLimitReachedException` (a `SAXException`).
     #[error(
@@ -435,9 +468,13 @@ impl TikaError {
             }
             TikaError::ZeroByteFile { .. } => "org.apache.tika.exception.ZeroByteFileException",
             TikaError::BufferUnderrun => "org.apache.tika.io.EndianUtils$BufferUnderrunException",
-            TikaError::Io(_) => "java.io.IOException",
+            TikaError::Io(e) => e
+                .get_ref()
+                .and_then(|inner| inner.downcast_ref::<JavaIoException>())
+                .map_or("java.io.IOException", |j| j.class_name),
             TikaError::FileTooLong { .. } => "org.apache.tika.exception.FileTooLongException",
             TikaError::Sax { .. } => "org.xml.sax.SAXException",
+            TikaError::SaxParse { .. } => "org.xml.sax.SAXParseException",
             TikaError::WriteLimitReached { .. } => {
                 "org.apache.tika.exception.WriteLimitReachedException"
             }
@@ -462,6 +499,18 @@ impl TikaError {
         if matches!(self, TikaError::StoppingEarly) {
             // a null message: the class name alone
             return self.java_class_name().to_string();
+        }
+        if let TikaError::SaxParse {
+            line,
+            column,
+            message,
+        } = self
+        {
+            // SAXParseException.toString()
+            return format!(
+                "org.xml.sax.SAXParseException; lineNumber: {line}; columnNumber: {column}; \
+                 {message}"
+            );
         }
         format!("{}: {self}", self.java_class_name())
     }
@@ -494,6 +543,7 @@ impl TikaError {
         matches!(
             self,
             TikaError::Sax { .. }
+                | TikaError::SaxParse { .. }
                 | TikaError::WriteLimitReached { .. }
                 | TikaError::TaggedSax { .. }
                 | TikaError::SecureSax { .. }

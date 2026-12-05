@@ -1,0 +1,17 @@
+[ {
+  "Content-Length" : "2047",
+  "Content-Type" : "application/x-xliff+xml",
+  "file-count" : "2",
+  "original" : [ "en", "en" ],
+  "source-language" : [ "en", "en" ],
+  "target-language" : [ "fr", "fr" ],
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/x-xliff+xml",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "7",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.xliff.XLIFF12Parser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.xliff.XLIFF12Parser" ],
+  "tk:resource-name" : "testXLIFF12.xlf",
+  "tu-count" : "4",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/x-xliff+xml\" />\n<meta name=\"original\" content=\"en\" />\n<meta name=\"tk:resource-name\" content=\"testXLIFF12.xlf\" />\n<meta name=\"Content-Length\" content=\"2047\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.xliff.XLIFF12Parser\" />\n<meta name=\"Content-Type\" content=\"application/x-xliff+xml\" />\n<title></title>\n</head>\n<body><div><h1>sample.properties</h1>\n<div id=\"1\" resname=\"welcome\">\n                <p lang=\"en\">Hooray, you're here! The day just got better - enjoy the following tips!</p>\n\n                <p lang=\"fr\">Hurrah, tu es là. Ça fait une bonne journée - profite des renseignements suivants !</p>\n\n            </div>\n<div id=\"2\" resname=\"text_segment\">\n                <p lang=\"en\">A section of text like this is known as a text segment. Start rockin' your translations now!</p>\n\n                <p lang=\"fr\">Un tel extrait est qualifié de segment du texte chez nous. C’est parti – commence tes traductions tout de suite/maintenant !</p>\n\n            </div>\n<div id=\"3\" resname=\"tab_shortcut\">\n                <p lang=\"en\">Arriba, Arriba! Andale, Andale! Be fast as Speedy Gonzales. Just hit TAB to save and go to the next text segment, once you're done.</p>\n\n                <p lang=\"fr\">Arriba, Arriba ! Andale, Andale ! Prends Speedy Gonzales de vitesse. Appuie sur TAB pour sauvegarder et continuer avec le segment prochain dès que tu as fini.</p>\n\n            </div>\n</div>\n<div><h1>sample2.properties</h1>\n<div id=\"4\" resname=\"welcome\">\n                <p lang=\"en\">Another trans-unit</p>\n\n                <p lang=\"fr\">Un autre trans-unit</p>\n\n            </div>\n</div>\n</body></html>"
+} ]

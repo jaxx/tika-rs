@@ -1,0 +1,22 @@
+[ {
+  "Content-Length" : "438",
+  "Content-Type" : "application/x-tmx",
+  "admin-language" : "en-us",
+  "creation-tool" : "apache-tika",
+  "creation-tool-version" : "2.1.1",
+  "data-type" : "PlainText",
+  "original-format-type" : "apache-tika",
+  "segment-type" : "sentence",
+  "source-language" : "en-us",
+  "target-language" : "ro-ro",
+  "tk:content-handler-type" : "XML",
+  "tk:content-type-magic-detected" : "application/x-tmx",
+  "tk:embedded-depth" : "0",
+  "tk:parse-time-millis" : "6",
+  "tk:parsed-by" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.tmx.TMXParser" ],
+  "tk:parsed-by-full-set" : [ "org.apache.tika.parser.DefaultParser", "org.apache.tika.parser.tmx.TMXParser" ],
+  "tk:resource-name" : "testTMX.tmx",
+  "tu-count" : "1",
+  "tuv-count" : "2",
+  "tk:content" : "<html xmlns=\"http://www.w3.org/1999/xhtml\">\n<head>\n<meta name=\"tk:content-type-magic-detected\" content=\"application/x-tmx\" />\n<meta name=\"creation-tool-version\" content=\"2.1.1\" />\n<meta name=\"source-language\" content=\"en-us\" />\n<meta name=\"admin-language\" content=\"en-us\" />\n<meta name=\"tk:resource-name\" content=\"testTMX.tmx\" />\n<meta name=\"creation-tool\" content=\"apache-tika\" />\n<meta name=\"segment-type\" content=\"sentence\" />\n<meta name=\"original-format-type\" content=\"apache-tika\" />\n<meta name=\"data-type\" content=\"PlainText\" />\n<meta name=\"Content-Length\" content=\"438\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.DefaultParser\" />\n<meta name=\"tk:parsed-by\" content=\"org.apache.tika.parser.tmx.TMXParser\" />\n<meta name=\"Content-Type\" content=\"application/x-tmx\" />\n<title></title>\n</head>\n<body><div><p lang=\"en-us\">Hello world!</p>\n<p lang=\"ro-ro\">Salut lume!</p>\n</div>\n</body></html>"
+} ]

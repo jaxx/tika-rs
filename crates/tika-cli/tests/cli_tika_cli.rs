@@ -535,7 +535,7 @@ fn list_commands_match_java() {
             .count(),
         "text/csv and text/plain"
     );
-    // no container detectors yet; the text module's parsers alone
+    // no container detectors yet
     assert_eq!(
         "org.apache.tika.detect.DefaultDetector (Composite Detector):\n",
         get_param_out_content(&["--list-detectors"])
@@ -547,7 +547,12 @@ fn list_commands_match_java() {
          \x20           org.apache.tika.parser.csv.TextAndCSVParser\n\
          \x20           org.apache.tika.parser.html.JSoupParser\n\
          \x20           org.apache.tika.parser.markdown.MarkdownParser\n\
-         \x20           org.apache.tika.parser.subtitle.SubtitleParser\n",
+         \x20           org.apache.tika.parser.subtitle.SubtitleParser\n\
+         \x20           org.apache.tika.parser.tmx.TMXParser\n\
+         \x20           org.apache.tika.parser.xliff.XLIFF12Parser\n\
+         \x20           org.apache.tika.parser.xliff.XLZParser\n\
+         \x20           org.apache.tika.parser.xml.DcXMLParser\n\
+         \x20           org.apache.tika.parser.xml.FictionBookParser\n",
         get_param_out_content(&["--list-parsers"])
     );
 }

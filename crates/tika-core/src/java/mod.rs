@@ -66,6 +66,24 @@ pub fn java_len(s: &str) -> usize {
     s.encode_utf16().count()
 }
 
+/// Java `String.equalsIgnoreCase`: char by char, by upper then lower
+/// case.
+pub fn java_equals_ignore_case(a: &str, b: &str) -> bool {
+    let (a, b): (Vec<u16>, Vec<u16>) = (a.encode_utf16().collect(), b.encode_utf16().collect());
+    a.len() == b.len()
+        && a.iter().zip(&b).all(|(&x, &y)| {
+            if x == y {
+                return true;
+            }
+            let (Some(x), Some(y)) = (char::from_u32(x.into()), char::from_u32(y.into())) else {
+                return false;
+            };
+            let upper = |c: char| c.to_uppercase().next().unwrap_or(c);
+            let lower = |c: char| c.to_lowercase().next().unwrap_or(c);
+            upper(x) == upper(y) || lower(upper(x)) == lower(upper(y))
+        })
+}
+
 /// Java `String.compareTo`: UTF-16 code unit order (differs from `str`
 /// byte order only when non-BMP characters meet U+E000..=U+FFFF).
 pub fn java_compare(a: &str, b: &str) -> std::cmp::Ordering {
